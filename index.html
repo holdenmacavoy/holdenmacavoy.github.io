@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Health economics research, venture due diligence and investing.">
+<meta name="description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Empirical health economics research, quantitative coursework, and deep-tech due diligence.">
 <meta name="author" content="Holden MacAvoy">
 <meta name="theme-color" content="#0F2142">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Holden MacAvoy">
-<meta property="og:description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Health economics research, venture due diligence and investing.">
+<meta property="og:description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Empirical health economics research, quantitative coursework, and deep-tech due diligence.">
 <meta property="og:url" content="https://holdenmacavoy.com/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://holdenmacavoy.com/">
@@ -58,9 +58,6 @@ nav{display:flex;flex-direction:column}
 nav a{color:#C9D4E6;text-decoration:none;font-size:.97rem;padding:.42rem 0 .42rem .9rem;border-left:2px solid var(--navy-line);transition:color .15s,border-color .15s}
 nav a:hover{color:#FFFFFF;border-left-color:#5E7BAE}
 nav a[aria-current="page"]{color:#FFFFFF;font-weight:500;border-left-color:var(--sky)}
-.side-links{display:flex;gap:1.1rem;font-size:.9rem}
-.side-links a{color:#C9D4E6;text-decoration-color:var(--navy-line)}
-.side-links a:hover{color:#FFFFFF;text-decoration-color:#C9D4E6}
 .side-contact{margin-top:auto;font-size:.86rem;display:grid;gap:.3rem;padding-top:1.25rem;border-top:1px solid var(--navy-line)}
 .side-contact .email{color:#FFFFFF;user-select:all;word-break:break-all}
 .side-contact button{justify-self:start;margin-top:.4rem}
@@ -92,6 +89,13 @@ strong{color:var(--ink);font-weight:600}
 /* home intro */
 .hello{display:grid;gap:1.1rem}
 .hello h1{font-size:clamp(2.6rem,5vw,3.4rem)}
+.snap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.snap div{padding:1rem 1.15rem 1.1rem;display:grid;gap:.2rem;align-content:start;min-width:0}
+.snap div:nth-child(odd){border-right:1px solid var(--rule)}
+.snap div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+.snap span{font-size:.78rem;color:var(--muted)}
+.snap b{font-weight:500;color:var(--ink);font-size:.97rem;line-height:1.4}
+@media (max-width:640px){.snap{grid-template-columns:1fr}.snap div:nth-child(odd){border-right:0}.snap div:nth-child(-n+3){border-bottom:1px solid var(--rule)}.snap div:last-child{border-bottom:0}}
 .now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--wash);border-radius:6px;overflow:hidden}
 .now div{padding:1rem 1.15rem 1.1rem;display:grid;gap:.15rem;align-content:start;min-width:0}
 .now div + div{border-left:1px solid var(--rule)}
@@ -134,11 +138,6 @@ strong{color:var(--ink);font-weight:600}
 /* value chain */
 .chain-wrap{background:var(--wash);border-radius:6px;padding:1.1rem 1.1rem 1.2rem;display:grid;gap:.8rem;margin-top:.4rem}
 .chain-wrap .cap{font-size:.84rem;color:var(--muted)}
-.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;counter-reset:step}
-.chain div{background:var(--page);border-top:2px solid var(--navy);border-radius:0 0 4px 4px;padding:.7rem .8rem .8rem;display:grid;gap:.2rem;align-content:start}
-.chain b{font-size:.88rem;color:var(--navy);font-weight:600}
-.chain span{font-size:.8rem;color:var(--muted);line-height:1.45}
-@media (max-width:640px){.chain{grid-template-columns:1fr 1fr}}
 
 /* courses */
 .courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 2rem;font-size:.92rem}
@@ -163,24 +162,6 @@ strong{color:var(--ink);font-weight:600}
 .eq{font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--navy);background:var(--wash);border-radius:6px;padding:.9rem 1.2rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.25rem}
 .eq sup{font-size:.68em}
 .eq .note{font-family:var(--sans);font-style:normal;font-size:.85rem;color:var(--muted)}
-
-ol.questions{margin:0;padding:0;list-style:none;display:grid;gap:.75rem;counter-reset:q}
-ol.questions li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);counter-increment:q}
-ol.questions li::before{content:counter(q);font-family:var(--serif);color:var(--blue);font-size:1.1rem;line-height:1.5}
-
-/* scenario table */
-.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
-table{border-collapse:collapse;width:100%;min-width:32rem;font-size:.92rem;font-variant-numeric:tabular-nums}
-th,td{padding:.65rem .95rem;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
-th{font-weight:500;color:var(--muted);font-size:.8rem;background:var(--wash)}
-th:first-child,td:first-child{text-align:left}
-tr:last-child td{border-bottom:0}
-tr.total td{color:var(--navy);font-weight:600;background:var(--blue-soft)}
-
-.sectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem}
-.sector{display:grid;gap:.25rem;align-content:start}
-.sector p{font-size:.96rem}
-@media (max-width:640px){.sectors{grid-template-columns:1fr}}
 
 /* next-page link */
 .next{display:flex;justify-content:flex-end;padding-top:1.5rem;border-top:1px solid var(--rule)}
@@ -210,7 +191,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
   nav{flex-direction:row;flex-wrap:wrap;gap:0 1.25rem}
   nav a{border-left:0;padding:.35rem 0;border-bottom:2px solid transparent}
   nav a[aria-current="page"]{border-bottom-color:var(--sky)}
-  .side-links,.side-contact{display:none}
+  .side-contact{display:none}
   main{padding-block:2.25rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .mobile-contact{display:grid}
   section.view{gap:2.5rem}
@@ -246,11 +227,11 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 .refs{font-size:.85rem;color:var(--muted);display:grid;gap:.35rem;padding-left:1.1rem}
 
 /* about interests */
-.interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.interests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .interest{background:var(--wash);border-radius:6px;padding:1.2rem 1.3rem 1.3rem;display:grid;gap:.45rem;align-content:start}
 .interest h3{color:var(--navy)}
 .interest p{font-size:.95rem}
-@media (max-width:640px){.interests{grid-template-columns:1fr}}
+@media (max-width:860px){.interests{grid-template-columns:1fr}}
 
 /* nuclear breakdown */
 .breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
@@ -258,25 +239,6 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 .breakdown b{font-size:.88rem;color:var(--navy);font-weight:600}
 .breakdown span{font-size:.82rem;color:var(--muted);line-height:1.45}
 @media (max-width:520px){.breakdown{grid-template-columns:1fr}}
-
-/* investments */
-.picks{display:grid}
-.pick{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.3rem 1.75rem;padding-block:1.25rem;border-bottom:1px solid var(--rule)}
-.pick:first-child{padding-top:.35rem}
-.pick:last-child{border-bottom:0}
-.pick .co{display:grid;gap:.1rem;align-content:start}
-.pick .co b{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--navy);line-height:1.2}
-.pick .co span{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
-.pick .why{display:grid;gap:.45rem;min-width:0}
-.pick .lesson{font-size:.92rem;color:var(--ink)}
-.pick .lesson em{font-style:normal;color:var(--blue);font-weight:500;margin-right:.35rem}
-.verdict{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:500;padding:.12rem .55rem;border-radius:3px;justify-self:start}
-.verdict.up{color:#17603F;background:#E3F2EA}
-.verdict.down{color:#9A2F2F;background:#F8E6E6}
-@media (max-width:520px){.pick{grid-template-columns:1fr;gap:.4rem}}
-.takeaways{counter-reset:t;list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
-.takeaways li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);counter-increment:t}
-.takeaways li::before{content:counter(t);font-family:var(--serif);color:var(--blue);font-size:1.1rem;line-height:1.5}
 </style>
 
 </head>
@@ -292,11 +254,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
     <a href="#research">Research</a>
-    <a href="#investing">Investing</a>
   </nav>
-  <div class="side-links">
-    <a href="https://github.com/holdenmacavoy" target="_blank" rel="noopener">GitHub</a>
-  </div>
   <div class="side-contact">
     <span class="email" id="email">holdenmacavoy@gmail.com</span>
     <span>San Diego, California</span>
@@ -310,25 +268,29 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 <section class="view" id="v-home">
   <div class="hello">
     <h1>Hi, I'm Holden.</h1>
-    <p class="lead">I'm a senior at UC San Diego studying economics, with a minor in math. I research health economics and spend most of my free time on markets and investing.</p>
-    <p>Last summer I interned at Deepsense in Berlin, doing due diligence on nuclear energy and other deep tech. Before that I spent two quarters as a pedagogy and learning apprentice in UCSD's economics department. I'm applying to master's programs for Fall 2027.</p>
+    <p class="lead">I'm a senior at UC San Diego (Muir College, Class of 2027), finishing a B.S. in Economics with a Mathematics minor and a 4.0 GPA. I do empirical research in health economics, and I'm applying to master's programs in finance, business analytics, and economics for Fall 2027.</p>
+    <p>Last summer I interned in Growth &amp; Operations at Deepsense in Berlin, doing due diligence on nuclear energy and other deep tech. Before that I spent two quarters as a Pedagogy and Learning Apprentice in UCSD's Economics Department.</p>
+  </div>
+
+  <div class="block">
+    <div class="sec-head"><h2>Academic &amp; quantitative snapshot</h2></div>
+    <div class="snap" aria-label="Academic and quantitative snapshot">
+      <div><span>GPA</span><b>4.0</b></div>
+      <div><span>Degree</span><b>B.S. Economics + Mathematics minor</b></div>
+      <div><span>Coursework</span><b>Econometrics, optimization, and data science</b></div>
+      <div><span>Tools</span><b>R · Python · Stata · SQL · Excel</b></div>
+    </div>
   </div>
 
   <div class="now" aria-label="At the moment">
     <div><span>Now</span><b>Final year at UC San Diego</b></div>
-    <div><span>Writing</span><b>Meta’s AI investment and U.S. health spending</b></div>
-    <div><span>Next</span><b>Master's in economics or finance, Fall 2027</b></div>
+    <div><span>Writing</span><b>Health Capital and US Healthcare Spending</b></div>
+    <div><span>Next</span><b>Master's programs, Fall 2027</b></div>
   </div>
 
   <div class="block">
     <div class="sec-head"><h2>Selected work</h2></div>
     <div class="work">
-      <article class="card" style="grid-column:1/-1">
-        <span class="overline">Equity research &middot; November 12, 2026</span>
-        <h3>Meta and the opportunity cost of AI compute</h3>
-        <p>Meta is buying more computing power for its own AI models. How much revenue could it earn by renting some of that capacity out instead?</p>
-        <a class="more" href="./meta.html">Read the article</a>
-      </article>
       <div class="card feature">
         <div class="text">
           <span class="overline">Working paper, November 2026</span>
@@ -343,15 +305,15 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
       </div>
       <div class="card">
         <span class="overline">Deepsense, Summer 2026</span>
-        <h3>Nuclear energy due diligence</h3>
-        <p>Research on small modular reactors for an early-stage deep tech investor, alongside work on data center cooling and satellite communications.</p>
+        <h3>Deep-tech due diligence in Berlin</h3>
+        <p>Research on small modular reactors for an early-stage deep tech firm, alongside work on data center cooling and satellite communications.</p>
         <a class="more" href="#experience">See the internship</a>
       </div>
       <div class="card">
-        <span class="overline">Investing</span>
-        <h3>What's worked and what hasn't</h3>
-        <p>My best and worst investments, why they went the way they did, and what I took from each.</p>
-        <a class="more" href="#investing">Read the overview</a>
+        <span class="overline">UC San Diego</span>
+        <h3>Economics teaching and quantitative coursework</h3>
+        <p>Two quarters as a Pedagogy and Learning Apprentice, alongside econometrics, nonlinear optimization, and data science.</p>
+        <a class="more" href="#experience">See experience</a>
       </div>
     </div>
   </div>
@@ -359,8 +321,8 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
   <div class="block">
     <div class="sec-head"><h2>Recent</h2></div>
     <div class="log">
+      <div><time>Dec 2026</time><span>Applying to master's programs in finance, business analytics, and economics for Fall 2027.</span></div>
       <div><time>Nov 2026</time><span>Finished a working paper, <a href="#research">Health Capital and US Healthcare Spending</a>.</span></div>
-      <div><time>Nov 2026</time><span>Launched this site.</span></div>
       <div><time>Summer 2026</time><span>Growth &amp; Operations intern at Deepsense in Berlin, while studying abroad with CIEE.</span></div>
       <div><time>Winter 2026</time><span>Pedagogy and learning apprentice for ECON 110A with Dr. Candido.</span></div>
       <div><time>Fall 2025</time><span>Pedagogy and learning apprentice for ECON 1 with Professor Levkoff.</span></div>
@@ -369,7 +331,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 
   <div class="block mobile-contact">
     <div class="sec-head"><h2>Contact</h2></div>
-    <p><span style="user-select:all;color:var(--ink)">holdenmacavoy@gmail.com</span> · <a href="https://github.com/holdenmacavoy" target="_blank" rel="noopener">GitHub</a></p>
+    <p><span style="user-select:all;color:var(--ink)">holdenmacavoy@gmail.com</span></p>
   </div>
 
   <div class="next"><a href="#about"><span>Next</span><b>About me</b></a></div>
@@ -382,14 +344,14 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
     <p class="lead">I grew up in Norwell, a small town south of Boston, and came out to San Diego for college. I'm finishing a B.S. in Economics at Muir College with a math minor and a 4.0 GPA.</p>
   </div>
   <div class="block">
-    <p>Alongside economics I've taken proof-based math, nonlinear optimization and data science. I lean on that background most in my research, where I do the empirical work in R.</p>
+    <p>Alongside economics I've taken proof-based math, nonlinear optimization, econometrics, and data science. I lean on that background most in my research, where I do the empirical work in R.</p>
     <p>Most of what I care about comes back to health. In 2019 the United States spent 16.5% of GDP on health care, close to double the average across the 37 countries I studied, and still had a lower life expectancy than that average. Working out why is what my research is about.</p>
-    <p>Last summer in Berlin I saw the investing side up close, doing due diligence for Deepsense on nuclear energy and other deep tech. It was the first time my research fed into a real decision, and I want more of that.</p>
+    <p>Last summer in Berlin I saw applied due diligence up close at Deepsense, working on nuclear energy and other deep tech. It was the first time my research fed into a real decision, and I want more of that.</p>
   </div>
 
   <div class="block">
     <div class="sec-head"><h2>What's next</h2></div>
-    <p>I'm applying to master's programs in economics and finance for Fall 2027. After that I'd like to work in investment research or economic research, ideally somewhere the analysis changes what gets funded.</p>
+    <p>I'm applying to master's programs in finance and economics for Fall 2027. I want to keep applying quantitative analysis and research to high-impact decisions.</p>
   </div>
 
   <div class="block">
@@ -404,10 +366,6 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
         <p>I'm a big Arsenal fan and watch as much Premier League and international football as I can. In high school I played on the varsity soccer team and captained the varsity tennis team.</p>
       </div>
       <div class="interest">
-        <h3>Markets and AI</h3>
-        <p>When I'm not doing coursework I'm usually reading about markets, and lately about the companies building AI infrastructure. More on that on my <a href="#investing">investing page</a>.</p>
-      </div>
-      <div class="interest">
         <h3>Travel and photography</h3>
         <p>I love traveling, and photography is a big part of how I do it. Studying in Berlin gave me a summer to see as much of Europe as I could.</p>
       </div>
@@ -420,7 +378,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 <section class="view" id="v-experience" hidden>
   <div class="page-head">
     <h1>Experience</h1>
-    <p class="lead">Due diligence for a deep tech investor in Berlin, two quarters helping teach economics at UCSD, and the coursework behind both.</p>
+    <p class="lead">Due diligence in Berlin, two quarters helping teach economics at UCSD, chapter finance leadership, and the quantitative coursework behind them.</p>
   </div>
 
   <div class="block">
@@ -431,7 +389,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
         <div class="body">
           <h3>Growth &amp; Operations Intern</h3>
           <p class="where">Deepsense, Berlin</p>
-          <p>Deepsense invests in early-stage deep tech. I worked on the research side, and most of my time went to nuclear energy.</p>
+          <p>Deepsense works with early-stage deep tech. I worked on the research side, and most of my time went to nuclear energy.</p>
           <ul>
             <li>Did technology due diligence on small modular reactors, looking at the competing reactor designs, the companies developing them and what stands between them and commercial deployment.</li>
             <li>Researched data center cooling, where power and heat are becoming hard limits on how fast AI capacity can grow.</li>
@@ -458,7 +416,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
           <p>A two-quarter teaching role supporting economics courses.</p>
           <ul>
             <li><strong>Fall 2025, ECON 1 (Principles of Microeconomics)</strong> with Professor Levkoff. Ran exam reviews and office hours, and helped students get used to Uflo, the AI learning platform used in the course.</li>
-            <li><strong>Winter 2026, ECON 110A (Long-Run Macroeconomics)</strong> with Dr. Candido.</li>
+            <li><strong>Winter 2026, ECON 110A (Long-Run Macroeconomics)</strong> with Dr. Candido, supporting undergraduate coursework and student learning.</li>
           </ul>
           <div class="tags"><span>Teaching</span><span>Microeconomics</span><span>Macroeconomics</span></div>
         </div>
@@ -467,7 +425,26 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
   </div>
 
   <div class="block">
-    <div class="sec-head"><h2>Education</h2></div>
+    <div class="sec-head"><h2>Leadership</h2></div>
+    <div class="entries">
+      <div class="entry">
+        <div class="when">2025</div>
+        <div class="body">
+          <h3>Treasurer</h3>
+          <p class="where">Pi Kappa Alpha, Kappa Phi Chapter at UC San Diego</p>
+          <ul>
+            <li>Managed chapter budgeting, quarterly dues invoicing, and receivables through Greekbill.</li>
+            <li>Handled organizational non-profit banking and seasonal cash-flow planning for national assessments.</li>
+            <li>Built an interconnected financial tracking spreadsheet for the executive board.</li>
+          </ul>
+          <div class="tags"><span>Budgeting</span><span>Receivables</span><span>Cash-flow planning</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="sec-head"><h2>Education &amp; quantitative coursework</h2></div>
     <div class="entries">
       <div class="entry">
         <div class="when">2023 – 2027</div>
@@ -497,11 +474,11 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
   </div>
 
   <div class="block">
-    <div class="sec-head"><h2>Skills</h2></div>
+    <div class="sec-head"><h2>Technical &amp; analytical skills</h2></div>
     <dl class="skills" style="margin:0">
       <div><dt>Languages</dt><dd>R, Python, Stata, SQL</dd></div>
-      <div><dt>Tools</dt><dd>Excel, Git, Streamlit, SQLite</dd></div>
-      <div><dt>Methods</dt><dd>Econometrics, growth models, optimization, scenario analysis, market sizing</dd></div>
+      <div><dt>Tools</dt><dd>Excel, Streamlit, SQLite</dd></div>
+      <div><dt>Methods</dt><dd>Econometrics, growth models, nonlinear optimization, scenario analysis, market sizing</dd></div>
     </dl>
   </div>
   <div class="next"><a href="#research"><span>Next</span><b>Research</b></a></div>
@@ -509,13 +486,6 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 
 <!-- RESEARCH -->
 <section class="view" id="v-research" hidden>
-  <article class="card" style="margin-bottom:2.5rem">
-    <span class="overline">Equity research &middot; November 12, 2026</span>
-    <h2>The Cost of an Ambitious CEO</h2>
-    <p>What could Meta earn by renting out some of the computing power it uses to train and run its own AI models? I use public contracts to estimate six months of gross rental revenue for three hypothetical leases of 250 MW, 1 GW and 2 GW.</p>
-    <a class="more" href="./meta.html">Read the Meta article</a>
-  </article>
-
   <div class="page-head">
     <span class="status" style="justify-self:start">Working paper</span>
     <h1>Health Capital and US Healthcare Spending</h1>
@@ -671,130 +641,13 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
       <li>NCD Risk Factor Collaboration (2024, 2026). Diabetes and obesity estimates. <em>The Lancet</em>; <em>Nature</em>.</li>
     </ul>
   </div>
-  <div class="next"><a href="#investing"><span>Next</span><b>Investing</b></a></div>
-</section>
-
-<!-- INVESTING -->
-<section class="view" id="v-investing" hidden>
-  <div class="page-head">
-    <h1>Investing</h1>
-    <p class="lead">I've been investing for about seven years. Nvidia was my first big win, and since then I've mostly bought and held a small number of companies I've researched myself.</p>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>What's worked</h2></div>
-    <div class="picks">
-      <div class="pick">
-        <div class="co"><b>Nvidia</b><span>NVDA</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>My first big win, and the stock that got me serious about investing. I held it as data center demand turned it into the center of the AI buildout.</p>
-          <p class="lesson"><em>Lesson</em>Letting a winner run mattered more than finding the perfect entry.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>Palantir</b><span>PLTR</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>I rotated part of my Nvidia gains into Palantir, betting that its software would become how governments and large companies actually put AI to work.</p>
-          <p class="lesson"><em>Lesson</em>Taking profits from one part of a trend and moving them to another part of it can work as well as adding to what has already run.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>AMD</b><span>AMD</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>I bought most of my position in the spring 2025 selloff, when tariff fears hit chip stocks hard, and sold in stages through 2026 as its AI chip business grew.</p>
-          <p class="lesson"><em>Lesson</em>A broad panic is a good time to buy companies you already understand. Selling in stages beat trying to time one exit.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>Alphabet</b><span>GOOGL</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>I bought through 2025 while the market worried that AI chatbots would hurt Google search, and sold in early 2026 after the stock rerated.</p>
-          <p class="lesson"><em>Lesson</em>When a strong business is priced for a disruption that hasn't happened yet, the fear can be the opportunity.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>What hasn't</h2></div>
-    <div class="picks">
-      <div class="pick">
-        <div class="co"><b>CoreWeave</b><span>CRWV</span></div>
-        <div class="why">
-          <span class="verdict down">Didn't work</span>
-          <p>I bought in June 2026, averaged down in July and sold in September. My own research had flagged its debt load and dilution, and I added anyway.</p>
-          <p class="lesson"><em>Lesson</em>Averaging down on a company with a stretched balance sheet adds risk, not value.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>IREN</b><span>IREN</span></div>
-        <div class="why">
-          <span class="verdict down">Didn't work</span>
-          <p>A bitcoin miner moving into AI data centers. I took a gain on part of the position, then held the rest through a reversal without a clear plan for when to get out.</p>
-          <p class="lesson"><em>Lesson</em>Decide on the exit before buying a volatile stock, not after.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>Salesforce</b><span>CRM</span></div>
-        <div class="why">
-          <span class="verdict down">Didn't work</span>
-          <p>I bought in late 2025 as a value play in software. Then the whole sector sold off on fears that AI would cut demand for software seats.</p>
-          <p class="lesson"><em>Lesson</em>Cheap can get cheaper when an entire sector gets repriced.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>What I follow</h2></div>
-    <div class="sectors">
-      <div class="sector">
-        <h3>AI infrastructure</h3>
-        <p>Data centers, GPU cloud providers and the chips behind them. Many of these companies move together, so I model them as one scenario instead of separate bets.</p>
-      </div>
-      <div class="sector">
-        <h3>Energy</h3>
-        <p>Nuclear and data center cooling, since power is becoming a real limit on AI buildout. Much of this comes from my internship research.</p>
-      </div>
-      <div class="sector">
-        <h3>Space</h3>
-        <p>Launch and satellite communications, where falling costs are opening up new markets.</p>
-      </div>
-      <div class="sector">
-        <h3>Fintech</h3>
-        <p>Digital banks that can grow deposits and lending at a lower cost per customer than traditional banks.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>How I value a growth company</h2></div>
-    <p>For high-growth companies that aren't profitable yet, a single price target hides most of the risk. I build three scenarios and make dilution explicit, since new share issuance can erase a lot of upside. Here's the framework with made-up numbers for a hypothetical company trading at $100 with 100 million shares.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Scenario</th><th>Probability</th><th>Revenue in 3 yrs</th><th>EV / Sales</th><th>Shares after dilution</th><th>Value per share</th></tr></thead>
-        <tbody>
-          <tr><td>Bear</td><td>25%</td><td>$2.0B</td><td>4x</td><td>125M</td><td>$64</td></tr>
-          <tr><td>Base</td><td>50%</td><td>$3.0B</td><td>5x</td><td>115M</td><td>$130</td></tr>
-          <tr><td>Bull</td><td>25%</td><td>$5.0B</td><td>7x</td><td>110M</td><td>$318</td></tr>
-          <tr class="total"><td>Weighted</td><td></td><td></td><td></td><td></td><td>$161</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted">Illustrative only, not a real company. Assumes no net debt, so enterprise value equals equity value. Weighted value = 0.25 × 64 + 0.5 × 130 + 0.25 × 318.</p>
-  </div>
-
-  <p class="small muted">None of this is investment advice.</p>
+  <div class="next"><a href="#experience"><span>Next</span><b>Experience</b></a></div>
 </section>
 
 <footer>
   <div class="inner">
     <span>Holden MacAvoy · San Diego, California</span>
-    <span>Updated November 2026</span>
+    <span>Updated December 2026</span>
   </div>
 </footer>
 </main>
@@ -802,7 +655,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 
 <script>
 (function(){
-  var views=["home","about","experience","research","investing"];
+  var views=["home","about","experience","research"];
   function show(){
     var h=(location.hash||"#home").slice(1);
     if(views.indexOf(h)<0)h="home";
@@ -810,7 +663,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
     document.querySelectorAll("nav a").forEach(function(a){
       if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
-    var titles={home:"Holden MacAvoy",about:"About · Holden MacAvoy",experience:"Experience · Holden MacAvoy",research:"Research · Holden MacAvoy",investing:"Investing · Holden MacAvoy"};
+    var titles={home:"Holden MacAvoy",about:"About · Holden MacAvoy",experience:"Experience · Holden MacAvoy",research:"Research · Holden MacAvoy"};
     document.title=titles[h];
     window.scrollTo(0,0);
   }
