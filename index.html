@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Health economics research, venture due diligence and investing.">
+<meta name="description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Health economics research and venture due diligence.">
 <meta name="author" content="Holden MacAvoy">
 <meta name="theme-color" content="#0F2142">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Holden MacAvoy">
-<meta property="og:description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Health economics research, venture due diligence and investing.">
+<meta property="og:description" content="Holden MacAvoy studies economics and mathematics at UC San Diego. Health economics research and venture due diligence.">
 <meta property="og:url" content="https://holdenmacavoy.com/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://holdenmacavoy.com/">
@@ -259,24 +259,6 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 .breakdown span{font-size:.82rem;color:var(--muted);line-height:1.45}
 @media (max-width:520px){.breakdown{grid-template-columns:1fr}}
 
-/* investments */
-.picks{display:grid}
-.pick{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.3rem 1.75rem;padding-block:1.25rem;border-bottom:1px solid var(--rule)}
-.pick:first-child{padding-top:.35rem}
-.pick:last-child{border-bottom:0}
-.pick .co{display:grid;gap:.1rem;align-content:start}
-.pick .co b{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--navy);line-height:1.2}
-.pick .co span{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
-.pick .why{display:grid;gap:.45rem;min-width:0}
-.pick .lesson{font-size:.92rem;color:var(--ink)}
-.pick .lesson em{font-style:normal;color:var(--blue);font-weight:500;margin-right:.35rem}
-.verdict{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:500;padding:.12rem .55rem;border-radius:3px;justify-self:start}
-.verdict.up{color:#17603F;background:#E3F2EA}
-.verdict.down{color:#9A2F2F;background:#F8E6E6}
-@media (max-width:520px){.pick{grid-template-columns:1fr;gap:.4rem}}
-.takeaways{counter-reset:t;list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
-.takeaways li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);counter-increment:t}
-.takeaways li::before{content:counter(t);font-family:var(--serif);color:var(--blue);font-size:1.1rem;line-height:1.5}
 </style>
 
 </head>
@@ -292,7 +274,6 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
     <a href="#research">Research</a>
-    <a href="#investing">Investing</a>
   </nav>
   <div class="side-links">
     <a href="https://github.com/holdenmacavoy" target="_blank" rel="noopener">GitHub</a>
@@ -310,7 +291,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 <section class="view" id="v-home">
   <div class="hello">
     <h1>Hi, I'm Holden.</h1>
-    <p class="lead">I'm a senior at UC San Diego studying economics, with a minor in math. I research health economics and spend most of my free time on markets and investing.</p>
+    <p class="lead">I'm a senior at UC San Diego studying economics, with a minor in math. I research health economics.</p>
     <p>Last summer I interned at Deepsense in Berlin, doing due diligence on nuclear energy and other deep tech. Before that I spent two quarters as a pedagogy and learning apprentice in UCSD's economics department. I'm applying to master's programs for Fall 2027.</p>
   </div>
 
@@ -341,17 +322,11 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
           <span class="cap">Health spending as a share of GDP in 2019: the United States against the average of the 37 countries in my sample.</span>
         </div>
       </div>
-      <div class="card">
+      <div class="card" style="grid-column:1/-1">
         <span class="overline">Deepsense, Summer 2026</span>
         <h3>Nuclear energy due diligence</h3>
         <p>Research on small modular reactors for an early-stage deep tech investor, alongside work on data center cooling and satellite communications.</p>
         <a class="more" href="#experience">See the internship</a>
-      </div>
-      <div class="card">
-        <span class="overline">Investing</span>
-        <h3>What's worked and what hasn't</h3>
-        <p>My best and worst investments, why they went the way they did, and what I took from each.</p>
-        <a class="more" href="#investing">Read the overview</a>
       </div>
     </div>
   </div>
@@ -404,8 +379,8 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
         <p>I'm a big Arsenal fan and watch as much Premier League and international football as I can. In high school I played on the varsity soccer team and captained the varsity tennis team.</p>
       </div>
       <div class="interest">
-        <h3>Markets and AI</h3>
-        <p>When I'm not doing coursework I'm usually reading about markets, and lately about the companies building AI infrastructure. More on that on my <a href="#investing">investing page</a>.</p>
+        <h3>AI infrastructure</h3>
+        <p>Outside of class, I like reading about the companies building AI infrastructure.</p>
       </div>
       <div class="interest">
         <h3>Travel and photography</h3>
@@ -671,124 +646,6 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
       <li>NCD Risk Factor Collaboration (2024, 2026). Diabetes and obesity estimates. <em>The Lancet</em>; <em>Nature</em>.</li>
     </ul>
   </div>
-  <div class="next"><a href="#investing"><span>Next</span><b>Investing</b></a></div>
-</section>
-
-<!-- INVESTING -->
-<section class="view" id="v-investing" hidden>
-  <div class="page-head">
-    <h1>Investing</h1>
-    <p class="lead">I've been investing for about seven years. Nvidia was my first big win, and since then I've mostly bought and held a small number of companies I've researched myself.</p>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>What's worked</h2></div>
-    <div class="picks">
-      <div class="pick">
-        <div class="co"><b>Nvidia</b><span>NVDA</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>My first big win, and the stock that got me serious about investing. I held it as data center demand turned it into the center of the AI buildout.</p>
-          <p class="lesson"><em>Lesson</em>Letting a winner run mattered more than finding the perfect entry.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>Palantir</b><span>PLTR</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>I rotated part of my Nvidia gains into Palantir, betting that its software would become how governments and large companies actually put AI to work.</p>
-          <p class="lesson"><em>Lesson</em>Taking profits from one part of a trend and moving them to another part of it can work as well as adding to what has already run.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>AMD</b><span>AMD</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>I bought most of my position in the spring 2025 selloff, when tariff fears hit chip stocks hard, and sold in stages through 2026 as its AI chip business grew.</p>
-          <p class="lesson"><em>Lesson</em>A broad panic is a good time to buy companies you already understand. Selling in stages beat trying to time one exit.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>Alphabet</b><span>GOOGL</span></div>
-        <div class="why">
-          <span class="verdict up">Worked</span>
-          <p>I bought through 2025 while the market worried that AI chatbots would hurt Google search, and sold in early 2026 after the stock rerated.</p>
-          <p class="lesson"><em>Lesson</em>When a strong business is priced for a disruption that hasn't happened yet, the fear can be the opportunity.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>What hasn't</h2></div>
-    <div class="picks">
-      <div class="pick">
-        <div class="co"><b>CoreWeave</b><span>CRWV</span></div>
-        <div class="why">
-          <span class="verdict down">Didn't work</span>
-          <p>I bought in June 2026, averaged down in July and sold in September. My own research had flagged its debt load and dilution, and I added anyway.</p>
-          <p class="lesson"><em>Lesson</em>Averaging down on a company with a stretched balance sheet adds risk, not value.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>IREN</b><span>IREN</span></div>
-        <div class="why">
-          <span class="verdict down">Didn't work</span>
-          <p>A bitcoin miner moving into AI data centers. I took a gain on part of the position, then held the rest through a reversal without a clear plan for when to get out.</p>
-          <p class="lesson"><em>Lesson</em>Decide on the exit before buying a volatile stock, not after.</p>
-        </div>
-      </div>
-      <div class="pick">
-        <div class="co"><b>Salesforce</b><span>CRM</span></div>
-        <div class="why">
-          <span class="verdict down">Didn't work</span>
-          <p>I bought in late 2025 as a value play in software. Then the whole sector sold off on fears that AI would cut demand for software seats.</p>
-          <p class="lesson"><em>Lesson</em>Cheap can get cheaper when an entire sector gets repriced.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>What I follow</h2></div>
-    <div class="sectors">
-      <div class="sector">
-        <h3>AI infrastructure</h3>
-        <p>Data centers, GPU cloud providers and the chips behind them. Many of these companies move together, so I model them as one scenario instead of separate bets.</p>
-      </div>
-      <div class="sector">
-        <h3>Energy</h3>
-        <p>Nuclear and data center cooling, since power is becoming a real limit on AI buildout. Much of this comes from my internship research.</p>
-      </div>
-      <div class="sector">
-        <h3>Space</h3>
-        <p>Launch and satellite communications, where falling costs are opening up new markets.</p>
-      </div>
-      <div class="sector">
-        <h3>Fintech</h3>
-        <p>Digital banks that can grow deposits and lending at a lower cost per customer than traditional banks.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head"><h2>How I value a growth company</h2></div>
-    <p>For high-growth companies that aren't profitable yet, a single price target hides most of the risk. I build three scenarios and make dilution explicit, since new share issuance can erase a lot of upside. Here's the framework with made-up numbers for a hypothetical company trading at $100 with 100 million shares.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Scenario</th><th>Probability</th><th>Revenue in 3 yrs</th><th>EV / Sales</th><th>Shares after dilution</th><th>Value per share</th></tr></thead>
-        <tbody>
-          <tr><td>Bear</td><td>25%</td><td>$2.0B</td><td>4x</td><td>125M</td><td>$64</td></tr>
-          <tr><td>Base</td><td>50%</td><td>$3.0B</td><td>5x</td><td>115M</td><td>$130</td></tr>
-          <tr><td>Bull</td><td>25%</td><td>$5.0B</td><td>7x</td><td>110M</td><td>$318</td></tr>
-          <tr class="total"><td>Weighted</td><td></td><td></td><td></td><td></td><td>$161</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted">Illustrative only, not a real company. Assumes no net debt, so enterprise value equals equity value. Weighted value = 0.25 × 64 + 0.5 × 130 + 0.25 × 318.</p>
-  </div>
-
-  <p class="small muted">None of this is investment advice.</p>
 </section>
 
 <footer>
@@ -802,7 +659,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
 
 <script>
 (function(){
-  var views=["home","about","experience","research","investing"];
+  var views=["home","about","experience","research"];
   function show(){
     var h=(location.hash||"#home").slice(1);
     if(views.indexOf(h)<0)h="home";
@@ -810,7 +667,7 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5re
     document.querySelectorAll("nav a").forEach(function(a){
       if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
-    var titles={home:"Holden MacAvoy",about:"About · Holden MacAvoy",experience:"Experience · Holden MacAvoy",research:"Research · Holden MacAvoy",investing:"Investing · Holden MacAvoy"};
+    var titles={home:"Holden MacAvoy",about:"About · Holden MacAvoy",experience:"Experience · Holden MacAvoy",research:"Research · Holden MacAvoy"};
     document.title=titles[h];
     window.scrollTo(0,0);
   }
