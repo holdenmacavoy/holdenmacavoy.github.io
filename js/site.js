@@ -27,8 +27,29 @@
   });
 
   document.querySelectorAll("details.toc").forEach(function (toc) {
-    if (window.matchMedia("(max-width: 900px)").matches) toc.removeAttribute("open");
+    if (window.matchMedia("(max-width: 980px)").matches) toc.removeAttribute("open");
   });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var nodes = document.querySelectorAll("[data-reveal]");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      nodes.forEach(function (node) { io.observe(node); });
+    } else {
+      nodes.forEach(function (node) { node.classList.add("is-in"); });
+    }
+  } else {
+    document.querySelectorAll("[data-reveal]").forEach(function (node) {
+      node.classList.add("is-in");
+    });
+  }
 
   var calc = document.querySelector("[data-rental-calc]");
   if (calc) {
