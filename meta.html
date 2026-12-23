@@ -1,89 +1,199 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Cost of an Ambitious CEO · Meta Platforms · Holden MacAvoy</title>
-<meta name="author" content="Holden MacAvoy">
-<meta name="description" content="What would Meta give up by keeping its next block of AI computing capacity in-house? Holden MacAvoy compares short-term rental scenarios with the case for Muse.">
-<link rel="canonical" href="https://holdenmacavoy.com/meta.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230F2142%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2238%22%20fill%3D%22%23ffffff%22%3EH%3C/text%3E%3C/svg%3E">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Cost of an Ambitious CEO · Meta Platforms · Holden MacAvoy</title>
+  <meta name="author" content="Holden MacAvoy">
+  <meta name="description" content="What would Meta give up by keeping its next block of AI computing capacity in-house? Holden MacAvoy compares short-term rental scenarios with the case for Muse.">
+  <meta name="theme-color" content="#0C1B33">
+  <link rel="canonical" href="https://holdenmacavoy.com/meta.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Cost of an Ambitious CEO">
+  <meta property="og:description" content="Zuck’s bet on an unproven agentic market in the midst of skyrocketing compute prices.">
+  <meta property="og:url" content="https://holdenmacavoy.com/meta.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="index.html">Holden <span>MacAvoy</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="experience.html">Experience</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<style>*{box-sizing:border-box}
-:root{--ink:#0f2142;--blue:#2457a8;--sub:#4d607a;--line:#d8e1eb;--sans:"IBM Plex Sans",Arial,sans-serif}
-body{margin:0;color:#212f43;background:white;font:1.22rem/1.65 Newsreader,Georgia,serif}
-header{background:var(--ink)}
-nav,footer,.by{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;font:500 .95rem/1.5 var(--sans)}
-nav,footer,.intro,.copy{width:min(90%,46rem);margin:auto}
-nav{min-height:4.6rem}nav a{color:white;text-decoration:none}nav a:first-child{font:500 1.45rem Newsreader,Georgia,serif}
-a{color:var(--blue);text-underline-offset:.19em;text-decoration-thickness:1px}
-a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.intro{padding:clamp(2.4rem,7vw,5rem) 0 2rem}
-small{display:block;font:600 .76rem/1.5 var(--sans);letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
-h1,h2,caption{font-weight:500;color:var(--ink);text-wrap:balance;line-height:1.12}
-h1{font-size:clamp(2.65rem,6.4vw,4.55rem);letter-spacing:-.04em;margin:1.1rem 0 .8rem}
-.deck{color:var(--sub);font-size:clamp(1.28rem,3vw,1.65rem);font-style:italic;line-height:1.35;margin:0 0 2rem}
-.by{border-block:1px solid var(--line);padding:1rem 0;color:var(--sub)}
-.copy{max-width:41rem}
-p{margin:0 0 1.18em}h2{margin:2.7rem 0 1rem;letter-spacing:-.02em;font-size:clamp(1.8rem,4vw,2.2rem)}
-li{padding-left:.25em;margin-bottom:.8em}li::marker{color:var(--blue)}ul{padding-left:1.25em}
-figure{margin:2rem 0}table{width:100%;border-collapse:collapse;font:400 clamp(.87rem,2vw,1rem)/1.4 var(--sans);font-variant-numeric:tabular-nums}
-caption{text-align:left;font:500 1.45rem/1.2 Newsreader,Georgia,serif;margin-bottom:.8rem}
-caption small{margin-bottom:.4rem}
-td,th{padding:.8rem clamp(.38rem,1.6vw,.95rem);text-align:right;border-bottom:1px solid var(--line)}
-th:first-child{text-align:left}thead{background:var(--ink);color:white}thead th{font-weight:500;white-space:nowrap}
-tbody th{font-weight:400}tr:nth-child(even){background:#f3f6fa}td{font-weight:600;color:var(--ink)}
-figcaption,.disc,footer{font:400 .92rem/1.55 var(--sans);color:var(--sub);margin-top:.75rem}
-blockquote{margin:2rem 0;padding:.4rem 0 .4rem 1.2rem;border-left:3px solid var(--blue);font-size:1.5rem;line-height:1.4;color:var(--ink)}
-.note{font-size:1.08rem}.disc{padding:1.25rem;background:#f3f6fa}
-footer{margin:3rem auto 0;border-top:1px solid var(--line);padding:1.5rem 0 3rem}
-@media(max-width:480px){body{font-size:1.13rem}.by{font-size:.86rem}nav{min-height:3.8rem}thead th{white-space:normal}}
-@media print{header,footer,.by a{display:none}body{font:11pt/1.4 Georgia}h2{break-after:avoid}figure{break-inside:avoid}}
-</style></head>
-<body id="top"><header><nav><a href="./">Holden MacAvoy</a><a href="./#research">← Research</a></nav></header>
-<main><article><div class="intro"><small>Equity research &nbsp; / &nbsp; NASDAQ &nbsp;·&nbsp; META</small>
-<h1>The Cost of an Ambitious CEO</h1><p class="deck">Zuck’s bet on an unproven agentic market in the midst of skyrocketing compute prices</p>
-<div class="by"><span>Holden MacAvoy &nbsp; · &nbsp; <time datetime="2026-11-12">November 12, 2026</time></span><a href="./Meta%20Article.pdf" download>Download PDF ↓</a></div></div>
-<div class="copy"><p>Meta is selling stock to fund compute it could be renting out at a premium. At about 19 times forward earnings and 22 times trailing, against a five-year median near 26, the stock looks cheap (<a href="https://www.gurufocus.com/news/9186232/a-look-at-meta-platforms-inc-meta-after-51-gain-gf-value-88286-vs-price-64137">GuruFocus</a>). I think that multiple understates what Meta gives up to train its frontier models and deploy Muse.</p>
-<p>The spending is visible, but the income Meta gives up by keeping every gigawatt for itself is a bit harder to see and measure. I am not arguing Meta should become a cloud provider. I am asking what Mark Zuckerberg’s all-in bet on personal agentic intelligence costs, measured against an alternative he could test today. Meta could lease a block of compute it can spare for six months and use the proceeds to help downsize the next equity raise.</p>
-<h2 id="capex-outrunning-cash">Capex outrunning cash</h2>
-<p>In the third quarter, Meta spent more on capital expenditures than its business generated in cash. Revenue grew 26% to $64.6 billion, so the core business is not the problem. Capex of $34.91 billion, including principal payments on finance leases, exceeded operating cash flow of $32.79 billion, with free cash flow coming in at negative $2.12 billion (<a href="https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm">Meta Q3 release</a>).</p>
-<p>Meta has built one of the best capital-light businesses in history. Ads on Instagram and Facebook carry very high margins with only modest physical investment. But we must begin to wonder whether the company is being converted into a capital-heavy one, and at what speed that conversion is taking place.</p>
-<h2 id="who-is-footing-the-bill">Who is footing the bill?</h2>
-<p>Shareholders are paying for this through dilution, and still the obligations behind the raise are far larger than the raise. Five days after earnings, Meta launched a stock plan that reached roughly $97.5 billion at pricing. It included $25 billion of Class A shares sold forward, $12.5 billion of mandatory convertible preferred, and a planned program of about $60 billion in new non-voting Class C shares (<a href="https://www.sec.gov/Archives/edgar/data/0001326801/000119312526431036/d116268dfwp.htm">Meta prospectus</a>, <a href="https://nationaltechnology.co.uk/Meta_plans_97_5bn_stock_offering_to_fuel_AI_development.php">National Technology</a>). The Class C structure lets Meta raise money without touching Zuckerberg’s voting control. However, everyone’s economic share of the company still shrinks. Underwriters have since taken up another $3.75 billion of Class A, and on November 5 Meta closed a $15 billion bond sale at coupons of 5.85% to 7.50% (<a href="https://www.sec.gov/Archives/edgar/data/0001326801/000119312526450074/d166273d8k.htm">Meta 8-K</a>, <a href="https://blockspace.media/insight/meta-closes-15-billion-offering/">Blockspace</a>).</p>
-<figure><table><caption><small>Table 01</small>Contractual obligations and exposure</caption><thead><tr><th scope="col">Obligation</th><th scope="col">USD billions</th></tr></thead><tbody><tr><th scope="row">Non-cancelable contractual commitments</th><td>$454.5</td></tr><tr><th scope="row">Of which due in 2027</th><td>$121.4</td></tr><tr><th scope="row">Leases signed but not yet commenced</th><td>$355.7</td></tr><tr><th scope="row">Maximum exposure under residual value guarantees on unconsolidated data center ventures</th><td>$41.5</td></tr></tbody></table><figcaption>The 2027 amount is included in the first row. Guarantees represent potential exposure.</figcaption></figure>
-<p>A year earlier, the contractual commitments were $81 billion. Much of the financing also sits off the balance sheet, such as the Hyperion campus venture with Blue Owl, a roughly $27 billion project funded largely with debt (<a href="https://www.airealist.ai/p/the-overbuild-put">The AI Realist</a>). Selling stock at about 19 times earnings to meet these bills seems to me to be expensive financing, particularly for a company with a business that produces as much free cash flow as Meta’s.</p>
-<h2 id="today-s-compute-demand">Today’s compute demand</h2>
-<p>Compute providers are disclosing rents that work out to $20 to $50 billion per gigawatt a year, depending on the contract length. Nebius said in August that three-to-six-month capacity could price at $40 to $50 million per megawatt, annualized, against $20 to $25 million on multi-year deals (<a href="https://www.tokenpost.com/news/technology/29995">TokenPost</a>). CoreWeave confirmed both tiers on its third-quarter call and said it is essentially sold out through 2027 (<a href="https://ph.investing.com/news/stock-market-news/earnings-call-transcript-coreweave-tops-q3-2026-forecast-and-shares-rise-57-93CH-2691026">Investing.com</a>). IREN signed a short-term contract at $40 million per megawatt in November (<a href="https://www.globenewswire.com/news-release/2026/11/05/3397020/0/en/iren-reports-q1-fy27-results.html">IREN</a>).</p>
-<p>Therefore, customers are paying double to skip the lines and access immediate compute. Rental prices rose through 2026, despite analysts’ complaints that hardware should, in theory, get cheaper to rent as it ages. The H100 is a 2022 Hopper chip, two architecture generations behind Nvidia’s current Rubin systems, and Silicon Data’s rental index for it climbed about 50% in eleven months (<a href="https://gr1d.us/insights/rent-vs-buy-gpu-servers">GR1D</a>).</p>
-<p>Regulation may also be tightening the supply side further. By the end of June, 116 municipalities had imposed data center moratoriums (<a href="https://www.cato.org/blog/turning-local-issue-federal-headache-problem-data-center-moratoriums">Cato</a>), and New York is holding permits for large facilities.</p>
-<h2 id="the-spacex-precedent">The SpaceX precedent</h2>
-<p>One other company held a large fleet built for its own models, and it chose to shift focus and rent this compute elsewhere. After merging with xAI, SpaceX leased its Colossus capacity to the labs it was competing with. Anthropic agreed to pay $1.25 billion a month under its original deal (<a href="https://www.datacenterdynamics.com/en/news/spacex-ipo-filing-reveals-anthropic-set-to-pay-musks-firm-125bn-a-month-to-rent-xai-data-center-space/">DCD</a>). Google pays $920 million a month under a contract running through June 2029 (<a href="https://www.cnbc.com/2026/06/05/google-to-pay-spacex-920-million-a-month-for-xai-compute-capacity.html">CNBC</a>).</p>
-<p>SpaceX kept developing Grok alongside those contracts. The situations differ. xAI was losing heavily and Grok had no ads business behind it. Even so, an operator with scarce active capacity decided that selling part of it beat spending all of it on an unproven product. Zuckerberg has called selling compute an option, but says Meta is using all it has today (<a href="https://news.sbs.co.kr/amp/news.amp?news_id=N1008651688">SBS</a>).</p>
-<h2 id="the-opportunity-cost">The opportunity cost</h2>
-<p>The capacity I care about is the next block that would go to frontier training or to expanding Muse. The GPUs ranking ads can stay on Meta’s own workloads. That business is growing 26%, and Meta has continued to leverage its excellent pricing power there. Renting the whole fleet would destroy value, so the argument is about the margin.</p>
-<p>At the short-term rate CoreWeave disclosed, the math on a single contract looks like this.</p>
-<figure><table><caption><small>Table 02</small>Gross rental revenue</caption><thead><tr><th scope="col">Capacity</th><th scope="col">3 months</th><th scope="col">6 months</th></tr></thead><tbody><tr><th scope="row">250 MW</th><td>$2.5B</td><td>$5B</td></tr><tr><th scope="row">1 GW</th><td>$10B</td><td>$20B</td></tr><tr><th scope="row">2 GW</th><td>$20B</td><td>$40B</td></tr></tbody></table><figcaption>Capacity in MW × $40 million per MW per year × months ÷ 12. Assumes full utilization before costs.</figcaption></figure>
-<p>These are gross revenue figures at about $40 million per megawatt, annualized, and my arithmetic. Two gigawatts rented for six months would gross about as much as the roughly $41 billion in underwritten equity offerings Meta has priced so far, if Meta could deliver and bill the full block. Price and serving costs decide what Meta would earn. Payment timing decides how much cash is on hand for the next campus. Here, the value of the internal work Meta would delay is what should decide whether the deal is worth taking.</p>
-<p>The slices are simply hypothetical scenarios. Reuters reported that Meta planned to have 7 gigawatts deployed by year-end (<a href="https://www.cnbc.com/2026/07/09/meta-to-put-ai-chip-into-production-in-september-report.html">CNBC/Reuters</a>). How much of that — and how fast — Meta could put in a customer’s hands today is still an open question.</p>
-<h2 id="what-the-compute-buys-instead">What the compute buys instead</h2>
-<p>The marginal compute is funding a product with users and an unproven revenue model. Muse, Meta’s personal AI agent, was set up by more than 10 million people in the U.S. and Canada in about six weeks, with about a quarter of them using it on any given day (<a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf">Meta Q3 call</a>). Meta offers $20 and $100 plans alongside a free tier. Deutsche Bank estimates the free tier costs Meta about $40 per user per month (<a href="https://www.fool.com/investing/2026/10/30/metas-muse-is-a-breakout-success-but-theres-one-gl/">Motley Fool</a>), though Meta has not disclosed the figure.</p>
-<p>Serving Muse is only one draw on the compute. The larger draw is training the frontier models underneath Muse, and Muse is the public face of that whole program. As outside buyers bid more for that compute, the opportunity cost of keeping it for this specific bet continues to rise.</p>
-<p>The plan to pay for Muse’s necessary compute has several parts. Most people use Muse free, businesses would pay a fee on transactions it helps complete, and heavier users subscribe. Zuckerberg told analysts the commerce tools behind that fee are still to be built, and that he expects serving costs to fall more than tenfold within a year (<a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf">Meta Q3 call</a>). Thus, the market Meta is spending to dominate has not yet proven itself.</p>
-<h2 id="rent-a-piece-fund-the-next-build">Rent a piece, fund the next build</h2>
-<p>Meta already owns a unique and valuable fleet. That is exactly why a split approach is worth testing. Meta could rent a block Meta can spare on three-to-six-month terms, use the proceeds to fund the next phase of the build, and take the capacity back when the lease ends. These short contracts keep the option alive, and the return date is one Meta can plan its compute needs around. Meta’s own CFO has listed selling compute directly among the options that could help fund the buildout more efficiently, while maintaining that Meta’s own products are the best use of its infrastructure (<a href="https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf">Meta Q2 call</a>).</p>
-<p>The first deal could be smaller than a gigawatt. The point is to find out what Meta can earn on a block it can spare. If that number impresses, part of the bill for the next campus may land on customers who need compute today, with less landing on shareholders.</p>
-<h2 id="the-case-for-zuckerberg">The case for Zuckerberg</h2>
-<p>There is a serious argument on the other side, and there is a lot that we, of course, cannot see from the outside.</p>
-<ul><li>Ads AI is the best use of compute Meta has. It is helping drive 26% revenue growth, and I am not suggesting that Meta disrupt that growth.</li><li>Meta says it is supply-constrained. CFO Susan Li told analysts in July that Meta has more worthwhile uses for compute than it has compute, the core ads business included (<a href="https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf">Meta Q2 call</a>).</li><li>He sees more value in what runs on the GPUs. Zuckerberg said Meta is getting offers for its compute at a meaningful premium to what it paid, and that selling it is an opportunity. He expects a significantly higher margin from selling intelligence built on that compute, and called it “foolish” to sell all of it for a short-term profit (<a href="https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf">Meta Q2 call</a>).</li><li>Cloud is a different business. It carries lower margins than ads, and Meta has never actually run one. Outside customers pay for networking, software and support, not only chips.</li></ul>
-<p>Zuckerberg has also been right before when the market doubted his spending. The metaverse is the counterexample, and both belong in the record for this analysis. Reality Labs lost $19.2 billion from operations in 2025, and Meta expects similarly sized losses this year (<a href="https://gamesbeat.com/?p=315517">GamesBeat</a>). The AI build is on another scale. Company-wide capex is projected at $135 to $145 billion this year, up from $72.2 billion in 2025.</p>
-<p>Nobody was bidding to rent the metaverse. Some of the infrastructure behind this bet can earn money from outside customers while Meta works out the kinks in its own AI deployment and figures out how to monetize its consumer-facing product.</p>
-<h2 id="what-would-change-the-picture">What would change the picture</h2>
-<p>At this time, the price of the ambition is showing up as dilution. Meta is asking shareholders to fund an unproven market while passing on one that is paying a significant premium today.</p>
-<blockquote>Before Meta sells more shares to fund the next campus, I would like to know how much customer-ready capacity it could lease for six months, and what it would have to delay to do it.</blockquote>
-<h2 id="notes-on-estimates">Notes on estimates</h2>
-<p class="note">Capacity. The 250 MW, 1 GW and 2 GW leases are hypothetical. The 7 gigawatt figure comes from a Reuters-reported internal memo describing a deployment plan. Meta does not disclose how much capacity is running or rentable.</p>
-<p class="note">Rental figures are gross revenue at CoreWeave’s disclosed short-term rate, before operating costs and the cost of running a cloud business. A large block from Meta could lower the price it receives.</p>
-<p class="note">Muse cost. Deutsche Bank’s $40 per user per month is an analyst estimate, and reports differ on whether the free allowance is weekly or monthly.</p>
-<p class="disc">I held shares in Meta Platforms when I wrote this article. I wrote this independent analysis for informational purposes. It does not constitute investment advice.</p></div></article></main>
-<footer><a href="./#research">← All research</a><a href="#top">Back to top ↑</a></footer></body></html>
+  <main id="main">
+    <article>
+      <header class="wrap article-hero">
+        <p class="kicker">Equity research · NASDAQ · META</p>
+        <h1>The Cost of an Ambitious CEO</h1>
+        <p class="dek">Zuck’s bet on an unproven agentic market in the midst of skyrocketing compute prices</p>
+        <div class="byline">
+          <span>Holden MacAvoy · <time datetime="2026-11-12">November 12, 2026</time></span>
+          <a href="./Meta%20Article.pdf" download>Download PDF</a>
+        </div>
+      </header>
+
+      <div class="wrap article-layout">
+        <details class="toc" open aria-label="Contents">
+          <summary class="kicker">Contents</summary>
+          <ol>
+            <li><a href="#capex-outrunning-cash">Capex outrunning cash</a></li>
+            <li><a href="#who-is-footing-the-bill">Who is footing the bill?</a></li>
+            <li><a href="#today-s-compute-demand">Today’s compute demand</a></li>
+            <li><a href="#the-spacex-precedent">The SpaceX precedent</a></li>
+            <li><a href="#the-opportunity-cost">The opportunity cost</a></li>
+            <li><a href="#calculator">Scenario calculator</a></li>
+            <li><a href="#what-the-compute-buys-instead">What the compute buys instead</a></li>
+            <li><a href="#rent-a-piece-fund-the-next-build">Rent a piece, fund the next build</a></li>
+            <li><a href="#the-case-for-zuckerberg">The case for Zuckerberg</a></li>
+            <li><a href="#what-would-change-the-picture">What would change the picture</a></li>
+            <li><a href="#notes-on-estimates">Notes on estimates</a></li>
+          </ol>
+        </details>
+
+        <div class="article-body">
+          <p>Meta is selling stock to fund compute it could be renting out at a premium. At about 19 times forward earnings and 22 times trailing, against a five-year median near 26, the stock looks cheap (<a href="https://www.gurufocus.com/news/9186232/a-look-at-meta-platforms-inc-meta-after-51-gain-gf-value-88286-vs-price-64137">GuruFocus</a>). I think that multiple understates what Meta gives up to train its frontier models and deploy Muse.</p>
+          <p>The spending is visible, but the income Meta gives up by keeping every gigawatt for itself is a bit harder to see and measure. I am not arguing Meta should become a cloud provider. I am asking what Mark Zuckerberg’s all-in bet on personal agentic intelligence costs, measured against an alternative he could test today. Meta could lease a block of compute it can spare for six months and use the proceeds to help downsize the next equity raise.</p>
+
+          <h2 id="capex-outrunning-cash">Capex outrunning cash</h2>
+          <p>In the third quarter, Meta spent more on capital expenditures than its business generated in cash. Revenue grew 26% to $64.6 billion, so the core business is not the problem. Capex of $34.91 billion, including principal payments on finance leases, exceeded operating cash flow of $32.79 billion, with free cash flow coming in at negative $2.12 billion (<a href="https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm">Meta Q3 release</a>).</p>
+          <p>Meta has built one of the best capital-light businesses in history. Ads on Instagram and Facebook carry very high margins with only modest physical investment. But we must begin to wonder whether the company is being converted into a capital-heavy one, and at what speed that conversion is taking place.</p>
+
+          <h2 id="who-is-footing-the-bill">Who is footing the bill?</h2>
+          <p>Shareholders are paying for this through dilution, and still the obligations behind the raise are far larger than the raise. Five days after earnings, Meta launched a stock plan that reached roughly $97.5 billion at pricing. It included $25 billion of Class A shares sold forward, $12.5 billion of mandatory convertible preferred, and a planned program of about $60 billion in new non-voting Class C shares (<a href="https://www.sec.gov/Archives/edgar/data/0001326801/000119312526431036/d116268dfwp.htm">Meta prospectus</a>, <a href="https://nationaltechnology.co.uk/Meta_plans_97_5bn_stock_offering_to_fuel_AI_development.php">National Technology</a>). The Class C structure lets Meta raise money without touching Zuckerberg’s voting control. However, everyone’s economic share of the company still shrinks. Underwriters have since taken up another $3.75 billion of Class A, and on November 5 Meta closed a $15 billion bond sale at coupons of 5.85% to 7.50% (<a href="https://www.sec.gov/Archives/edgar/data/0001326801/000119312526450074/d166273d8k.htm">Meta 8-K</a>, <a href="https://blockspace.media/insight/meta-closes-15-billion-offering/">Blockspace</a>).</p>
+          <figure>
+            <div class="tablewrap">
+              <table>
+                <caption><small>Table 01</small> Contractual obligations and exposure</caption>
+                <thead><tr><th scope="col">Obligation</th><th scope="col">USD billions</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Non-cancelable contractual commitments</th><td>$454.5</td></tr>
+                  <tr><th scope="row">Of which due in 2027</th><td>$121.4</td></tr>
+                  <tr><th scope="row">Leases signed but not yet commenced</th><td>$355.7</td></tr>
+                  <tr><th scope="row">Maximum exposure under residual value guarantees on unconsolidated data center ventures</th><td>$41.5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>The 2027 amount is included in the first row. Guarantees represent potential exposure.</figcaption>
+          </figure>
+          <p>A year earlier, the contractual commitments were $81 billion. Much of the financing also sits off the balance sheet, such as the Hyperion campus venture with Blue Owl, a roughly $27 billion project funded largely with debt (<a href="https://www.airealist.ai/p/the-overbuild-put">The AI Realist</a>). Selling stock at about 19 times earnings to meet these bills seems to me to be expensive financing, particularly for a company with a business that produces as much free cash flow as Meta’s.</p>
+
+          <h2 id="today-s-compute-demand">Today’s compute demand</h2>
+          <p>Compute providers are disclosing rents that work out to $20 to $50 billion per gigawatt a year, depending on the contract length. Nebius said in August that three-to-six-month capacity could price at $40 to $50 million per megawatt, annualized, against $20 to $25 million on multi-year deals (<a href="https://www.tokenpost.com/news/technology/29995">TokenPost</a>). CoreWeave confirmed both tiers on its third-quarter call and said it is essentially sold out through 2027 (<a href="https://ph.investing.com/news/stock-market-news/earnings-call-transcript-coreweave-tops-q3-2026-forecast-and-shares-rise-57-93CH-2691026">Investing.com</a>). IREN signed a short-term contract at $40 million per megawatt in November (<a href="https://www.globenewswire.com/news-release/2026/11/05/3397020/0/en/iren-reports-q1-fy27-results.html">IREN</a>).</p>
+          <p>Therefore, customers are paying double to skip the lines and access immediate compute. Rental prices rose through 2026, despite analysts’ complaints that hardware should, in theory, get cheaper to rent as it ages. The H100 is a 2022 Hopper chip, two architecture generations behind Nvidia’s current Rubin systems, and Silicon Data’s rental index for it climbed about 50% in eleven months (<a href="https://gr1d.us/insights/rent-vs-buy-gpu-servers">GR1D</a>).</p>
+          <p>Regulation may also be tightening the supply side further. By the end of June, 116 municipalities had imposed data center moratoriums (<a href="https://www.cato.org/blog/turning-local-issue-federal-headache-problem-data-center-moratoriums">Cato</a>), and New York is holding permits for large facilities.</p>
+
+          <h2 id="the-spacex-precedent">The SpaceX precedent</h2>
+          <p>One other company held a large fleet built for its own models, and it chose to shift focus and rent this compute elsewhere. After merging with xAI, SpaceX leased its Colossus capacity to the labs it was competing with. Anthropic agreed to pay $1.25 billion a month under its original deal (<a href="https://www.datacenterdynamics.com/en/news/spacex-ipo-filing-reveals-anthropic-set-to-pay-musks-firm-125bn-a-month-to-rent-xai-data-center-space/">DCD</a>). Google pays $920 million a month under a contract running through June 2029 (<a href="https://www.cnbc.com/2026/06/05/google-to-pay-spacex-920-million-a-month-for-xai-compute-capacity.html">CNBC</a>).</p>
+          <p>SpaceX kept developing Grok alongside those contracts. The situations differ. xAI was losing heavily and Grok had no ads business behind it. Even so, an operator with scarce active capacity decided that selling part of it beat spending all of it on an unproven product. Zuckerberg has called selling compute an option, but says Meta is using all it has today (<a href="https://news.sbs.co.kr/amp/news.amp?news_id=N1008651688">SBS</a>).</p>
+
+          <h2 id="the-opportunity-cost">The opportunity cost</h2>
+          <p>The capacity I care about is the next block that would go to frontier training or to expanding Muse. The GPUs ranking ads can stay on Meta’s own workloads. That business is growing 26%, and Meta has continued to leverage its excellent pricing power there. Renting the whole fleet would destroy value, so the argument is about the margin.</p>
+          <p>At the short-term rate CoreWeave disclosed, the math on a single contract looks like this.</p>
+          <figure>
+            <div class="tablewrap">
+              <table>
+                <caption><small>Table 02</small> Gross rental revenue</caption>
+                <thead><tr><th scope="col">Capacity</th><th scope="col">3 months</th><th scope="col">6 months</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">250 MW</th><td>$2.5B</td><td>$5B</td></tr>
+                  <tr><th scope="row">1 GW</th><td>$10B</td><td>$20B</td></tr>
+                  <tr><th scope="row">2 GW</th><td>$20B</td><td>$40B</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Capacity in MW × $40 million per MW per year × months ÷ 12. Assumes full utilization before costs.</figcaption>
+          </figure>
+          <p>These are gross revenue figures at about $40 million per megawatt, annualized, and my arithmetic. Two gigawatts rented for six months would gross about as much as the roughly $41 billion in underwritten equity offerings Meta has priced so far, if Meta could deliver and bill the full block. Price and serving costs decide what Meta would earn. Payment timing decides how much cash is on hand for the next campus. Here, the value of the internal work Meta would delay is what should decide whether the deal is worth taking.</p>
+          <p>The slices are simply hypothetical scenarios. Reuters reported that Meta planned to have 7 gigawatts deployed by year-end (<a href="https://www.cnbc.com/2026/07/09/meta-to-put-ai-chip-into-production-in-september-report.html">CNBC/Reuters</a>). How much of that — and how fast — Meta could put in a customer’s hands today is still an open question.</p>
+
+          <h2 id="calculator">Scenario calculator</h2>
+          <div class="calc" data-rental-calc>
+            <h3>Hypothetical gross rental revenue</h3>
+            <p class="note">This calculator uses the same arithmetic as Table 02. It estimates <strong>gross rental revenue</strong>, not profit and not cash flow. Operating costs, utilization below 100%, serving costs, taxes, and payment timing are not included. A large block from Meta could also lower the price it receives.</p>
+            <div class="presets">
+              <button type="button" data-preset data-mw="250" data-months="6">250 MW · 6 months</button>
+              <button type="button" data-preset data-mw="1000" data-months="6">1 GW · 6 months</button>
+              <button type="button" data-preset data-mw="2000" data-months="6">2 GW · 6 months</button>
+            </div>
+            <div class="calc-grid">
+              <label>Capacity (MW)<input name="capacity" type="number" min="1" step="1" value="1000"></label>
+              <label>Term (months)<input name="months" type="number" min="1" max="36" step="1" value="6"></label>
+              <label>Rate ($ million / MW-year)<input name="rate" type="number" min="1" step="1" value="40"></label>
+            </div>
+            <p class="kicker">Gross rental revenue</p>
+            <p class="gross" data-gross>$20B</p>
+            <p class="note" data-formula></p>
+          </div>
+
+          <h2 id="what-the-compute-buys-instead">What the compute buys instead</h2>
+          <p>The marginal compute is funding a product with users and an unproven revenue model. Muse, Meta’s personal AI agent, was set up by more than 10 million people in the U.S. and Canada in about six weeks, with about a quarter of them using it on any given day (<a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf">Meta Q3 call</a>). Meta offers $20 and $100 plans alongside a free tier. Deutsche Bank estimates the free tier costs Meta about $40 per user per month (<a href="https://www.fool.com/investing/2026/10/30/metas-muse-is-a-breakout-success-but-theres-one-gl/">Motley Fool</a>), though Meta has not disclosed the figure.</p>
+          <p>Serving Muse is only one draw on the compute. The larger draw is training the frontier models underneath Muse, and Muse is the public face of that whole program. As outside buyers bid more for that compute, the opportunity cost of keeping it for this specific bet continues to rise.</p>
+          <p>The plan to pay for Muse’s necessary compute has several parts. Most people use Muse free, businesses would pay a fee on transactions it helps complete, and heavier users subscribe. Zuckerberg told analysts the commerce tools behind that fee are still to be built, and that he expects serving costs to fall more than tenfold within a year (<a href="https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf">Meta Q3 call</a>). Thus, the market Meta is spending to dominate has not yet proven itself.</p>
+
+          <h2 id="rent-a-piece-fund-the-next-build">Rent a piece, fund the next build</h2>
+          <p>Meta already owns a unique and valuable fleet. That is exactly why a split approach is worth testing. Meta could rent a block Meta can spare on three-to-six-month terms, use the proceeds to fund the next phase of the build, and take the capacity back when the lease ends. These short contracts keep the option alive, and the return date is one Meta can plan its compute needs around. Meta’s own CFO has listed selling compute directly among the options that could help fund the buildout more efficiently, while maintaining that Meta’s own products are the best use of its infrastructure (<a href="https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf">Meta Q2 call</a>).</p>
+          <p>The first deal could be smaller than a gigawatt. The point is to find out what Meta can earn on a block it can spare. If that number impresses, part of the bill for the next campus may land on customers who need compute today, with less landing on shareholders.</p>
+
+          <h2 id="the-case-for-zuckerberg">The case for Zuckerberg</h2>
+          <p>There is a serious argument on the other side, and there is a lot that we, of course, cannot see from the outside.</p>
+          <ul>
+            <li>Ads AI is the best use of compute Meta has. It is helping drive 26% revenue growth, and I am not suggesting that Meta disrupt that growth.</li>
+            <li>Meta says it is supply-constrained. CFO Susan Li told analysts in July that Meta has more worthwhile uses for compute than it has compute, the core ads business included (<a href="https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf">Meta Q2 call</a>).</li>
+            <li>He sees more value in what runs on the GPUs. Zuckerberg said Meta is getting offers for its compute at a meaningful premium to what it paid, and that selling it is an opportunity. He expects a significantly higher margin from selling intelligence built on that compute, and called it “foolish” to sell all of it for a short-term profit (<a href="https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf">Meta Q2 call</a>).</li>
+            <li>Cloud is a different business. It carries lower margins than ads, and Meta has never actually run one. Outside customers pay for networking, software and support, not only chips.</li>
+          </ul>
+          <p>Zuckerberg has also been right before when the market doubted his spending. The metaverse is the counterexample, and both belong in the record for this analysis. Reality Labs lost $19.2 billion from operations in 2025, and Meta expects similarly sized losses this year (<a href="https://gamesbeat.com/?p=315517">GamesBeat</a>). The AI build is on another scale. Company-wide capex is projected at $135 to $145 billion this year, up from $72.2 billion in 2025.</p>
+          <p>Nobody was bidding to rent the metaverse. Some of the infrastructure behind this bet can earn money from outside customers while Meta works out the kinks in its own AI deployment and figures out how to monetize its consumer-facing product.</p>
+
+          <h2 id="what-would-change-the-picture">What would change the picture</h2>
+          <p>At this time, the price of the ambition is showing up as dilution. Meta is asking shareholders to fund an unproven market while passing on one that is paying a significant premium today.</p>
+          <blockquote>Before Meta sells more shares to fund the next campus, I would like to know how much customer-ready capacity it could lease for six months, and what it would have to delay to do it.</blockquote>
+
+          <h2 id="notes-on-estimates">Notes on estimates</h2>
+          <p class="note">Capacity. The 250 MW, 1 GW and 2 GW leases are hypothetical. The 7 gigawatt figure comes from a Reuters-reported internal memo describing a deployment plan. Meta does not disclose how much capacity is running or rentable.</p>
+          <p class="note">Rental figures are gross revenue at CoreWeave’s disclosed short-term rate, before operating costs and the cost of running a cloud business. A large block from Meta could lower the price it receives.</p>
+          <p class="note">Muse cost. Deutsche Bank’s $40 per user per month is an analyst estimate, and reports differ on whether the free allowance is weekly or monthly.</p>
+          <p class="disc">I held shares in Meta Platforms when I wrote this article. I wrote this independent analysis for informational purposes. It does not constitute investment advice.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="wrap related">
+      <p class="kicker">Related research</p>
+      <div class="related-grid">
+        <a href="health-capital.html">
+          <p class="kicker">Working paper</p>
+          <h3>Health Capital and US Healthcare Spending</h3>
+          <p>Whether U.S. health spending is explained by a sicker population.</p>
+        </a>
+        <a href="research.html">
+          <p class="kicker">Library</p>
+          <h3>All research</h3>
+          <p>Return to the research library.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span><a href="research.html">← All research</a></span>
+      <span><a href="#top">Back to top</a></span>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
