@@ -6,7 +6,7 @@
   <title>Holden MacAvoy</title>
   <meta name="description" content="Holden MacAvoy writes about economics, finance, and the industries shaping the future. Independent research on AI infrastructure, health spending, and capital allocation.">
   <meta name="author" content="Holden MacAvoy">
-  <meta name="theme-color" content="#0C1B33">
+  <meta name="theme-color" content="#080c12">
   <link rel="canonical" href="https://holdenmacavoy.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Holden MacAvoy">
@@ -16,8 +16,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
   <script>
     (function () {
       var map = { about: "about.html", experience: "experience.html", research: "research.html" };
@@ -28,107 +29,130 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <div class="wrap mast-inner">
+  <div class="shell">
+    <aside class="rail">
       <a class="brand" href="index.html">Holden <span>MacAvoy</span></a>
+      <p class="rail-meta">Independent research<br>San Diego</p>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
-        <a href="research.html">Research</a>
-        <a href="experience.html">Experience</a>
-        <a href="about.html">About</a>
+        <a href="index.html" aria-current="page"><b>01</b> Home</a>
+        <a href="research.html"><b>02</b> Research</a>
+        <a href="experience.html"><b>03</b> Experience</a>
+        <a href="about.html"><b>04</b> About</a>
       </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="wrap hero">
-      <div>
-        <p class="kicker">Independent research</p>
-        <h1>Holden MacAvoy</h1>
-        <p class="dek">Economics, finance, and the industries shaping the future.</p>
-        <p class="lead">I am an economics student at UC San Diego with a background in mathematics and quantitative research. I am interested in how businesses allocate capital, how emerging technologies reshape markets, and how economic incentives drive real decisions.</p>
-        <div class="hero-meta">
-          <span>UC San Diego</span>
-          <span>B.S. Economics, Mathematics minor</span>
-          <span>4.0 GPA</span>
-        </div>
+      <div class="rail-foot">
+        <a href="mailto:holdenmacavoy@gmail.com">holdenmacavoy@gmail.com</a>
+        <a href="https://github.com/holdenmacavoy" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <aside class="hero-panel" aria-label="Featured finding">
-        <p class="kicker">Health spending, 2019</p>
-        <div>
-          <strong>16.5%</strong>
-          <p>of U.S. GDP went to health care, against 8.9% across the 37 countries in my sample. Life expectancy was lower than that average.</p>
-        </div>
-        <p><a href="health-capital.html" style="color:#f7f1e6">Read the working paper</a></p>
-      </aside>
-    </section>
+    </aside>
 
-    <section class="wrap section">
-      <div class="section-head">
-        <h2>Selected research</h2>
-        <a href="research.html">Research library</a>
-      </div>
-
-      <article class="feature">
-        <div>
-          <p class="kicker">Equity research · November 12, 2026</p>
-          <h2><a href="meta.html">The Cost of an Ambitious CEO</a></h2>
-          <p class="q">If Meta can rent scarce AI computing power at a premium, what does it give up by keeping the next block of capacity for itself?</p>
-          <p>I use publicly disclosed short-term rental rates to estimate gross revenue from three hypothetical leases. The figures are revenue, not profit or cash flow, and the leases themselves are scenarios rather than observed contracts.</p>
-          <a class="more" href="meta.html">Read the Meta analysis</a>
-        </div>
-        <figure class="figure">
-          <div class="chart-title">Hypothetical six-month gross rental revenue</div>
-          <p class="chart-sub">At $40 million per megawatt, annualized, before operating costs.</p>
-          <svg viewBox="0 0 520 220" role="img" aria-label="Bar chart of hypothetical six-month gross rental revenue: 250 megawatts, 5 billion dollars; 1 gigawatt, 20 billion dollars; 2 gigawatts, 40 billion dollars.">
-            <g font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#5d6676">
-              <line x1="70" x2="500" y1="180" y2="180" stroke="#d8cfbf"/>
-              <text x="70" y="202">250 MW</text>
-              <text x="230" y="202">1 GW</text>
-              <text x="390" y="202">2 GW</text>
-            </g>
-            <rect x="78" y="158" width="70" height="22" fill="#163056"/>
-            <rect x="238" y="92" width="70" height="88" fill="#0c1b33"/>
-            <rect x="398" y="28" width="70" height="152" fill="#8c3d32"/>
-            <g font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b">
-              <text x="113" y="150" text-anchor="middle">$5B</text>
-              <text x="273" y="84" text-anchor="middle">$20B</text>
-              <text x="433" y="22" text-anchor="middle">$40B</text>
-            </g>
-          </svg>
-          <figcaption>Capacity × $40 million per MW-year × 6/12. Full utilization assumed. These are gross figures, not earnings.</figcaption>
-        </figure>
-      </article>
-
-      <article class="feature reverse">
-        <figure class="figure">
-          <div class="chart-title">The United States relative to the sample average</div>
-          <p class="chart-sub">U.S. value divided by the unweighted mean of 37 countries, 2019. 1.0 equals the average.</p>
-          <div class="stat-row">
-            <div class="stat"><b>2.35×</b><span>Health spending per person</span></div>
-            <div class="stat"><b>1.87×</b><span>Health spending as a share of GDP</span></div>
-            <div class="stat"><b>1.83×</b><span>Obesity index</span></div>
-            <div class="stat"><b>0.97×</b><span>Life expectancy</span></div>
+    <div class="stage">
+      <main id="main" class="wrap">
+        <section class="hero" data-reveal>
+          <div class="hero-copy">
+            <p class="kicker">01 / Introduction</p>
+            <h1>Holden MacAvoy</h1>
+            <p class="dek">Economics, finance, and the industries shaping the future.</p>
+            <p class="lead">I am an economics student at UC San Diego with a background in mathematics and quantitative research. I am interested in how businesses allocate capital, how emerging technologies reshape markets, and how economic incentives drive real decisions.</p>
+            <div class="identity">
+              <div><span>School</span><b>UC San Diego</b></div>
+              <div><span>Degree</span><b>Economics, Mathematics minor</b></div>
+              <div><span>GPA</span><b>4.0</b></div>
+            </div>
           </div>
-          <figcaption>Sources: World Bank World Development Indicators and NCD Risk Factor Collaboration, from the working paper.</figcaption>
-        </figure>
-        <div>
-          <p class="kicker">Working paper · November 2026</p>
-          <h2><a href="health-capital.html">Health Capital and US Healthcare Spending</a></h2>
-          <p class="q">Does the United States spend so much on health care because its population is sicker?</p>
-          <p>I start from a health-capital model, then compare spending with obesity and diabetes across 37 countries. After income and age are accounted for, the data do not show the positive relationship that story requires.</p>
-          <a class="more" href="health-capital.html">Read the paper</a>
-        </div>
-      </article>
-    </section>
-  </main>
+          <div class="hero-stack">
+            <article class="panel">
+              <p class="kicker">Health spending, 2019</p>
+              <strong>16.5%</strong>
+              <p>of U.S. GDP went to health care, against 8.9% across the 37 countries in my sample. Life expectancy was lower than that average.</p>
+              <p style="margin-top:0.8rem"><a class="more" href="health-capital.html">Read the working paper</a></p>
+            </article>
+            <article class="panel">
+              <p class="kicker">Meta compute, hypothetical</p>
+              <strong>$20B</strong>
+              <p>Gross rental revenue from 1 GW leased for six months at $40 million per MW-year. Revenue, not profit or cash flow.</p>
+              <p style="margin-top:0.8rem"><a class="more" href="meta.html">Read the Meta analysis</a></p>
+            </article>
+          </div>
+        </section>
 
-  <footer class="site-foot">
-    <div class="wrap foot-inner">
-      <span>Holden MacAvoy · San Diego, California</span>
-      <span><a href="mailto:holdenmacavoy@gmail.com">holdenmacavoy@gmail.com</a> · <a href="https://github.com/holdenmacavoy" target="_blank" rel="noopener">GitHub</a></span>
+        <section class="metrics" data-reveal aria-label="Selected figures from the research">
+          <div class="metric"><b>2.35×</b><span>U.S. health spending per person vs. sample mean</span></div>
+          <div class="metric"><b>1.83×</b><span>U.S. obesity index vs. sample mean</span></div>
+          <div class="metric"><b>0.97×</b><span>U.S. life expectancy vs. sample mean</span></div>
+          <div class="metric"><b>$40B</b><span>Gross revenue, 2 GW for six months</span></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Selected research</h2>
+            <a href="research.html">Open library</a>
+          </div>
+
+          <article class="dossier" data-reveal>
+            <div class="num">02.1</div>
+            <div class="copy">
+              <p class="kicker">Equity research · November 12, 2026</p>
+              <h2><a href="meta.html">The Cost of an Ambitious CEO</a></h2>
+              <p class="q">If Meta can rent scarce AI computing power at a premium, what does it give up by keeping the next block of capacity for itself?</p>
+              <p>I use publicly disclosed short-term rental rates to estimate gross revenue from three hypothetical leases. The figures are revenue, not profit or cash flow, and the leases themselves are scenarios rather than observed contracts.</p>
+              <a class="more" href="meta.html">Read the Meta analysis</a>
+            </div>
+            <figure class="figure">
+              <div class="chart-title">Hypothetical six-month gross rental revenue</div>
+              <p class="chart-sub">At $40 million per megawatt, annualized, before operating costs.</p>
+              <svg viewBox="0 0 520 240" role="img" aria-label="Bar chart of hypothetical six-month gross rental revenue: 250 megawatts, 5 billion dollars; 1 gigawatt, 20 billion dollars; 2 gigawatts, 40 billion dollars.">
+                <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#93a0b3">
+                  <line x1="70" x2="500" y1="196" y2="196" stroke="#33445c"/>
+                  <text x="70" y="220">250 MW</text>
+                  <text x="230" y="220">1 GW</text>
+                  <text x="390" y="220">2 GW</text>
+                </g>
+                <rect x="78" y="174" width="70" height="22" fill="#8eb8c6"/>
+                <rect x="238" y="108" width="70" height="88" fill="#c9a15b"/>
+                <rect x="398" y="48" width="70" height="148" fill="#eef2f7"/>
+                <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#eef2f7">
+                  <text x="113" y="166" text-anchor="middle">$5B</text>
+                  <text x="273" y="100" text-anchor="middle">$20B</text>
+                  <text x="433" y="40" text-anchor="middle">$40B</text>
+                </g>
+              </svg>
+              <figcaption>Capacity × $40 million per MW-year × 6/12. Full utilization assumed. These are gross figures, not earnings.</figcaption>
+            </figure>
+          </article>
+
+          <article class="dossier" data-reveal>
+            <div class="num">02.2</div>
+            <div class="copy">
+              <p class="kicker">Working paper · November 2026</p>
+              <h2><a href="health-capital.html">Health Capital and US Healthcare Spending</a></h2>
+              <p class="q">Does the United States spend so much on health care because its population is sicker?</p>
+              <p>I start from a health-capital model, then compare spending with obesity and diabetes across 37 countries. After income and age are accounted for, the data do not show the positive relationship that story requires.</p>
+              <a class="more" href="health-capital.html">Read the paper</a>
+            </div>
+            <figure class="figure">
+              <div class="chart-title">United States relative to the sample average</div>
+              <p class="chart-sub">U.S. value divided by the unweighted mean of 37 countries, 2019.</p>
+              <div class="stat-grid">
+                <div><b>2.35×</b><span>Health spending per person</span></div>
+                <div><b>1.87×</b><span>Health spending as a share of GDP</span></div>
+                <div><b>1.83×</b><span>Obesity index</span></div>
+                <div><b>0.97×</b><span>Life expectancy</span></div>
+              </div>
+              <figcaption>Sources: World Bank World Development Indicators and NCD Risk Factor Collaboration, from the working paper.</figcaption>
+            </figure>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <div class="wrap foot-inner">
+          <span>Holden MacAvoy · San Diego, California</span>
+          <span><a href="research.html">Research library</a></span>
+        </div>
+      </footer>
     </div>
-  </footer>
+  </div>
   <script src="js/site.js"></script>
 </body>
 </html>
