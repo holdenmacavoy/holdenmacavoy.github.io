@@ -21,49 +21,20 @@ document.addEventListener('click', event => {
 });
 menu.classList.add('ready');
 
-// Both charts are present in the HTML. The first becomes the interactive plot.
-const experiment = document.querySelector('.experiment');
-if (experiment) {
-  const samples = [...experiment.querySelectorAll('.sample')];
-  const choices = experiment.querySelector('.choices');
-  const graph = samples[0].querySelector('.graph');
-  const result = samples[0].querySelector('.result');
-  const visibleRows = [...graph.querySelectorAll('.row')];
-  const states = samples.map(sample => ({
-    description: sample.querySelector('.graph').getAttribute('aria-label'),
-    result: sample.querySelector('.result').textContent,
-    rows: [...sample.querySelectorAll('.row')].map(row => ({
-      values: row.getAttribute('style'),
-      valuesNode: row.querySelector('.values').cloneNode(true)
-    }))
-  }));
-  function select(index) {
-    experiment.classList.toggle('moving', !document.hidden && matchMedia('(prefers-reduced-motion: no-preference)').matches && !matchMedia('print').matches);
-    const next = states[index];
-    next.rows.forEach((item, i) => {
-      const row = visibleRows[i];
-      const previous = row.style.getPropertyValue('--estimate');
-      row.setAttribute('style', item.values);
-      row.style.setProperty('--previous', previous);
-      row.querySelector('.trace').hidden = false;
-      row.querySelector('.values').replaceWith(item.valuesNode.cloneNode(true));
+// Both examples are readable without scripts and in print.
+const power = document.querySelector('.power');
+if (power) {
+  const choices = power.querySelector('.choices');
+  const scenarios = power.querySelectorAll('.scenario');
+  function showScenario() {
+    const selected = choices.querySelector('input:checked').value;
+    scenarios.forEach(scenario => {
+      scenario.hidden = scenario.dataset.years !== selected;
     });
-    graph.setAttribute('aria-label', next.description);
-    result.textContent = next.result;
-    experiment.querySelector('.legend span:last-child').hidden = false;
   }
-  result.setAttribute('role', 'status');
-  result.setAttribute('aria-atomic', 'true');
-  choices.addEventListener('change', event => select(event.target.value));
-  choices.querySelector('input').checked = true;
-  experiment.classList.add('interactive');
-  samples[1].hidden = true;
+  choices.addEventListener('change', showScenario);
+  showScenario();
   choices.hidden = false;
-  const original = samples[0].cloneNode(true);
-  original.classList.add('print-only');
-  original.hidden = true;
-  experiment.insertBefore(original, samples[0]);
-  samples[0].classList.add('screen-only');
 }
 
 // Follow the section in view. Short final sections may not reach the top.
