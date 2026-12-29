@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Holden MacAvoy | Economics at UC San Diego</title>
   <meta name="author" content="Holden MacAvoy">
-  <meta name="description" content="I study economics at UC San Diego and write about how technology companies secure electricity and decide what to do with scarce computing capacity.">
+  <meta name="description" content="I study economics at UC San Diego. Explore my analysis of Meta’s next gigawatt, research on electricity demand and projects in Excel and Python.">
   <link rel="canonical" href="https://holdenmacavoy.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Holden MacAvoy | Economics at UC San Diego">
-  <meta property="og:description" content="I study economics at UC San Diego and write about how technology companies secure electricity and decide what to do with scarce computing capacity.">
+  <meta property="og:description" content="I study economics at UC San Diego. Explore my analysis of Meta’s next gigawatt, research on electricity demand and projects in Excel and Python.">
   <meta property="og:url" content="https://holdenmacavoy.com/">
-  <meta property="og:image" content="https://holdenmacavoy.com/images/index.png?v=2">
+  <meta property="og:image" content="https://holdenmacavoy.com/images/index.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Certainty of Uncertainty: When Everyone Buys an Option. A hypothetical data center expects to need 500 MW and requests 750 MW.">
+  <meta property="og:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Should Meta rent out its next gigawatt? At $40 million per MW per year, a hypothetical six-month lease grosses $15B at 75% leased or $20B at 100%.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://holdenmacavoy.com/images/index.png?v=2">
-  <meta name="twitter:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Certainty of Uncertainty: When Everyone Buys an Option. A hypothetical data center expects to need 500 MW and requests 750 MW.">
+  <meta name="twitter:image" content="https://holdenmacavoy.com/images/index.png?v=3">
+  <meta name="twitter:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Should Meta rent out its next gigawatt? At $40 million per MW per year, a hypothetical six-month lease grosses $15B at 75% leased or $20B at 100%.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=6">
   <script>
     (function () {
       var map = { about: "about.html", experience: "experience.html", research: "research.html" };
@@ -27,7 +27,7 @@
       if (map[hash]) location.replace(map[hash]);
     })();
   </script>
-  <script src="js/site.js" defer></script>
+  <script src="js/site.js?v=6" defer></script>
 </head>
 <body id="top" class="p-index">
   <a class="skip" href="#main">Skip to content</a>
@@ -46,15 +46,50 @@
     <div class="intro">
       <h1>Holden MacAvoy</h1>
       <div class="degree"><span>UC San Diego</span><span>B.S. Economics, Mathematics minor</span><span>4.0 GPA</span></div>
-      <p>I’m a senior at UC San Diego, where I’ve helped teach economics. Last summer I worked on due diligence for small modular reactors at Deepsense in Berlin.</p>
+      <p>At Deepsense in Berlin, I studied whether developers of small modular reactors could find buyers for their power. Now I’m asking how much power a company like Amazon should reserve five years in advance.</p>
       <img class="portrait" src="images/holden-macavoy.jpg" alt="Holden MacAvoy" width="680" height="760" fetchpriority="high">
     </div>
 
-    <section class="feature" id="certainty" aria-labelledby="paper-title">
+        <section class="decision" id="meta-lease" aria-labelledby="decision-title">
+      <div class="argument">
+        <div class="by">Equity research <time datetime="2026-11-12">November 12, 2026</time></div>
+        <h2 id="decision-title"><a href="meta.html">Should Meta rent out its next gigawatt?</a></h2>
+        <p>I’d test a six-month lease before issuing more shares to fund the next data center. I’d keep the capacity if delaying Meta’s own projects would cost more than the lease earns after expenses.</p>
+        <div class="jump"><a href="meta.html">Read the analysis</a><a href="meta.html#the-case-for-zuckerberg">The counterargument</a><a href="./Meta%20Article.pdf" download>PDF</a></div>
+      </div>
+      <figure class="rent" aria-labelledby="revenue-heading">
+        <figcaption id="revenue-heading">Hypothetical gross rent over six months</figcaption>
+        <noscript><p>Assumed capacity of 1 GW</p></noscript>
+        <fieldset class="probes" hidden>
+          <legend class="sr">Hypothetical capacity</legend>
+          <label><input class="sr" type="radio" name="block" value="250"><span class="sample-name">250 MW</span></label>
+          <label><input class="sr" type="radio" name="block" value="1000" checked><span class="sample-name">1 GW</span></label>
+          <label><input class="sr" type="radio" name="block" value="2000"><span class="sample-name">2 GW</span></label>
+        </fieldset>
+        <table>
+          <caption class="sr">Hypothetical rent before costs for a six-month period. Rows are annual rates per megawatt. Columns show the percentage leased.</caption>
+          <thead><tr><th scope="col">Rate per MW<br>per year</th><th scope="col">50%<br>leased</th><th scope="col">75%<br>leased</th><th scope="col">100%<br>leased</th></tr></thead>
+          <tbody>
+            <tr data-fee="20"><th scope="row">$20M</th><td>$5B</td><td>$7.5B</td><td>$10B</td></tr>
+            <tr data-fee="30"><th scope="row">$30M</th><td>$7.5B</td><td>$11.25B</td><td>$15B</td></tr>
+            <tr data-fee="40"><th scope="row">$40M</th><td>$10B</td><td>$15B</td><td class="ref">$20B</td></tr>
+          </tbody>
+        </table>
+        <p class="interpret" role="status" aria-atomic="true">At an assumed $40M per MW per year, leasing 75% of the block reduces gross rent from $20B to $15B.</p>
+        <details><summary>Assumptions and arithmetic</summary>
+          <p id="math">1,000 MW × $40M per MW per year × ½ year × 75% = $15B.</p>
+          <p>The table rounds to the nearest $10 million. Each scenario assumes the leased portion is billed for six months. The article uses a $40M annual rate per MW at full utilization. Lower prices and partial leasing are hypothetical sensitivity tests. Meta’s available capacity is unknown. Costs, payment timing and the value of displaced work matter before drawing a conclusion about profit.</p>
+          <p><a href="meta.html#notes-on-estimates">Article notes</a> &nbsp; <a href="meta.html#calculator">Original calculator</a></p>
+        </details>
+        <a class="model-link" href="models/meta-lease.xlsx" download>Download the Excel model</a>
+      </figure>
+    </section>
+
+<section class="feature working" id="certainty" aria-labelledby="paper-title">
       <div class="question">
         <p class="status">Research in progress</p>
         <h2 id="paper-title">Certainty of Uncertainty: When Everyone Buys an Option</h2>
-        <p>Suppose Amazon expects to need 500&nbsp;MW for a data center in 2031. A five-year forecast leaves more room for error than a two-year forecast. How much extra capacity would Amazon reserve?</p>
+        <p>Suppose Amazon expects to need 500&nbsp;MW for a data center. Why might it request 750? In this example, running short is more expensive than reserving power that goes unused. What happens when a utility uses those requests to decide how much to build?</p>
         <a class="more" href="research.html#certainty">About the project <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7"/></svg></a>
       </div>
 
@@ -84,42 +119,20 @@
             <p>If the utility plans for five-sixths of each request, it overestimates demand by 125&nbsp;MW.</p>
           </div>
         </div>
-      </figure>
+      <details><summary>Where does the forecast come from?</summary><p>In this hypothetical example, the utility assumes customers will use five-sixths of their requests. With two years of lead time, 600 × 5/6 gives 500 MW. With five years, 750 × 5/6 gives 625 MW, which exceeds expected demand by 125 MW.</p><p>If the utility instead used two-thirds for the five-year case, it would forecast 500 MW. The error depends on carrying over the old assumption.</p></details></figure>
     </section>
 
-    <section class="lower">
-      <div class="title"><h2>Published research</h2><a href="research.html">All research</a></div>
-      <!-- Featured article -->
-      <article class="paper">
-        <div class="dateline">Equity research<time datetime="2026-11-12">November 12, 2026</time></div>
-        <div><h3><a href="meta.html">The Cost of an Ambitious CEO</a></h3><p>If Meta rented out one gigawatt for six months at $40 million per megawatt a year, it could gross $20 billion at full utilization. Which of its own projects would have to wait?</p></div>
-        <figure class="mini lease" role="img" aria-label="At $40 million per MW-year, 250 MW gross $5B, 1 GW grosses $20B and 2 GW gross $40B in six months at full utilization." style="--max:40">
-          <figcaption>Six-month gross revenue before costs</figcaption>
-          <div><span>250 MW</span><i style="--value:5"></i><b>$5B</b></div>
-          <div><span>1 GW</span><i style="--value:20"></i><b>$20B</b></div>
-          <div><span>2 GW</span><i style="--value:40"></i><b>$40B</b></div>
-        </figure>
-      </article>
-    </section>
-
-    <section class="lower" id="skills">
-      <div class="title"><h2>Skills in practice</h2></div>
-      <table class="skills" aria-label="Skills and where I used them">
-        <tbody>
-          <tr><th scope="row"><a href="research.html#certainty">Economic modeling</a></th><td>I modeled how a longer wait for electricity can change a company’s request for power even when its expected demand stays the same.</td></tr>
-          <tr><th scope="row"><a href="meta.html#capex-outrunning-cash">Financial analysis</a></th><td>I compared Meta’s capital expenditures with operating cash flow and examined its financing, commitments and potential rental revenue.</td></tr>
-          <tr><th scope="row"><a href="experience.html#deepsense">Technology due diligence</a></th><td>At Deepsense I studied small modular reactors, data center cooling and satellite communications.</td></tr>
-          <tr><th scope="row"><a href="experience.html#coursework">Mathematics</a></th><td>MATH 109 Mathematical Reasoning and MATH 171B Nonlinear Optimization</td></tr>
-          <tr><th scope="row"><a href="experience.html#teaching">Teaching</a></th><td>I explained quantitative material in ECON 1 and ECON 110A and held exam reviews and office hours for ECON 1.</td></tr>
-          <tr><th scope="row"><a href="experience.html#tools">Programming</a></th><td>R, Python, Stata, SQL</td></tr>
-        </tbody>
-      </table>
+    <section class="lower positions" id="skills">
+      <div class="title"><h2 id="projects">Course projects</h2><a href="research.html#projects">View both</a></div>
+      <p><a href="research.html#suffolk">Suffolk County in Excel</a><span>For USP 15, I used Census data to study a puzzle in Boston’s financial sector. How could an industry lose 35% of its local jobs in a decade and still be 6.65 times as concentrated in Suffolk County as it was nationally?</span></p>
+      <p><a href="research.html#barcode">Barcode system in Python</a><span>For my DSC 20 final, I built a store inventory system that validates barcodes, updates prices and records transactions. Try a sale and see what happens when the price changes.</span></p>
     </section>
 
     <section class="lower positions">
       <div class="title"><h2>Experience</h2><a href="experience.html">Work and education</a></div>
-      <p><a href="experience.html#deepsense">Deepsense, Berlin</a><span>I spent the summer of 2026 assessing what stood between reactor designs and commercial use.</span></p>
-      <p><a href="experience.html#teaching">UC San Diego</a><span>I worked as a Pedagogy and Learning Apprentice in the Department of Economics.</span></p>
+      <p><a href="experience.html#deepsense">Deepsense, Berlin</a><span>I compared small modular reactor designs and looked at what could keep a project from reaching a customer, from licensing delays to access to specialized fuel.</span></p>
+      <p><a href="experience.html#teaching">UC San Diego</a><span>As a Pedagogy and Learning Apprentice in economics, I ran exam reviews and held office hours for Principles of Microeconomics. In Long-Run Macroeconomics, I helped students work through models of economic growth.</span></p>
+      <p><a href="experience.html#coursework">Quantitative coursework</a><span>Econometrics, data analysis and inference, nonlinear optimization and mathematical reasoning.</span></p>
     </section>
   </main>
 
