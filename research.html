@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | Holden MacAvoy</title>
+  <title>Research and projects | Holden MacAvoy</title>
   <meta name="author" content="Holden MacAvoy">
-  <meta name="description" content="My research on how data centers reserve power and what Meta gives up when it keeps computing capacity for its own projects.">
+  <meta name="description" content="Should Meta lease its next gigawatt? Equity research, a working paper on electricity demand, a Suffolk County employment analysis in Excel and a Python barcode system.">
   <link rel="canonical" href="https://holdenmacavoy.com/research.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Research | Holden MacAvoy">
-  <meta property="og:description" content="My research on how data centers reserve power and what Meta gives up when it keeps computing capacity for its own projects.">
+  <meta property="og:title" content="Research and projects | Holden MacAvoy">
+  <meta property="og:description" content="Should Meta lease its next gigawatt? Equity research, a working paper on electricity demand, a Suffolk County employment analysis in Excel and a Python barcode system.">
   <meta property="og:url" content="https://holdenmacavoy.com/research.html">
-  <meta property="og:image" content="https://holdenmacavoy.com/images/index.png?v=2">
+  <meta property="og:image" content="https://holdenmacavoy.com/images/index.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Certainty of Uncertainty: When Everyone Buys an Option. A hypothetical data center expects to need 500 MW and requests 750 MW.">
+  <meta property="og:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Should Meta rent out its next gigawatt? At $40 million per MW per year, a hypothetical six-month lease grosses $15B at 75% leased or $20B at 100%.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://holdenmacavoy.com/images/index.png?v=2">
-  <meta name="twitter:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Certainty of Uncertainty: When Everyone Buys an Option. A hypothetical data center expects to need 500 MW and requests 750 MW.">
+  <meta name="twitter:image" content="https://holdenmacavoy.com/images/index.png?v=3">
+  <meta name="twitter:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Should Meta rent out its next gigawatt? At $40 million per MW per year, a hypothetical six-month lease grosses $15B at 75% leased or $20B at 100%.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=6">
+  <script src="js/site.js?v=6" defer></script>
 </head>
 <body id="top" class="p-research">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,30 +36,96 @@
   </header>
 
   <main id="main" class="wrap">
-    <h1 class="page-heading">Research</h1>
-    <!-- Add an article by copying one whole entry here, newest first. -->
-    <article class="entry" id="certainty">
-      <div class="dateline">Working paper<time datetime="2026-12">December 2026</time></div>
-      <div>
-        <h2>Certainty of Uncertainty: When Everyone Buys an Option</h2>
-        <p>How much of the demand for electricity from data centers reflects the power companies expect to use, and how much reflects what they’re willing to pay for the option to decide later?</p>
-        <dl>
-          <div><dt>Approach</dt><dd>In a hypothetical example, I hold Amazon’s expected demand at 500 MW and vary how far in advance it has to secure power. I then consider what a utility can infer from the requests it receives if several companies face the same decision.</dd></div>
-          <div><dt>Status</dt><dd>In progress. <a href="index.html#certainty">Compare the two lead times</a></dd></div>
-        </dl>
-      </div>
-    </article>
-    <article class="entry">
+    <h1 class="page-heading">Research and projects</h1>
+    <nav class="work-index" aria-label="On this page">
+      <a href="#meta-study">Meta</a><a href="#certainty">Electricity demand</a><a href="#suffolk">Suffolk County</a><a href="#barcode">Barcode system</a>
+    </nav>
+
+    <article class="entry" id="meta-study">
       <div class="dateline">Equity research<time datetime="2026-11-12">November 12, 2026</time></div>
       <div>
         <h2><a href="meta.html">The Cost of an Ambitious CEO</a></h2>
-        <p>If Meta can rent scarce AI computing power at a premium, what does it give up by keeping the next block of capacity for itself?</p>
+        <p>What would have to be true for Meta to earn more by keeping its next gigawatt of computing capacity than by renting it out?</p>
         <dl>
-          <div><dt>Method</dt><dd>I compared Meta’s capital spending and financing needs with the gross revenue from three hypothetical leases at a disclosed short-term rate.</dd></div>
-          <div><dt>Finding</dt><dd>The six-month leases would gross $5 billion, $20 billion or $40 billion at full utilization. Whether a lease makes sense depends on the value of the projects Meta would have to delay.</dd></div>
+          <div><dt>Financing</dt><dd>I compared Meta’s capital spending with the cash its business generates. Then I looked at what the company could raise by renting out capacity for six months before turning to shareholders for more capital.</dd></div>
+          <div><dt>Lease terms</dt><dd>At an annual rate of $40 million per megawatt, a fully leased gigawatt would bring in $20 billion over six months. At 75% leased, gross rent falls to $15 billion. The model lets you change the rate, term, capacity and share leased.</dd></div>
+          <div><dt>What it costs</dt><dd>Meta says it already has more uses for its computing power than it can meet. I’d want to know which product would lose access to that capacity. If a delay costs more than the rent left after expenses, I’d keep the capacity.</dd></div>
         </dl>
+        <div class="jump"><a href="meta.html">Read the article</a><a href="meta.html#the-case-for-zuckerberg">The counterargument</a><a href="meta.html#calculator">Calculator</a><a href="models/meta-lease.xlsx" download>Excel model</a><a href="./Meta%20Article.pdf" download>PDF</a></div>
       </div>
     </article>
+
+    <article class="entry" id="certainty">
+      <div class="dateline">Work in progress<time datetime="2026-12">December 2026</time></div>
+      <div>
+        <h2>Certainty of Uncertainty: When Everyone Buys an Option</h2>
+        <p>Suppose Amazon expects to use 500 MW of power. If it can secure extra capacity today and decide later whether to use it, what should a utility make of a request for 750 MW?</p>
+        <dl>
+          <div><dt>The buyer</dt><dd>Getting in line early can protect a company against a costly delay. The longer the wait for power, the more valuable it can be to reserve room for a forecast to change.</dd></div>
+          <div><dt>The utility</dt><dd>If every buyer does this, requests can rise even as expected consumption stays flat. I’m studying when it makes sense to pay more for generation a utility can add later, once it has a better idea of what customers will use.</dd></div>
+        </dl>
+        <div class="jump"><a href="index.html#certainty">Compare two years of lead time with five</a></div>
+      </div>
+    </article>
+
+    <section id="projects" aria-labelledby="course-title">
+      <h2 id="course-title">Course projects</h2>
+      <article class="entry project" id="suffolk">
+        <div class="dateline">USP 15 · Excel<time datetime="2025-02">February 2025</time></div>
+        <div>
+          <h3>Suffolk County’s economic base</h3>
+          <p>In 2022, securities and related investments made up 4.87% of reported jobs in Suffolk County, Massachusetts. Nationally, the figure was 0.73%. That made the industry <strong>6.65 times</strong> as concentrated in the county as it was nationwide, even after a decade in which it lost a third of its local jobs.</p>
+          <figure class="jobs">
+            <table>
+              <caption>Employment in securities and related investments</caption>
+              <thead><tr><th scope="col">Area</th><th scope="col">2012</th><th scope="col">2022</th><th scope="col">Change</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Suffolk County</th><td>50,167</td><td>32,818</td><td>−34.6%</td></tr>
+                <tr><th scope="row">U.S.</th><td>899,486</td><td>993,866</td><td>+10.5%</td></tr>
+              </tbody>
+            </table>
+            <figcaption>U.S. Census Bureau, County Business Patterns, <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2012.html">2012</a> and <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2022.html">2022</a>. Industry group 523 covers securities, commodity contracts and other financial investments and related activities.</figcaption>
+          </figure>
+          <p>I used Excel to calculate location quotients and run a shift-share analysis. The first told me where Suffolk County specialized. The second let me compare its job growth with what I’d expect if each industry had grown at the national rate.</p>
+          <p>For my memo, I looked for industries that could draw on more than one local strength. One recommendation was to explore financial technology, where companies could recruit from both Boston’s investment firms and its universities.</p>
+          <details class="methods">
+            <summary>How I calculated the 6.65 location quotient</summary>
+            <p>The industry represented 32,818 of 674,402 jobs in the county (4.87%) and 993,866 of 135,736,555 nationally (0.73%). Dividing the county share by the U.S. share before rounding gives 6.65.</p>
+            <p>I summed reported employment across three-digit industries in each extract. These totals exclude suppressed or unavailable counts. The two years use the 2012 and 2017 versions of the industry classification, respectively.</p>
+          </details>
+          <details class="methods">
+            <summary>What the shift-share comparison adds</summary>
+            <p>If Suffolk’s 50,167 jobs in this industry had grown at the U.S. industry rate, the county would have had about 55,431 jobs in 2022. The reported count was 32,818, a gap of 22,613.</p>
+            <p>National employment growth would have added 8,571 jobs. The industry’s slower growth nationwide takes 3,307 off that gain. The remaining local gap of 22,613 brings the total change to a loss of 17,349 jobs. This comparison alone can’t tell us why those jobs disappeared.</p>
+          </details>
+          <div class="jump"><a href="models/suffolk-employment.xlsx" download>Download the Excel analysis</a><span>Recreated from public Census data for this site.</span></div>
+        </div>
+      </article>
+
+      <article class="entry project" id="barcode">
+        <div class="dateline">DSC 20 · Python<span>Final project</span></div>
+        <div>
+          <h3>Store inventory and barcode processing</h3>
+          <p>For my DSC 20 final, I built a Python system that validates barcodes, updates prices and tracks transactions. A price change raises an accounting question. How do you update the price of every notebook on the shelf without changing the value of the ones you already sold?</p>
+          <p>The example below records the price at the time of each sale. It also checks the last digit of a barcode against the first eleven before looking up the item. A mistyped code can then be caught before it changes inventory or revenue.</p>
+          <figure class="register" hidden>
+            <figcaption>Try it with a sample notebook</figcaption>
+            <div class="sample-stock"><span>Barcode <b>012345678905</b></span><span id="stock">4 in stock</span></div>
+            <form id="checkout">
+              <label for="scan-code">Barcode</label>
+              <input id="scan-code" type="text" inputmode="numeric" value="012345678905" autocomplete="off" maxlength="16" spellcheck="false">
+              <button type="submit" id="sell">Sell one for $4</button>
+            </form>
+            <div class="register-actions"><button type="button" id="change-price">Set price to $5</button><button type="button" id="invalid">Try an invalid code</button><button type="button" id="restart">Reset</button></div>
+            <div id="receipt" role="status" aria-atomic="true">
+              <div id="sale-result">Make a sale, change the price, then sell another notebook.</div>
+              <div class="tally"><span id="sales">No sales yet</span><strong id="total">$0</strong></div>
+            </div>
+            <div class="sample-note">This is a browser demonstration with sample data. The original course project ran in Python.</div>
+          </figure>
+        </div>
+      </article>
+    </section>
   </main>
 
   <footer class="wrap footer">

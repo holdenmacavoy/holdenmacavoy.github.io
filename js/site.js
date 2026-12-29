@@ -122,3 +122,85 @@ if (calc) {
   calc.classList.add('ready');
   update();
 }
+
+// Gross six-month rent in billions of dollars, before operating expenses.
+const probes = document.querySelector('.probes');
+if (probes) {
+  const rent = probes.closest('figure');
+  const fmt = millions => '$' + (millions / 1000).toLocaleString('en-US', {maximumFractionDigits: 2}) + 'B';
+  function compute() {
+    const mw = Number(probes.querySelector(':checked').value);
+    for (const row of rent.querySelectorAll('[data-fee]')) {
+      const gross = mw * Number(row.dataset.fee) * 0.5;
+      row.querySelectorAll('td').forEach((cell, i) => {
+        cell.textContent = fmt(gross * [0.5, 0.75, 1][i]);
+      });
+    }
+    const gross = mw * 40 * 0.5;
+    rent.querySelector('.interpret').textContent = 'At an assumed $40M per MW per year, leasing 75% of the block reduces gross rent from ' + fmt(gross) + ' to ' + fmt(0.75 * gross) + '.';
+    rent.querySelector('#math').textContent = mw.toLocaleString('en-US') + ' MW × $40M per MW per year × ½ year × 75% = ' + fmt(gross * 0.75) + '.';
+  }
+  probes.addEventListener('change', compute);
+  compute();
+  probes.hidden = false;
+}
+
+// A one-item example. Keep each sale at its original price.
+const register = document.querySelector('.register');
+if (register) {
+  const field = id => register.querySelector('#' + id);
+  const code = field('scan-code');
+  const product = code.defaultValue;
+  const initialStock = 4;
+  const sales = [];
+  let price = 4;
+
+  function display(message) {
+    const left = initialStock - sales.length;
+    field('stock').textContent = left + ' in stock';
+    field('sell').textContent = 'Sell one for $' + price;
+    field('change-price').textContent = 'Set price to $' + (price === 4 ? 5 : 4);
+    field('sale-result').textContent = message;
+    field('sales').textContent = sales.length ? sales.map(value => '$' + value).join(' + ') : 'No sales yet';
+    field('total').textContent = '$' + sales.reduce((sum, value) => sum + value, 0);
+  }
+
+  // A UPC-A code includes its check digit in the twelfth position.
+  function validCode(value) {
+    if (!/^\d{12}$/.test(value)) return false;
+    const sum = [...value].reduce((total, digit, i) => total + Number(digit) * (i % 2 === 0 ? 3 : 1), 0);
+    return sum % 10 === 0;
+  }
+
+  function sell(value) {
+    if (!validCode(value)) {
+      display('Invalid barcode ' + value.slice(0, 16) + '. Check the 12 digits. Inventory and sales are unchanged.');
+    } else if (value !== product) {
+      display('Valid barcode, but this item isn’t in stock. Try ' + product + '.');
+    } else if (sales.length === initialStock) {
+      display('Sold out. Reset to restock the notebook.');
+    } else {
+      sales.push(price);
+      display('Sold one notebook for $' + price + '.' + (sales.length === initialStock ? ' Sold out. Reset to restock.' : ''));
+    }
+  }
+
+  field('checkout').addEventListener('submit', event => {
+    event.preventDefault();
+    sell(code.value.trim());
+  });
+  field('change-price').addEventListener('click', () => {
+    price = price === 4 ? 5 : 4;
+    display('The next notebook costs $' + price + '. Previous sales keep their original prices.');
+  });
+  field('invalid').addEventListener('click', () => {
+    sell('012345678906');
+  });
+  field('restart').addEventListener('click', () => {
+    price = 4;
+    sales.length = 0;
+    code.value = product;
+    display('Make a sale, change the price, then sell another notebook.');
+  });
+  register.hidden = false;
+}
