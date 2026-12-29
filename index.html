@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Holden MacAvoy | Economics at UC San Diego</title>
   <meta name="author" content="Holden MacAvoy">
-  <meta name="description" content="I study economics at UC San Diego. Explore my analysis of Meta’s next gigawatt, research on electricity demand and selected work in Stata, Excel and Python.">
+  <meta name="description" content="I study economics at UC San Diego and write about how companies like Meta and Amazon pay for the computing power and electricity they expect to need.">
   <link rel="canonical" href="https://holdenmacavoy.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Holden MacAvoy | Economics at UC San Diego">
-  <meta property="og:description" content="I study economics at UC San Diego. Explore my analysis of Meta’s next gigawatt, research on electricity demand and selected work in Stata, Excel and Python.">
+  <meta property="og:description" content="I study economics at UC San Diego and write about how companies like Meta and Amazon pay for the computing power and electricity they expect to need.">
   <meta property="og:url" content="https://holdenmacavoy.com/">
   <meta property="og:image" content="https://holdenmacavoy.com/images/index.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -47,8 +47,7 @@
     <div class="intro">
       <h1>Holden MacAvoy</h1>
       <div class="degree"><span>UC San Diego</span><span>B.S. Economics, Mathematics minor</span><span>4.0 GPA</span></div>
-      <p>At Deepsense in Berlin, I studied whether developers of small modular reactors could find buyers for their power. Now I’m asking how much power a company like Amazon should reserve five years in advance.</p>
-      <div class="sample-link"><a href="witchcraft.html">Read my writing sample</a><span><em>Among the Pines</em> finalist, Winter 2024</span></div>
+      <p>I spent last summer in Berlin trying to figure out who would buy electricity from a small nuclear reactor. Since getting back to San Diego, I’ve been thinking about the other end of that deal. How far in advance would I be willing to buy it?</p>
       <img class="portrait" src="images/holden-macavoy.jpg" alt="Holden MacAvoy" width="680" height="760" fetchpriority="high">
     </div>
 
@@ -56,8 +55,8 @@
       <div class="argument">
         <div class="by">Equity research <time datetime="2026-11-12">November 12, 2026</time></div>
         <h2 id="decision-title"><a href="meta.html">Should Meta rent out its next gigawatt?</a></h2>
-        <p>I’d test a six-month lease before issuing more shares to fund the next data center. I’d keep the capacity if delaying Meta’s own projects would cost more than the lease earns after expenses.</p>
-        <div class="jump"><a href="meta.html">Read the analysis</a><a href="meta.html#the-case-for-zuckerberg">The counterargument</a><a href="./Meta%20Article.pdf" download>PDF</a></div>
+        <p>I wrote this as a Meta shareholder. Before selling more stock to pay for the next data center, I think Meta should find out how much of the bill it could cover by renting out some of its computing power for six months.</p>
+        <div class="jump"><a href="meta.html">Read the analysis</a><a href="meta.html#the-case-for-zuckerberg">Zuckerberg’s case</a><a href="./Meta%20Article.pdf" download>PDF</a></div>
       </div>
       <figure class="rent" aria-labelledby="revenue-heading">
         <figcaption id="revenue-heading">Hypothetical gross rent over six months</figcaption>
@@ -78,33 +77,21 @@
           </tbody>
         </table>
         <p class="interpret" role="status" aria-atomic="true">At an assumed $40M per MW per year, leasing 75% of the block reduces gross rent from $20B to $15B.</p>
-        <details><summary>Assumptions and arithmetic</summary>
+        <details><summary>How I got these numbers</summary>
           <p id="math">1,000 MW × $40M per MW per year × ½ year × 75% = $15B.</p>
-          <p>The table rounds to the nearest $10 million. Each scenario assumes the leased portion is billed for six months. The article uses a $40M annual rate per MW at full utilization. Lower prices and partial leasing are hypothetical sensitivity tests. Meta’s available capacity is unknown. Costs, payment timing and the value of displaced work matter before drawing a conclusion about profit.</p>
+          <p>I used an annual rate of $40 million per megawatt in the article. Here you can see what happens if Meta gets a lower rate or rents out only part of the capacity for six months. I’ve rounded the figures to the nearest $10 million. We don’t know how much capacity Meta could spare, what it would cost to serve a customer or which of its own projects would have to wait.</p>
           <p><a href="meta.html#notes-on-estimates">Article notes</a> &nbsp; <a href="meta.html#calculator">Original calculator</a></p>
         </details>
         <a class="model-link" href="models/meta-lease.xlsx" download>Download the Excel model</a>
       </figure>
     </section>
 
-    <section class="lower" id="writing">
-      <div class="title"><h2>Featured writing sample</h2><a href="witchcraft.pdf" download>Download PDF</a></div>
-      <div class="writing-feature">
-        <div class="dateline">MCWP 50<time datetime="2024-03-15">March 15, 2024</time></div>
-        <div>
-          <h3><a href="witchcraft.html">The Witch in African Cultures: A Weapon of the Patriarchy</a></h3>
-          <p>Who stands to gain when a widow is accused of witchcraft? I followed that question from stories about witches to accounts of land disputes in Kenya and the experiences of widows in postwar Mozambique.</p>
-          <div class="jump"><a href="witchcraft.html">Read the essay</a><a href="https://muir.ucsd.edu/_files/Among%20the%20Pines%20vol%202%20issue%201.pdf#page=6"><em>Among the Pines</em> finalist, Winter 2024</a></div>
-        </div>
-      </div>
-    </section>
-
     <section class="feature working" id="certainty" aria-labelledby="paper-title">
       <div class="question">
         <p class="status">Research in progress</p>
         <h2 id="paper-title">Certainty of Uncertainty: When Everyone Buys an Option</h2>
-        <p>Suppose Amazon expects to need 500&nbsp;MW for a data center. Why might it request 750? In this example, running short is more expensive than reserving power that goes unused. What happens when a utility uses those requests to decide how much to build?</p>
-        <a class="more" href="research.html#certainty">About the project <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7"/></svg></a>
+        <p>Suppose Amazon expects to need 500&nbsp;MW of electricity in five years. Given what it would cost to have a data center sitting idle, I can see why Amazon might ask for 750&nbsp;MW today. If everyone in line does the same thing, how much power should the utility plan to supply?</p>
+        <a class="more" href="research.html#certainty">About the paper <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7"/></svg></a>
       </div>
 
       <figure class="power" aria-labelledby="lead-time">
@@ -121,7 +108,7 @@
               <div style="--mw:600"><dt>Requested capacity</dt><dd>600 MW</dd></div>
               <div style="--mw:500"><dt>Utility’s forecast</dt><dd>500 MW</dd></div>
             </dl>
-            <p>If the utility plans for five-sixths of each request, its forecast matches Amazon’s expected demand.</p>
+            <p>Amazon requests 600&nbsp;MW. If the utility expects it to use five-sixths of that, the forecast comes out exactly right.</p>
           </div>
           <div class="scenario" data-years="5">
             <h3>5 years</h3>
@@ -130,23 +117,35 @@
               <div style="--mw:750"><dt>Requested capacity</dt><dd>750 MW</dd></div>
               <div style="--mw:625"><dt>Utility’s forecast</dt><dd>625 MW</dd></div>
             </dl>
-            <p>If the utility plans for five-sixths of each request, it overestimates demand by 125&nbsp;MW.</p>
+            <p>Amazon still expects to use 500&nbsp;MW. Applying the same rule to the larger request puts the utility’s forecast 125&nbsp;MW too high.</p>
           </div>
         </div>
-      <details><summary>Where does the forecast come from?</summary><p>In this hypothetical example, the utility assumes customers will use five-sixths of their requests. With two years of lead time, 600 × 5/6 gives 500 MW. With five years, 750 × 5/6 gives 625 MW, which exceeds expected demand by 125 MW.</p><p>If the utility instead used two-thirds for the five-year case, it would forecast 500 MW. The error depends on carrying over the old assumption.</p></details></figure>
+      <details><summary>Why five-sixths?</summary><p>I chose five-sixths because it gives the utility a perfect forecast in the two-year example. Amazon asks for 600 MW and expects to use 500 MW. When the wait stretches to five years, Amazon asks for 750 MW. Five-sixths of 750 is 625 MW, or 125 MW more than Amazon expects to use.</p><p>The utility could still get it right by using two-thirds. The trouble comes from assuming that a request made five years in advance means the same thing as one made two years out.</p></details></figure>
+    </section>
+
+    <section class="lower" id="writing">
+      <div class="title"><h2>Featured writing sample</h2><a href="witchcraft.pdf" download>Download PDF</a></div>
+      <div class="writing-feature">
+        <div class="dateline">MCWP 50<time datetime="2024-03-15">March 15, 2024</time></div>
+        <div>
+          <h3><a href="witchcraft.html">The Witch in African Cultures: A Weapon of the Patriarchy</a></h3>
+          <p>In Mozambique, some women who lost their husbands in the war were later accused of witchcraft. I wanted to understand why a widow’s claim to her own land could make her a target.</p>
+          <div class="jump"><a href="witchcraft.html">Read the essay</a><a href="https://muir.ucsd.edu/_files/Among%20the%20Pines%20vol%202%20issue%201.pdf#page=6"><em>Among the Pines</em> finalist, Winter 2024</a></div>
+        </div>
+      </div>
     </section>
 
     <section class="lower positions" id="skills">
       <div class="title"><h2 id="projects">Selected projects</h2><a href="projects.html">View all eight</a></div>
-      <p><a href="projects.html#currency">Currency valuation</a><span>In Honduras, the same Big Mac put the lempira 16.5% below one benchmark and 3.1% above another. I used Stata to see how much the choice of benchmark mattered across 54 markets.</span></p>
-      <p><a href="projects.html#suffolk">Suffolk County in Excel</a><span>Suffolk County lost a third of its securities jobs in a decade. I used Census data to find out why the industry still stood out in Boston’s economy.</span></p>
-      <p><a href="projects.html#econpulse">EconPulse</a><span>I built a prototype to look up a town’s housing and income figures in one place. Try comparing Marshfield, Boston and San Diego.</span></p>
+      <p><a href="projects.html#currency">Currency valuation</a><span>A Big Mac in Honduras cost 16.5% less than one in the U.S. After I accounted for income, it looked 3.1% more expensive than I’d have expected.</span></p>
+      <p><a href="projects.html#suffolk">Suffolk County in Excel</a><span>While the U.S. added more than 94,000 securities and investment jobs in a decade, Suffolk County lost more than 17,000. I used Census data to see how much Boston still depended on the industry.</span></p>
+      <p><a href="projects.html#econpulse">EconPulse</a><span>I built a prototype that lets you look up the local economy by town. I’ve included a comparison of Marshfield, Boston and San Diego here.</span></p>
     </section>
 
     <section class="lower positions">
       <div class="title"><h2>Experience</h2><a href="experience.html">Work and education</a></div>
-      <p><a href="experience.html#deepsense">Deepsense, Berlin</a><span>I compared small modular reactor designs and looked at what could keep a project from reaching a customer, from licensing delays to access to specialized fuel.</span></p>
-      <p><a href="experience.html#teaching">UC San Diego</a><span>As a Pedagogy and Learning Apprentice in economics, I ran exam reviews and held office hours for Principles of Microeconomics. In Long-Run Macroeconomics, I helped students work through models of economic growth.</span></p>
+      <p><a href="experience.html#deepsense">Deepsense, Berlin</a><span>My internship involved commercial due diligence on small modular reactors. I also studied how companies cool their data centers.</span></p>
+      <p><a href="experience.html#teaching">UC San Diego</a><span>I held office hours and ran review sessions for Principles of Microeconomics. The following quarter I helped teach Long-Run Macroeconomics.</span></p>
       <p><a href="experience.html#coursework">Quantitative coursework</a><span>Econometrics, data science, nonlinear optimization and mathematical reasoning.</span></p>
     </section>
   </main>
