@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selected projects | Holden MacAvoy</title>
   <meta name="author" content="Holden MacAvoy">
-  <meta name="description" content="Eight projects in economics and data science. Explore currency benchmarks, housing prices, local employment and the cost of an MRI scan.">
+  <meta name="description" content="Eight projects I worked on at UC San Diego, from comparing exchange rates with the price of a Big Mac to writing a checkout system in Python.">
   <link rel="canonical" href="https://holdenmacavoy.com/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Selected projects | Holden MacAvoy">
-  <meta property="og:description" content="Eight projects in economics and data science. Explore currency benchmarks, housing prices, local employment and the cost of an MRI scan.">
+  <meta property="og:description" content="Eight projects I worked on at UC San Diego, from comparing exchange rates with the price of a Big Mac to writing a checkout system in Python.">
   <meta property="og:url" content="https://holdenmacavoy.com/projects.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -47,7 +47,7 @@
       <div class="dateline">ECON 120B · Stata<span>Fall 2026</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>Is the Honduran lempira undervalued?</h2>
-        <p>At the market exchange rate, a Big Mac in Honduras cost <strong>16.5% less</strong> than one in the United States. When I adjusted the comparison for income, the Honduran price came out <strong>3.1% higher</strong> than the model predicted relative to the U.S.</p>
+        <p>I compared Big Mac prices in 54 markets. Honduras stood out because I could make a case that the lempira was either <strong>16.5% undervalued</strong> or <strong>3.1% overvalued</strong>.</p>
         <figure class="comparison">
           <figcaption>Big Mac price gaps relative to the U.S.</figcaption>
           <fieldset class="bench" hidden>
@@ -70,13 +70,13 @@
           </table>
           <div class="sample-note">Five of 54 markets in the July 2026 class dataset. A negative gap means the local price is below the benchmark.</div>
         </figure>
-        <p>It’s tempting to take the first number as a sign that the lempira is undervalued. But a local restaurant pays local wages and rent. How much of the difference would I expect even if the exchange rate were fair?</p>
-        <p>I used Stata to estimate how burger prices varied with GDP per person. Income explained just 5.3% of the variation across markets. That was enough to reverse the result for Honduras, which made me wary of using either number to forecast exchange rates.</p>
+        <p>The first number comes from converting the price of a Big Mac in Honduras into dollars and comparing it with the U.S. price. But if the two restaurants pay different wages and rent, why would I expect them to charge the same price for a burger?</p>
+        <p>To account for some of that difference, I ran a regression in Stata using GDP per person to predict the dollar price of a Big Mac. What surprised me was how little the model explained. It accounted for just 5.3% of the variation in prices across markets and still managed to reverse the conclusion for Honduras.</p>
         <details class="methods">
-          <summary>How I calculated the two benchmarks</summary>
-          <p>First I divided each market’s dollar price by the U.S. price. Subtracting one and multiplying by 100 gives the raw percentage gap.</p>
-          <p>For the regression, I converted GDP per person into dollars using the exchange rate implied by the two burger prices. I fitted a line relating dollar prices to that measure of income. Then I divided the observed price ratio by the fitted price ratio before subtracting one and multiplying by 100.</p>
-          <p>The workbook holds the estimates from all 54 markets fixed. Change the exchange rate for Honduras to 30 lempiras per dollar to see where both measures end up.</p>
+          <summary>How I adjusted the index for income</summary>
+          <p>I started with the ratio of each country’s dollar price to the U.S. price. For Honduras that ratio was about 0.835, meaning a Big Mac cost 16.5% less there.</p>
+          <p>For the regression I converted local GDP per person to dollars using the exchange rate implied by the two burger prices. I then compared the actual price ratio with the one the regression predicted for the same two markets. Dividing the first ratio by the second gave me about 1.031 for Honduras, or 3.1% above the prediction.</p>
+          <p>I’ve included six markets in the workbook and kept the regression estimates from the full sample. Try changing the exchange rate in cell D27 to 30 lempiras per dollar. Both measures will point in the same direction.</p>
         </details>
         <a class="model-link" href="models/currency-comparison.xlsx" download>Try the six-market example in Excel</a>
         <a class="return" href="#project-index">Back to project index ↑</a>
@@ -87,7 +87,7 @@
       <div class="dateline">USP 15 · Excel<time datetime="2025-02">February 2025</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>Suffolk County’s economic base</h2>
-        <p>In 2022, securities and related investments made up 4.87% of reported jobs in Suffolk County, Massachusetts. Nationally, the figure was 0.73%. That made the industry <strong>6.65 times</strong> as concentrated in the county as it was nationwide, even after a decade in which it lost a third of its local jobs.</p>
+        <p>Between 2012 and 2022, Suffolk County lost 17,349 jobs in securities and related investments. Over those same ten years the industry added more than 94,000 jobs across the country. I wanted to see how much of a financial center Boston still was by the end of that decade.</p>
         <figure class="jobs">
           <table>
             <caption>Employment in securities and related investments</caption>
@@ -99,19 +99,19 @@
           </table>
           <figcaption>U.S. Census Bureau, County Business Patterns, <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2012.html">2012</a> and <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2022.html">2022</a>. Industry group 523 covers securities, commodity contracts and other financial investments and related activities.</figcaption>
         </figure>
-        <p>I used Excel to calculate location quotients and run a shift-share analysis. The first told me where Suffolk County specialized. The second let me compare its job growth with what I’d expect if each industry had grown at the national rate.</p>
-        <p>For my memo, I looked for industries that could draw on more than one local strength. One recommendation was to explore financial technology, where companies could recruit from both Boston’s investment firms and its universities.</p>
+        <p>In 2022 the industry still accounted for 4.87% of the county’s reported jobs, <strong>6.65 times</strong> its share of employment nationwide. I calculated that ratio in Excel for each industry, then used a shift-share analysis to see how many jobs Suffolk County would have gained or lost had each industry grown at its national rate.</p>
+        <p>In my memo I made a case for bringing financial technology companies into Boston’s Financial District. A startup there could hire people who’d spent years in the investment business and recruit graduates from nearby universities.</p>
         <details class="methods">
           <summary>How I calculated the 6.65 location quotient</summary>
           <p>The industry represented 32,818 of 674,402 jobs in the county (4.87%) and 993,866 of 135,736,555 nationally (0.73%). Dividing the county share by the U.S. share before rounding gives 6.65.</p>
           <p>I summed reported employment across three-digit industries in each extract. These totals exclude suppressed or unavailable counts. The two years use the 2012 and 2017 versions of the industry classification, respectively.</p>
         </details>
         <details class="methods">
-          <summary>What the shift-share comparison adds</summary>
+          <summary>How many jobs would Suffolk County have had at the national growth rate?</summary>
           <p>If Suffolk’s 50,167 jobs in this industry had grown at the U.S. industry rate, the county would have had about 55,431 jobs in 2022. The reported count was 32,818, a gap of 22,613.</p>
-          <p>National employment growth would have added 8,571 jobs. The industry’s slower growth nationwide takes 3,307 off that gain. The remaining local gap of 22,613 brings the total change to a loss of 17,349 jobs. This comparison alone can’t tell us why those jobs disappeared.</p>
+          <p>I broke the change into three parts. Growth in U.S. employment overall would have added 8,571 jobs. Securities grew more slowly than the economy as a whole, taking 3,307 off that gain. That leaves the local shortfall of 22,613. The arithmetic tells me how far Suffolk fell behind, though I’d need more than two years of employment counts to explain why.</p>
         </details>
-        <div class="jump"><a href="models/suffolk-employment.xlsx" download>Download the Excel analysis</a><span>Recreated from public Census data for this site.</span></div>
+        <div class="jump"><a href="models/suffolk-employment.xlsx" download>Download the Excel analysis</a><span>I rebuilt the workbook with public Census data for this site.</span></div>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -120,7 +120,7 @@
       <div class="dateline">USP 15 · Excel<time datetime="2025-03">March 2025</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>A $1.9 million gap between two La Jolla condos</h2>
-        <p>I collected 20 listings within half a mile of the center of the La Jolla Business Improvement District. Of the five condos, five single-family homes and ten rentals, two condos stood out. The unit on Coast Boulevard was just 103 square feet larger than the one on Girard Avenue.</p>
+        <p>One seller on Girard Avenue was asking $885,000. Another on Coast Boulevard wanted nearly $2.8 million for a condo just 103 square feet larger and 32 years older.</p>
         <figure class="jobs listing">
           <table>
             <caption>Asking prices in March 2025</caption>
@@ -133,7 +133,7 @@
             </tbody>
           </table>
         </figure>
-        <p>The Coast Boulevard condo was 32 years older and still listed for <strong>2.87 times as much per square foot</strong>. I’d want closed sales for units with similar views, finishes and amenities before putting a dollar value on proximity to the water.</p>
+        <p>I found the pair while collecting listings within half a mile of the center of the La Jolla Business Improvement District. I had five condos, five single-family homes and ten rentals. On a per-square-foot basis, the seller on Coast Boulevard was asking <strong>2.87 times</strong> as much as the seller on Girard. I’d want to see the closing prices and the views from both units before putting a dollar figure on being closer to the water.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -142,7 +142,7 @@
       <div class="dateline">ECON 140 · Health economics<time datetime="2026-10">October 2026</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>What should Medicare pay for one more MRI?</h2>
-        <p>Suppose a hospital pays $2 million for a scanner and spends $200 each time it runs the machine. After 2,500 scans, the average cost is $1,000. The next scan costs the hospital only $200. Which number should determine what Medicare pays?</p>
+        <p>In one of our health economics examples, a hospital spends $2 million on an MRI machine and $200 each time it uses it. If the hospital does 2,500 scans, it needs $1,000 a scan to break even. Doing scan number 2,501 costs it $200.</p>
         <figure class="scanner" hidden>
           <figcaption>Spreading the cost of one scanner</figcaption>
           <div class="range-line"><label for="volume">Total scans</label><output for="volume" id="scans">2,500</output></div>
@@ -154,10 +154,10 @@
           </div>
           <div id="cost-note" class="sample-note">Illustrative costs from class. The model spreads the purchase price over all scans and rounds costs to the nearest dollar.</div>
         </figure>
-        <p>At 5,000 scans, average cost falls to $600. If reimbursement stays at $1,000, the hospital earns more by doing extra scans, even when patients stand to gain little.</p>
+        <p>I wrote about what happens if Medicare keeps paying that hospital $1,000 per scan. By the time the hospital has done 5,000 scans, its average cost has fallen to $600. It still brings in $800 over the cost of each additional scan, regardless of how much the patient stands to benefit.</p>
         <details class="methods">
           <summary>Would paying for the machine separately help?</summary>
-          <p>In my brief, I considered splitting payment in two. A fixed payment could help cover the scanner, while a per-scan fee could cover the cost of using it. That would reduce the incentive to order extra scans. It would also give hospitals a reason to buy more machines if each purchase qualified for a subsidy.</p>
+          <p>One option I considered was to help the hospital pay for the machine up front and then reimburse it $200 each time it used it. That takes away the extra $800 per scan. But if Medicare helps pay for every new scanner, the hospital now has a reason to buy a second machine it may hardly use.</p>
         </details>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
@@ -167,7 +167,7 @@
       <div class="dateline">App prototype · Base44<time datetime="2026-04">April 2026</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>EconPulse</h2>
-        <p>I wanted to type in a town and see what people earned, what homes cost and how the local job market looked. I built a prototype in Base44 and tried it with Marshfield, Massachusetts, a town near where I grew up.</p>
+        <p>I built a prototype in Base44 that lets me type in the name of a town and get a sense of what people earn, what it costs to live there and what the job market looks like. I tried it with Marshfield, Massachusetts, just down the road from where I grew up.</p>
         <figure class="pulse">
           <figcaption>Local housing and income</figcaption>
           <div class="town-choice" hidden>
@@ -184,9 +184,9 @@
             </tbody>
           </table>
           <div class="reading" role="status" aria-atomic="true"></div>
-          <div class="sample-note">Three-place sample built for this site using 2020–2024 estimates from U.S. Census Bureau QuickFacts for <a href="https://www.census.gov/quickfacts/fact/table/marshfieldtownplymouthcountymassachusetts/POP645223">Marshfield</a>, <a href="https://www.census.gov/quickfacts/bostoncitymassachusetts">Boston</a> and <a href="https://www.census.gov/quickfacts/fact/table/sandiegocitycalifornia/RHI725223">San Diego</a>. Home values cover owner-occupied units. Household income is in 2024 dollars.</div>
+          <div class="sample-note">For this sample I used 2020–2024 estimates from the U.S. Census Bureau’s QuickFacts pages for <a href="https://www.census.gov/quickfacts/fact/table/marshfieldtownplymouthcountymassachusetts/POP645223">Marshfield</a>, <a href="https://www.census.gov/quickfacts/bostoncitymassachusetts">Boston</a> and <a href="https://www.census.gov/quickfacts/fact/table/sandiegocitycalifornia/RHI725223">San Diego</a>. Home values cover owner-occupied units. Household income is in 2024 dollars.</div>
         </figure>
-        <p>Marshfield had the highest median household income of the three and the lowest median rent. To estimate what share of income renters actually spent on housing, I’d need income figures for those same renters.</p>
+        <p>What caught my eye was that Marshfield had both the lowest median rent and the highest median household income. I’d be careful about dividing one by the other. The income figure includes people who own their homes, and I’d want to know what the renters themselves earn.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -194,12 +194,12 @@
     <article class="entry project" id="university">
       <div class="dateline">USP 15 · Planning memo<time datetime="2025-03-17">March 17, 2025</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
-        <h2>Can San Diego’s University community house its workforce?</h2>
-        <p>Biotech companies near UC San Diego can recruit directly from the university. What happens when those graduates can find a job in the neighborhood but can’t afford to live there?</p>
-        <p>In my SWOT analysis of the University Community Plan, I argued that the city could get more out of its investment in the Blue Line trolley by improving walking routes between stations, homes and workplaces. I also recommended a wider mix of housing for families and longtime residents facing rising costs.</p>
+        <h2>Housing and the Blue Line near UC San Diego</h2>
+        <p>A biotech company a few miles from campus can hire someone straight out of UC San Diego. Whether that graduate can afford to keep living in the neighborhood is another matter.</p>
+        <p>In my memo on San Diego’s University Community Plan, I argued for a wider mix of housing and better walking routes to the Blue Line. The city had already invested in extending the trolley. I thought a good place to look next was the walk from the station to someone’s apartment or office.</p>
         <details class="methods">
-          <summary>Why the area’s biggest strength is also a risk</summary>
-          <p>A research hospital, a biotech firm and a university lab can draw on the same trained workforce. That makes it easier for each to recruit nearby. It also means a downturn in one field could leave many of those workers looking for jobs at the same time. I considered that dependence alongside the pressure new construction puts on open space.</p>
+          <summary>What if hiring in biotech slows down?</summary>
+          <p>A hospital, a university lab and a biotech firm can all recruit from the same group of graduates. That’s part of the appeal of locating near campus. It also means that a slowdown in one field could leave a lot of people looking for similar jobs at once.</p>
         </details>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
@@ -209,10 +209,10 @@
       <div class="dateline">DSC 20 · Python<span>Final project</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>From barcode to receipt</h2>
-        <p>For my DSC 20 final, I worked on a Python checkout system. It reads the 95 bits of a scanned barcode, checks the pattern of bars and spaces, and converts it to 12 digits. The register uses that number to identify a product, a coupon or a membership card.</p>
-        <p>At checkout, the system applies discounts, subtracts sold items from inventory and credits loyalty points. The browser example below starts with the 12 digits and adds a separate test. Can you change a product’s price without changing the value of a previous sale?</p>
+        <p>For my DSC 20 final, I worked on a checkout system in Python. The scanner gives you a string of 95 ones and zeros. The first job is to work out which 12 digits they represent. Then the register has to figure out whether you’ve handed the cashier a product, a coupon or a membership card.</p>
+        <p>The program applies discounts, updates inventory and adds loyalty points. For this page I put together a smaller example that starts with the 12 digits. Sell a notebook for $4, change the price to $5 and sell another. The receipt should show $9.</p>
         <figure class="register" hidden>
-          <figcaption>Try it with a sample notebook</figcaption>
+          <figcaption>Try two sales at different prices</figcaption>
           <div class="sample-stock"><span>Barcode <b>012345678905</b></span><span id="stock">4 in stock</span></div>
           <form id="checkout">
             <label for="scan-code">Barcode</label>
@@ -224,7 +224,7 @@
             <div id="sale-result">Make a sale, change the price, then sell another notebook.</div>
             <div class="tally"><span id="sales">No sales yet</span><strong id="total">$0</strong></div>
           </div>
-          <div class="sample-note">This is a browser demonstration with sample data. The original course project ran in Python.</div>
+          <div class="sample-note">I used sample prices and inventory for this browser demo.</div>
         </figure>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
@@ -233,8 +233,8 @@
     <article class="entry project" id="bake-off">
       <div class="dateline">DSC 10 · Python<span>Summer 2025</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
-        <h2>Do future <em>Bake Off</em> winners stand out in technical challenges?</h2>
-        <p>On <em>The Great British Bake Off</em>, finishing third in the first week means beating most of the tent. Finish third in a three-person final and you’ve come last. I needed a way to compare results as the field shrank.</p>
+        <h2>What does third place mean on <em>Bake Off</em>?</h2>
+        <p>Finishing third in a technical challenge on <em>The Great British Bake Off</em> sounds pretty good until you find out there were only three bakers left. To see how the eventual winners did over a whole season, I had to account for the fact that somebody goes home almost every week.</p>
         <figure class="jobs ranks">
           <table>
             <caption>What third place means at two points in a season</caption>
@@ -244,12 +244,12 @@
               <tr><th scope="row">5</th><td>3rd</td><td>60.0</td></tr>
             </tbody>
           </table>
-          <figcaption>For each episode, I divided the number of bakers who placed higher by the number competing, subtracted that fraction from one and multiplied by 100.</figcaption>
+          <figcaption>In a field of 12, two bakers finished ahead of you, so your score is 100 × (1 − 2/12). With five bakers left, the same calculation gives 100 × (1 − 2/5).</figcaption>
         </figure>
-        <p>Across the challenges in the dataset, eventual series winners averaged <strong>12.45 percentile points higher</strong> than other bakers.</p>
+        <p>When I averaged those scores across challenges, the bakers who went on to win their seasons scored <strong>12.45 percentile points higher</strong> than the other contestants.</p>
         <details class="methods">
-          <summary>What I tested with 1,000 shuffles</summary>
-          <p>I shuffled the scores 1,000 times and recalculated the difference in group averages each time. This gave me a comparison for the gap I observed. The same baker can appear in several episodes, so the results describe challenge performances and give some bakers more weight than others.</p>
+          <summary>How I tested the difference</summary>
+          <p>I shuffled the scores 1,000 times, each time calculating the difference between the two group averages. One wrinkle is that the same baker shows up week after week. Someone who makes it to the final contributes many more scores to the average than someone who goes home in the first episode.</p>
         </details>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
