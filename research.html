@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research and projects | Holden MacAvoy</title>
   <meta name="author" content="Holden MacAvoy">
-  <meta name="description" content="Should Meta lease its next gigawatt? Equity research, a working paper on electricity demand, a Suffolk County employment analysis in Excel and a Python barcode system.">
+  <meta name="description" content="Equity research on Meta, a study of electricity demand, an Among the Pines finalist essay, and course projects in Excel and Python.">
   <link rel="canonical" href="https://holdenmacavoy.com/research.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research and projects | Holden MacAvoy">
-  <meta property="og:description" content="Should Meta lease its next gigawatt? Equity research, a working paper on electricity demand, a Suffolk County employment analysis in Excel and a Python barcode system.">
+  <meta property="og:description" content="Equity research on Meta, a study of electricity demand, an Among the Pines finalist essay, and course projects in Excel and Python.">
   <meta property="og:url" content="https://holdenmacavoy.com/research.html">
   <meta property="og:image" content="https://holdenmacavoy.com/images/index.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://holdenmacavoy.com/images/index.png?v=3">
   <meta name="twitter:image:alt" content="Holden MacAvoy, Economics at UC San Diego. Should Meta rent out its next gigawatt? At $40 million per MW per year, a hypothetical six-month lease grosses $15B at 75% leased or $20B at 100%.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=6">
+  <link rel="stylesheet" href="css/site.css?v=7">
   <script src="js/site.js?v=6" defer></script>
 </head>
 <body id="top" class="p-research">
@@ -38,7 +38,7 @@
   <main id="main" class="wrap">
     <h1 class="page-heading">Research and projects</h1>
     <nav class="work-index" aria-label="On this page">
-      <a href="#meta-study">Meta</a><a href="#certainty">Electricity demand</a><a href="#suffolk">Suffolk County</a><a href="#barcode">Barcode system</a>
+      <a href="#meta-study">Meta</a><a href="#certainty">Electricity demand</a><a href="#writing">Selected writing</a><a href="#suffolk">Suffolk County</a><a href="#barcode">Barcode system</a>
     </nav>
 
     <article class="entry" id="meta-study">
@@ -65,6 +65,16 @@
           <div><dt>The utility</dt><dd>If every buyer does this, requests can rise even as expected consumption stays flat. I’m studying when it makes sense to pay more for generation a utility can add later, once it has a better idea of what customers will use.</dd></div>
         </dl>
         <div class="jump"><a href="index.html#certainty">Compare two years of lead time with five</a></div>
+      </div>
+    </article>
+
+    <article class="entry" id="writing">
+      <div class="dateline">Selected writing<time datetime="2024-03-15">March 15, 2024</time></div>
+      <div>
+        <h2><a href="witchcraft.html">The Witch in African Cultures: A Weapon of the Patriarchy</a></h2>
+        <p>In Kenya, researchers traced some accusations of witchcraft to disputes over land. In postwar Mozambique, widows faced accusations after their husbands died. I examined how stories about witches could help justify taking property from women, and why some accusers believed they were protecting their communities.</p>
+        <div class="writing-credit">MCWP 50, UC San Diego · <a href="https://muir.ucsd.edu/_files/Among%20the%20Pines%20vol%202%20issue%201.pdf#page=6"><em>Among the Pines</em> finalist, Winter 2024</a></div>
+        <div class="jump"><a href="witchcraft.html">Read the essay</a><a href="witchcraft.pdf" download>Download PDF</a></div>
       </div>
     </article>
 
@@ -106,8 +116,8 @@
         <div class="dateline">DSC 20 · Python<span>Final project</span></div>
         <div>
           <h3>Store inventory and barcode processing</h3>
-          <p>For my DSC 20 final, I built a Python system that validates barcodes, updates prices and tracks transactions. A price change raises an accounting question. How do you update the price of every notebook on the shelf without changing the value of the ones you already sold?</p>
-          <p>The example below records the price at the time of each sale. It also checks the last digit of a barcode against the first eleven before looking up the item. A mistyped code can then be caught before it changes inventory or revenue.</p>
+          <p>For my DSC 20 final, I worked on a Python checkout system. It reads the 95 bits of a scanned barcode, checks the pattern of bars and spaces, and converts it to 12 digits. The register uses that number to identify a product, a coupon or a membership card.</p>
+          <p>At checkout, the system applies discounts, subtracts sold items from inventory and credits loyalty points. The browser example below starts with the 12 digits and adds a separate test. Can you change a product’s price without changing the value of a previous sale?</p>
           <figure class="register" hidden>
             <figcaption>Try it with a sample notebook</figcaption>
             <div class="sample-stock"><span>Barcode <b>012345678905</b></span><span id="stock">4 in stock</span></div>

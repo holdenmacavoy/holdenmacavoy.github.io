@@ -645,3 +645,28 @@ tbody th { font-weight: 550; }
   .decision, .power, .jobs, .register { break-inside: avoid; }
   .register { display: none; }
 }
+
+/* Selected writing and the MCWP 50 essay */
+.writing-feature { display: grid; grid-template-columns: 26% minmax(0,1fr); padding-block: 1.45rem; border-bottom: 1px solid var(--line); }
+.writing-feature h3 { font-size: clamp(1.48rem,2.3vw,2rem); max-width: 41ch; line-height: 1.14; }
+.writing-feature p { font: 1.25rem/1.42 var(--body); max-width: 61ch; margin-top: .8rem; }
+.writing-feature .jump, #writing .jump { margin-top: 1.05rem; }
+.writing-credit { font-size: .98rem; color: var(--muted); }
+.p-essay .article-hero h1 { max-width: 25ch; margin-bottom: 1.45rem; }
+.p-essay .article-hero .detail { font-size: .98rem; margin-top: .85rem; }
+.p-essay .article-body img { width: 100%; height: auto; display: block; }
+.p-essay .article-body .citations { padding: 0; list-style: none; font-size: 1.08rem; line-height: 1.5; }
+.citations li { padding-left: 1.45rem; text-indent: -1.45rem; }
+.p-essay .jump { font-family: var(--head); border-top: 1px solid var(--line); padding-top: 1.4rem; }
+@media (max-width: 920px) {
+  .writing-feature { grid-template-columns: 1fr; gap: .75rem; }
+}
+@media (max-width: 700px) {
+  .writing-feature p { font-size: 1.15rem; }
+  .p-research .work-index { gap: .78rem 1.15rem; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .p-essay .article-hero .detail, .writing-credit { font-size: .91rem; }
+}
+@media print {
+  .p-essay .citations li, .p-essay figure { break-inside: avoid; }
+  .p-essay .jump { display: none; }
+}
