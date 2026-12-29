@@ -204,3 +204,62 @@ if (register) {
   });
   register.hidden = false;
 }
+
+// Keep the values in the table as the source of both chart series.
+const comparison = document.querySelector('.comparison');
+if (comparison) {
+  const bench = comparison.querySelector('.bench');
+  const table = comparison.querySelector('table');
+  function compare() {
+    const column = Number(bench.querySelector(':checked').value);
+    for (const row of table.rows) {
+      row.cells[2].hidden = column !== 2;
+      row.cells[3].hidden = column !== 3;
+      if (row.parentElement === table.tHead) continue;
+      const gap = parseFloat(row.cells[column].textContent.replace('−', '-'));
+      const bar = row.querySelector('.plot span');
+      bar.style.width = (Math.abs(gap) / 160 * 100) + '%';
+      bar.style.left = (50 + Math.min(0, gap) / 160 * 100) + '%';
+    }
+  }
+  bench.addEventListener('change', compare);
+  compare();
+  bench.hidden = false;
+  comparison.classList.add('chart');
+}
+
+const scanner = document.querySelector('.scanner');
+if (scanner) {
+  const volume = scanner.querySelector('#volume');
+  function updateCost() {
+    const scans = volume.valueAsNumber;
+    const fixed = 2000000 / scans;
+    const dollars = n => '$' + Math.round(n).toLocaleString('en-US');
+    scanner.querySelector('#scans').value = scans.toLocaleString('en-US');
+    scanner.querySelector('#fixed').textContent = dollars(fixed);
+    scanner.querySelector('#average').textContent = dollars(fixed + 200);
+  }
+  volume.addEventListener('input', updateCost);
+  updateCost();
+  scanner.hidden = false;
+}
+
+const pulse = document.querySelector('.pulse');
+if (pulse) {
+  const town = pulse.querySelector('#town');
+  function compareTowns() {
+    for (const cell of pulse.querySelectorAll('[data-town]')) {
+      cell.hidden = cell.dataset.town !== town.value;
+    }
+    const rent = pulse.querySelector('tbody tr');
+    const dollars = cell => Number(cell.textContent.replace(/[$,]/g, ''));
+    const local = rent.querySelector('[data-town]:not([hidden])');
+    const place = pulse.querySelector('thead [data-town]:not([hidden])');
+    const difference = dollars(local) - dollars(rent.cells[1]);
+    pulse.querySelector('.reading').textContent = 'Median monthly rent was $' +
+      difference + ' higher in ' + place.textContent + ' than in Marshfield.';
+  }
+  town.addEventListener('change', compareTowns);
+  compareTowns();
+  pulse.querySelector('.town-choice').hidden = false;
+}
