@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Putting a Price on Flexibility | Holden MacAvoy</title>
+  <meta name="author" content="Holden MacAvoy">
+  <meta name="description" content="Change the uncertainty of Amazon’s electricity demand, compare three ways to buy power for 2037 and see how much the option to wait could be worth.">
+  <link rel="canonical" href="https://holdenmacavoy.com/flexibility.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Putting a Price on Flexibility | Holden MacAvoy">
+  <meta property="og:description" content="Change the uncertainty of Amazon’s electricity demand, compare three ways to buy power for 2037 and see how much the option to wait could be worth.">
+  <meta property="og:url" content="https://holdenmacavoy.com/flexibility.html">
+  <meta property="og:image" content="https://holdenmacavoy.com/images/flexibility.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Holden MacAvoy. Certainty of Uncertainty. In a hypothetical electricity purchase, buying in stages saves $22.85 million a year at 30% demand uncertainty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://holdenmacavoy.com/images/flexibility.png?v=1">
+  <meta name="twitter:image:alt" content="Holden MacAvoy. Certainty of Uncertainty. In a hypothetical electricity purchase, buying in stages saves $22.85 million a year at 30% demand uncertainty.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css?v=10">
+  <script src="js/site.js?v=10" defer></script>
+</head>
+<body id="top" class="p-flex">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap mast">
+    <a class="mark" href="index.html" aria-label="Holden MacAvoy, home"><svg width="54" height="32" viewBox="0 0 54 32" aria-hidden="true"><path fill="currentColor" d="M1 2h5v11h13V2h5v28h-5V18H6v12H1zM24 2l12 19L48 2h5v28h-5V11L36 30 24 11z"/></svg></a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="research.html" aria-current="true">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="about.html">About</a>
+      <a class="mail" href="mailto:holdenmacavoy@gmail.com"><svg width="19" height="16" viewBox="0 0 22 18" aria-hidden="true"><path d="M1.5 2h19v14h-19zM2 3l9 7 9-7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Email</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="model-heading">
+      <div class="by"><a href="research.html#certainty">Certainty of Uncertainty</a> <time datetime="2026-12-29">December 29, 2026</time></div>
+      <h1>Putting a price on flexibility</h1>
+      <p>Suppose Amazon can buy electricity today for $60 a megawatt-hour. Why would it ever agree to pay $90 for the very same electricity, delivered in the very same year?</p>
+      <div class="jump"><a href="https://www.linkedin.com/pulse/certainty-uncertainty-when-everyone-buys-option-holden-macavoy-zh0vc/">Read the article on LinkedIn</a><a href="models/power-flexibility.xlsx" download>Excel workbook</a><a href="#method">Model assumptions</a></div>
+    </header>
+    <section class="value-lab" aria-label="The value of flexibility">
+      <figure class="savings" aria-labelledby="savings-title">
+        <figcaption id="savings-title">Estimated annual savings from buying in stages</figcaption>
+        <div class="readout"><span class="money">$22.85</span> million</div>
+        <div class="curve" aria-hidden="true">
+          <div class="graph">
+            <div class="gridmark" style="bottom:100%"><span>$80M</span></div>
+            <div class="gridmark" style="bottom:75%"><span>$60M</span></div>
+            <div class="gridmark" style="bottom:50%"><span>$40M</span></div>
+            <div class="gridmark" style="bottom:25%"><span>$20M</span></div>
+            <div class="gridmark" style="bottom:0"><span>$0</span></div>
+            <svg preserveAspectRatio="none" viewBox="0 0 400 160" aria-hidden="true">
+              <polygon points="0,160.0000 40,147.8001 80,130.9869 120,114.3040 160,97.2579 200,79.8578 300,41.4408 400,12.8959 400,160 0,160" fill="#dbe7f5"/>
+              <polyline points="0,160.0000 40,147.8001 80,130.9869 120,114.3040 160,97.2579 200,79.8578 300,41.4408 400,12.8959" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="guide" style="left:30%"></div>
+              <span class="point" style="left:0%;bottom:0.000000%"><i></i></span>
+              <span class="point" style="left:10%;bottom:7.624920%"><i></i></span>
+              <span class="point" style="left:20%;bottom:18.133210%"><i></i></span>
+              <span class="point chosen" style="left:30%;bottom:28.559983%"><i></i></span>
+              <span class="point" style="left:40%;bottom:39.213812%"><i></i></span>
+              <span class="point" style="left:50%;bottom:50.088857%"><i></i></span>
+              <span class="point" style="left:75%;bottom:74.099528%"><i></i></span>
+              <span class="point" style="left:100%;bottom:91.940068%"><i></i></span>
+            <div class="ticks"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
+          </div>
+        </div>
+        <div class="chart-control">
+          <span>Demand uncertainty</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Decrease demand uncertainty" hidden>−</button>
+            <span class="uncertainty">30%</span>
+            <button type="button" data-step="1" aria-label="Increase demand uncertainty" hidden>+</button>
+          </div>
+        </div>
+        <div class="reading-line" role="status" aria-atomic="true"><span class="sr">At 30% uncertainty, estimated annual savings are $22.85 million. </span><span class="result">Amazon commits to 1,050 MW up front instead of 1,150 MW. In 66.1% of the simulations it never buys the extra capacity.</span></div>
+      </figure>
+<div class="valuation"><h2>What would that be worth in 2026?</h2>
+<p>The electricity won’t arrive until 2037. How much would I be willing to pay for that option in 2026? That depends, in part, on how long I expect the savings to last.</p>
+<div class="adjust" hidden>
+<div><label for="discount">Annual discount rate</label><output for="discount" id="discount-value">7%</output></div>
+<input type="range" id="discount" min="0" max="15" step="0.5" value="7">
+<div><label for="term">Years of savings</label><output for="term" id="term-value">20</output></div>
+<input type="range" id="term" min="1" max="30" value="20"></div>
+<noscript>At a 7% annual discount rate over 20 years</noscript>
+<div class="present" aria-live="polite" aria-atomic="true"><div>Value in 2037<strong id="pv-start">$242.05M</strong></div><div>Value in 2026<strong id="pv-now">$115.00M</strong></div></div>
+<button type="button" class="reset-case" hidden>Reset to the article’s assumptions</button></div></section>
+<section class="model-rows">
+<h2>Three ways to buy the same electricity</h2>
+<p>Amazon can commit in 2026 at $60 per megawatt-hour, wait until 2036 and pay $90, or split the purchase between the two. In each case, the electricity arrives in 2037. I assumed a $150 cost to cover a shortfall and a $30 resale price for any surplus, both per megawatt-hour.</p>
+<div class="plan-table"><table>
+<caption>Expected cost per MWh and annual savings over buying early</caption>
+<thead><tr><th scope="col">Uncer<wbr>tainty</th><th scope="col">Buy early</th><th scope="col">Wait</th><th scope="col">Split</th><th scope="col">Savings</th></tr></thead>
+<tbody>
+<tr data-level="0"><th scope="row">0%</th><td>$60.00</td><td>$90.00</td><td>$60.00</td><td>$0.00M</td></tr>
+<tr data-level="10"><th scope="row">10%</th><td>$63.96</td><td>$91.74</td><td>$63.27</td><td>$6.10M</td></tr>
+<tr data-level="20"><th scope="row">20%</th><td>$68.05</td><td>$93.26</td><td>$66.40</td><td>$14.51M</td></tr>
+<tr data-level="30" class="current-case"><th scope="row">30%</th><td>$72.20</td><td>$94.81</td><td>$69.59</td><td>$22.85M</td></tr>
+<tr data-level="40"><th scope="row">40%</th><td>$76.32</td><td>$96.36</td><td>$72.74</td><td>$31.37M</td></tr>
+<tr data-level="50"><th scope="row">50%</th><td>$80.37</td><td>$97.90</td><td>$75.80</td><td>$40.07M</td></tr>
+<tr data-level="75"><th scope="row">75%</th><td>$89.67</td><td>$101.66</td><td>$82.90</td><td>$59.28M</td></tr>
+<tr data-level="100"><th scope="row">100%</th><td>$97.52</td><td>$105.26</td><td>$89.12</td><td>$73.55M</td></tr>
+</tbody></table></div>
+<p id="case-detail">At 30% uncertainty, Amazon buys 1,050 MW up front and adds an average of 86.9 MW in 2036, including cases in which it buys nothing more.</p>
+<details class="methods" id="method"><summary>How I modeled demand</summary>
+<p>I held expected demand at 1,000 MW. At 30% uncertainty, the standard deviation is 300 MW. I assumed the relative uncertainty falls by two-thirds by 2036, about what we’d get if the forecast stayed at 1,000 MW and its standard deviation fell to 100 MW.</p>
+<p>With ChatGPT’s help writing the Python code, I simulated 100,000 possible outcomes using a lognormal distribution. I chose initial purchases in 50 MW increments to minimize expected cost, then tested all three strategies against the same 100,000 new outcomes. Each point on the chart comes from a separate run at that level of uncertainty.</p>
+<p>Amazon is a hypothetical buyer. The prices and contract terms are assumptions I chose for the exercise.</p></details>
+<details class="methods"><summary>How I valued the option</summary><p>I multiplied the average hourly cost difference between buying early and splitting the purchase by 8,760 hours. The calculation uses the original simulation results before rounding. The savings already account for the premium on the electricity Amazon buys later.</p><p>I treated those savings as equal year-end cash flows starting at the end of 2037. I discounted them to the beginning of 2037 and then another eleven years to the beginning of 2026.</p></details>
+</section>
+
+    <section class="feature working" id="forecast" aria-labelledby="paper-title">
+      <div class="question">
+        <p class="status">A second example</p>
+        <h2 id="paper-title">What the utility sees</h2>
+        <p>Suppose I expect to need 500&nbsp;MW. If I have to put in my request five years ahead of time, I might ask for 750&nbsp;MW just to be safe. Give me three more years to make up my mind and I might only ask for 600. How would the utility know that my plans hadn’t changed at all?</p>
+        <a class="more" href="https://www.linkedin.com/pulse/certainty-uncertainty-when-everyone-buys-option-holden-macavoy-zh0vc/">Read the article on LinkedIn</a>
+      </div>
+
+      <figure class="power" aria-labelledby="lead-time">
+        <figcaption id="lead-time">Time to secure power</figcaption>
+        <div class="choices" role="radiogroup" aria-labelledby="lead-time" hidden>
+          <label><input class="sr" type="radio" name="lead" value="2"><span class="sample-name">2 years</span></label>
+          <label><input class="sr" type="radio" name="lead" value="5" checked><span class="sample-name">5 years</span></label>
+        </div>
+        <div class="scenarios" aria-live="polite" aria-atomic="true">
+          <div class="scenario" data-years="2">
+            <h3>2 years</h3>
+            <dl>
+              <div style="--mw:500"><dt>Expected demand</dt><dd>500 MW</dd></div>
+              <div style="--mw:600"><dt>Requested capacity</dt><dd>600 MW</dd></div>
+              <div style="--mw:500"><dt>Utility’s forecast</dt><dd>500 MW</dd></div>
+            </dl>
+            <p>Amazon requests 600&nbsp;MW. If the utility expects it to use five-sixths of that, the forecast comes out exactly right.</p>
+          </div>
+          <div class="scenario" data-years="5">
+            <h3>5 years</h3>
+            <dl>
+              <div style="--mw:500"><dt>Expected demand</dt><dd>500 MW</dd></div>
+              <div style="--mw:750"><dt>Requested capacity</dt><dd>750 MW</dd></div>
+              <div style="--mw:625"><dt>Utility’s forecast</dt><dd>625 MW</dd></div>
+            </dl>
+            <p>Amazon still expects to use 500&nbsp;MW. Applying the same rule to the larger request puts the utility’s forecast 125&nbsp;MW too high.</p>
+          </div>
+        </div>
+      <details><summary>Why five-sixths?</summary><p>I chose five-sixths because it gives the utility a perfect forecast in the two-year example. Amazon asks for 600 MW and expects to use 500 MW. When the wait stretches to five years, Amazon asks for 750 MW. Five-sixths of 750 is 625 MW, or 125 MW more than Amazon expects to use.</p><p>The utility could still get it right by using two-thirds. The trouble comes from assuming that a request made five years in advance means the same thing as one made two years out.</p></details></figure>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer">
+    <strong>Holden MacAvoy</strong>
+    <div class="contacts">
+      <a href="mailto:holdenmacavoy@gmail.com">holdenmacavoy@gmail.com</a>
+      <a href="https://github.com/holdenmacavoy">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

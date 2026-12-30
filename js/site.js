@@ -228,22 +228,6 @@ if (comparison) {
   comparison.classList.add('chart');
 }
 
-const scanner = document.querySelector('.scanner');
-if (scanner) {
-  const volume = scanner.querySelector('#volume');
-  function updateCost() {
-    const scans = volume.valueAsNumber;
-    const fixed = 2000000 / scans;
-    const dollars = n => '$' + Math.round(n).toLocaleString('en-US');
-    scanner.querySelector('#scans').value = scans.toLocaleString('en-US');
-    scanner.querySelector('#fixed').textContent = dollars(fixed);
-    scanner.querySelector('#average').textContent = dollars(fixed + 200);
-  }
-  volume.addEventListener('input', updateCost);
-  updateCost();
-  scanner.hidden = false;
-}
-
 const pulse = document.querySelector('.pulse');
 if (pulse) {
   const town = pulse.querySelector('#town');
@@ -262,4 +246,137 @@ if (pulse) {
   town.addEventListener('change', compareTowns);
   compareTowns();
   pulse.querySelector('.town-choice').hidden = false;
+}
+
+// Section VI of Certainty of Uncertainty. The simulation is run in Python.
+// Each row gives initial demand CV in %, annual savings in millions, MW
+// committed now under each plan, and the % of cases with no later order.
+const chart = document.querySelector('.savings');
+if (chart) {
+  const scenarios = [[0, 0.0, 1000, 1000, 100.0], [10, 6.09993591932219, 1050, 1000, 62.31], [20, 14.506567796956036, 1100, 1050, 68.80199999999999], [30, 22.8479865122048, 1150, 1050, 66.12700000000001], [40, 31.371049566981807, 1200, 1050, 65.686], [50, 40.07108541852743, 1250, 1000, 62.107], [75, 59.279622276767086, 1250, 950, 62.507999999999996], [100, 73.55205442874983, 1250, 900, 63.690000000000005]];
+  const count = n => n.toLocaleString('en-US');
+  const dollars = n => '$' + n.toFixed(2);
+  const pv = (annual, rate, years) => rate === 0 ? annual * years :
+    annual * (1 - Math.pow(1 + rate, -years)) / rate;
+  const plot = chart.querySelector('.curve');
+  const graph = chart.querySelector('.graph');
+  const points = [...graph.querySelectorAll('.point')];
+  const buttons = [...chart.querySelectorAll('[data-step]')];
+  const drill = document.querySelector('[data-explore]');
+  const outputs = document.querySelector('.valuation');
+  const rows = [...document.querySelectorAll('tr[data-level]')];
+  const discount = document.querySelector('#discount');
+  const duration = document.querySelector('#term');
+  const reset = document.querySelector('.reset-case');
+  const initial = 3;
+  let chosen = initial;
+  function valueOption() {
+    if (!outputs) return;
+    const rate = Number(discount.value) / 100;
+    const years = Number(duration.value);
+    const v = pv(scenarios[chosen][1], rate, years);
+    const today = v / Math.pow(1 + rate, 11);
+    document.querySelector('#discount-value').textContent = discount.value + '%';
+    document.querySelector('#term-value').textContent = years;
+    document.querySelector('#pv-start').textContent = dollars(v) + 'M';
+    document.querySelector('#pv-now').textContent = dollars(today) + 'M';
+    discount.setAttribute('aria-valuetext', discount.value + ' percent');
+    duration.setAttribute('aria-valuetext', years + (years === 1 ? ' year' : ' years'));
+  }
+  function draw(index) {
+    chosen = Math.max(0, Math.min(scenarios.length - 1, index));
+    const [level, annual, early, hybrid, unused] = scenarios[chosen];
+    const description = 'At ' + level + '% uncertainty, estimated annual savings are ' + dollars(annual) + ' million.';
+    plot.setAttribute('aria-valuenow', level);
+    plot.setAttribute('aria-valuetext', description);
+    chart.querySelector('.money').textContent = dollars(annual);
+    chart.querySelector('.uncertainty').textContent = level + '%';
+    chart.querySelector('.guide').style.left = level + '%';
+    chart.querySelector('.reading-line .sr').textContent = description + ' ';
+    let sentence = 'Amazon commits to ' + count(hybrid) + ' MW up front instead of ' + count(early) +
+      ' MW. In ' + unused.toFixed(1) + '% of the simulations it never buys the extra capacity.';
+    if (!level) sentence = 'With demand known, both plans buy exactly 1,000 MW in 2026. There’s no advantage to waiting.';
+    chart.querySelector('.result').textContent = sentence;
+    points.forEach((dot, i) => dot.classList.toggle('chosen', chosen === i));
+    buttons[0].disabled = chosen === 0;
+    buttons[1].disabled = chosen === scenarios.length - 1;
+    if (drill) {
+      drill.dataset.uncertainty = level;
+      if (!drill.getAttribute('href').startsWith('#')) {
+        drill.setAttribute('href', 'flexibility.html' + (chosen === initial ? '' : '?u=' + level));
+      }
+    }
+    if (outputs) {
+      rows.forEach((row, i) => {
+        row.classList.toggle('current-case', chosen === i);
+        row.querySelector('button').setAttribute('aria-pressed', chosen === i);
+      });
+      const detail = document.querySelector('#case-detail');
+      if (detail) detail.textContent = chosen === initial ?
+        'At 30% uncertainty, Amazon buys 1,050 MW up front and adds an average of 86.9 MW in 2036, including cases in which it buys nothing more.' :
+        (level ? 'At ' + level + '% uncertainty, keeping the option to buy later reduces the initial order by ' +
+        count(early - hybrid) + ' MW. The average annual saving is ' + dollars(annual) + ' million.' : sentence);
+      valueOption();
+    }
+  }
+  buttons.forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      draw(chosen + Number(button.dataset.step));
+      if (button.disabled) plot.focus({preventScroll: true});
+    });
+  });
+  plot.removeAttribute('aria-hidden');
+  plot.tabIndex = 0;
+  plot.setAttribute('role','slider');
+  plot.setAttribute('aria-label','Demand uncertainty. Use arrow keys to compare eight scenarios.');
+  plot.setAttribute('aria-valuemin','0');
+  plot.setAttribute('aria-valuemax','100');
+  plot.addEventListener('keydown', e => {
+    const steps = {ArrowLeft: -1, ArrowDown: -1, ArrowUp: 1, ArrowRight: 1,
+      Home: -8, End: 8, PageUp: 2, PageDown: -2};
+    if (!Object.hasOwn(steps, e.key)) return;
+    e.preventDefault();
+    draw(chosen + steps[e.key]);
+  });
+  function selectPoint(event) {
+    const box = graph.getBoundingClientRect();
+    const x = 100 * (event.clientX - box.left) / box.width;
+    const next = scenarios.reduce((best, row, i) =>
+      Math.abs(row[0] - x) < Math.abs(scenarios[best][0] - x) ? i : best, 0);
+    if (next !== chosen) draw(next);
+  }
+  plot.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    plot.setPointerCapture(event.pointerId);
+    selectPoint(event);
+  });
+  plot.addEventListener('pointermove', event => {
+    if (plot.hasPointerCapture(event.pointerId)) selectPoint(event);
+  });
+  if (outputs) {
+    outputs.querySelector('.adjust').hidden = false;
+    discount.addEventListener('input', valueOption);
+    duration.addEventListener('input', valueOption);
+    reset.hidden = false;
+    reset.addEventListener('click', () => {
+      discount.value = '7';
+      duration.value = '20';
+      draw(initial);
+    });
+    rows.forEach((row, i) => {
+      const label = row.querySelector('th');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label.textContent;
+      button.setAttribute('aria-label', 'Show ' + label.textContent + ' uncertainty');
+      button.addEventListener('click', () => draw(i));
+      label.replaceChildren(button);
+    });
+    const query = new URLSearchParams(location.search).get('u');
+    const selected = outputs.dataset.fromHome || query;
+    const found = scenarios.findIndex(row => String(row[0]) === selected);
+    if (found !== -1) chosen = found;
+  }
+  draw(chosen);
 }
