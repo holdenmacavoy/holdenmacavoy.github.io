@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://holdenmacavoy.com/images/flexibility.png?v=1">
   <meta name="twitter:image:alt" content="Holden MacAvoy. Certainty of Uncertainty. In a hypothetical electricity purchase, buying in stages saves $22.85 million a year at 30% demand uncertainty.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=10">
+  <link rel="stylesheet" href="css/site.css?v=11">
   <script src="js/site.js?v=10" defer></script>
 </head>
 <body id="top" class="p-flex">
@@ -29,9 +29,9 @@
     <button type="button" class="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="research.html" aria-current="true">Research</a>
-      <a href="projects.html">Projects</a>
       <a href="experience.html">Experience</a>
       <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
       <a class="mail" href="mailto:holdenmacavoy@gmail.com"><svg width="19" height="16" viewBox="0 0 22 18" aria-hidden="true"><path d="M1.5 2h19v14h-19zM2 3l9 7 9-7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Email</a>
     </nav>
   </header>
@@ -92,7 +92,7 @@
 <button type="button" class="reset-case" hidden>Reset to the article’s assumptions</button></div></section>
 <section class="model-rows">
 <h2>Three ways to buy the same electricity</h2>
-<p>Amazon can commit in 2026 at $60 per megawatt-hour, wait until 2036 and pay $90, or split the purchase between the two. In each case, the electricity arrives in 2037. I assumed a $150 cost to cover a shortfall and a $30 resale price for any surplus, both per megawatt-hour.</p>
+<p>Amazon can commit in 2026 at $60 per megawatt-hour, wait until 2036 and pay $90, or split the purchase between the two. In each case, the electricity arrives in 2037. Buying too little means paying $150 per megawatt-hour to cover the shortfall. Buying too much means reselling the surplus for just $30.</p>
 <div class="plan-table"><table>
 <caption>Expected cost per MWh and annual savings over buying early</caption>
 <thead><tr><th scope="col">Uncer<wbr>tainty</th><th scope="col">Buy early</th><th scope="col">Wait</th><th scope="col">Split</th><th scope="col">Savings</th></tr></thead>
@@ -107,18 +107,18 @@
 <tr data-level="100"><th scope="row">100%</th><td>$97.52</td><td>$105.26</td><td>$89.12</td><td>$73.55M</td></tr>
 </tbody></table></div>
 <p id="case-detail">At 30% uncertainty, Amazon buys 1,050 MW up front and adds an average of 86.9 MW in 2036, including cases in which it buys nothing more.</p>
-<details class="methods" id="method"><summary>How I modeled demand</summary>
-<p>I held expected demand at 1,000 MW. At 30% uncertainty, the standard deviation is 300 MW. I assumed the relative uncertainty falls by two-thirds by 2036, about what we’d get if the forecast stayed at 1,000 MW and its standard deviation fell to 100 MW.</p>
-<p>With ChatGPT’s help writing the Python code, I simulated 100,000 possible outcomes using a lognormal distribution. I chose initial purchases in 50 MW increments to minimize expected cost, then tested all three strategies against the same 100,000 new outcomes. Each point on the chart comes from a separate run at that level of uncertainty.</p>
+<details class="methods" id="method"><summary>What does 30% uncertainty mean?</summary>
+<p>Each scenario starts with the same expectation of 1,000 MW of additional demand. At 30% uncertainty, the standard deviation around that estimate is 300 MW. Suppose that by 2036 Amazon is still expecting to use 1,000 MW. Under the assumption that relative uncertainty falls by two-thirds over those ten years, the standard deviation would then be 100 MW.</p>
+<p>For each level of uncertainty, the Python model uses 100,000 draws from a lognormal distribution to find the least expensive initial commitment in 50 MW increments. A second, independent set of 100,000 outcomes tests the three strategies under identical demand conditions. ChatGPT helped write the code for the simulation.</p>
 <p>Amazon is a hypothetical buyer. The prices and contract terms are assumptions I chose for the exercise.</p></details>
-<details class="methods"><summary>How I valued the option</summary><p>I multiplied the average hourly cost difference between buying early and splitting the purchase by 8,760 hours. The calculation uses the original simulation results before rounding. The savings already account for the premium on the electricity Amazon buys later.</p><p>I treated those savings as equal year-end cash flows starting at the end of 2037. I discounted them to the beginning of 2037 and then another eleven years to the beginning of 2026.</p></details>
+<details class="methods"><summary>What are those savings worth today?</summary><p>A difference of just a few dollars per megawatt-hour adds up fairly quickly at this scale. Multiplying the average hourly cost difference by 8,760 gives a year’s worth of savings. The calculation includes the premium Amazon pays on any power it buys later and uses the simulation results before rounding.</p><p>The calculation assumes equal savings at the end of each year, beginning in 2037. The first figure discounts those payments to the beginning of 2037. The second brings that value back another eleven years to the beginning of 2026.</p></details>
 </section>
 
     <section class="feature working" id="forecast" aria-labelledby="paper-title">
       <div class="question">
         <p class="status">A second example</p>
         <h2 id="paper-title">What the utility sees</h2>
-        <p>Suppose I expect to need 500&nbsp;MW. If I have to put in my request five years ahead of time, I might ask for 750&nbsp;MW just to be safe. Give me three more years to make up my mind and I might only ask for 600. How would the utility know that my plans hadn’t changed at all?</p>
+        <p>Suppose Amazon expects to use 500&nbsp;MW. Five years out, it might ask for 750&nbsp;MW just to be safe. Given three more years to make up its mind, it might request only 600. How is the utility to know that Amazon’s plans haven’t changed at all?</p>
         <a class="more" href="https://www.linkedin.com/pulse/certainty-uncertainty-when-everyone-buys-option-holden-macavoy-zh0vc/">Read the article on LinkedIn</a>
       </div>
 
@@ -148,7 +148,7 @@
             <p>Amazon still expects to use 500&nbsp;MW. Applying the same rule to the larger request puts the utility’s forecast 125&nbsp;MW too high.</p>
           </div>
         </div>
-      <details><summary>Why five-sixths?</summary><p>I chose five-sixths because it gives the utility a perfect forecast in the two-year example. Amazon asks for 600 MW and expects to use 500 MW. When the wait stretches to five years, Amazon asks for 750 MW. Five-sixths of 750 is 625 MW, or 125 MW more than Amazon expects to use.</p><p>The utility could still get it right by using two-thirds. The trouble comes from assuming that a request made five years in advance means the same thing as one made two years out.</p></details></figure>
+      <details><summary>Why five-sixths?</summary><p>Five-sixths of 600 MW is exactly the 500 MW Amazon expects to use in the two-year example. When the wait stretches to five years, that same rule applied to a request for 750 MW puts the forecast 125 MW too high.</p><p>The utility could still get it right by using two-thirds. The trouble comes from assuming that a request made five years in advance means the same thing as one made two years out.</p></details></figure>
     </section>
 
   </main>

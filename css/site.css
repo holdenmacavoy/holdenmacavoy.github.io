@@ -893,3 +893,20 @@ tbody th { font-weight: 550; }
   .stepper button, .reset-case, .adjust input { display: none; }
   .savings,.present,.valuation,.plan-table { break-inside: avoid; }
 }
+
+/* Short project links below experience */
+.p-index .project-links { margin-top: 0; }
+.project-links nav { display: flex; justify-content: space-between; gap: 1rem; }
+.project-links nav a { padding: 1rem 0; font-weight: 550; text-decoration: none; }
+.project-links nav a:hover, .project-links nav a:focus-visible { text-decoration: underline; }
+.project-links nav span { display: block; color: var(--muted); font-size: .92rem; font-weight: 450; margin-top: .24rem; }
+@media (max-width: 930px) {
+  .project-links nav { display: block; }
+  .project-links nav a { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .project-links nav span { margin: 0; text-align: right; }
+}
+@media (max-width: 540px) {
+  .project-links .title { flex-wrap: wrap; }
+  .project-links nav a { font-size: .93rem; }
+  .project-links nav span { font-size: .85rem; }
+}
