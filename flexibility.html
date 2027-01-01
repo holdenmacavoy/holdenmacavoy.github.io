@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://holdenmacavoy.com/images/flexibility.png?v=1">
   <meta name="twitter:image:alt" content="Holden MacAvoy. Certainty of Uncertainty. In a hypothetical electricity purchase, buying in stages saves $22.85 million a year at 30% demand uncertainty.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=12">
+  <link rel="stylesheet" href="css/site.css?v=13">
   <script src="js/site.js?v=12" defer></script>
 </head>
 <body id="top" class="p-flex">
@@ -40,7 +40,7 @@
     <header class="model-heading">
       <div class="by"><a href="research.html#certainty">Certainty of Uncertainty</a> <time datetime="2026-12-29">December 29, 2026</time></div>
       <h1>Putting a price on flexibility</h1>
-      <p>I assumed that Amazon would need an additional 1,000 MW of electricity in 2037. In my example, Amazon can pay $60 per megawatt-hour by committing in 2026 or $90 by waiting until 2036. What interested me was how much of that 1,000 MW it made sense to purchase at a 50% premium simply to have another ten years to decide.</p>
+      <p>In my base case, Amazon expects to need an additional 1,000 MW in 2037 but commits to 1,050 MW in 2026 at $60 per megawatt-hour. Amazon has until 2036 to decide whether to buy any power beyond those 1,050 MW. Only that extra power costs $90 per megawatt-hour.</p>
       <div class="jump"><a href="https://www.linkedin.com/pulse/certainty-uncertainty-when-everyone-buys-option-holden-macavoy-zh0vc/">Read the article on LinkedIn</a><a href="#method">Model assumptions</a></div>
     </header>
     <section class="value-lab" aria-label="The value of flexibility">
@@ -81,7 +81,7 @@
         <div class="reading-line" role="status" aria-atomic="true"><span class="sr">At 30% uncertainty, estimated annual savings are $22.85 million. </span><span class="result">Amazon commits to 1,050 MW up front instead of 1,150 MW. In 66.1% of the simulations it never buys the extra capacity.</span></div>
       </figure>
 <div class="valuation"><h2>The value of the option in 2026</h2>
-<p>I’m asking Amazon to put a price on the option in 2026, eleven years before it receives any electricity. Even if we agree on how much Amazon will save in 2037, we may have very different ideas as to how long those savings will last.</p>
+<p>I estimated how much Amazon could save each year beginning in 2037. To put a value on that option in 2026, I had to make two more assumptions. I used a 7% discount rate and assumed the savings would last twenty years. You can change either assumption below.</p>
 <div class="adjust" hidden>
 <div><label for="discount">Annual discount rate</label><output for="discount" id="discount-value">7%</output></div>
 <input type="range" id="discount" min="0" max="15" step="0.5" value="7">
@@ -148,7 +148,7 @@
             <p>Five years before delivery, Amazon allows itself an extra 250 MW. Applying the same fraction to the larger request gives the utility a forecast of 625 MW, 125 MW above Amazon’s own estimate.</p>
           </div>
         </div>
-      <details><summary>Why five-sixths?</summary><p>I chose five-sixths because it gives the utility a perfectly accurate forecast when Amazon makes its request two years in advance. I was interested in whether a utility could systematically overestimate demand even after making an adjustment that had served it well in the past.</p><p>When the wait increases to five years, the utility would have to use two-thirds of the request to arrive at the same 500 MW. The difficulty is that the longer wait has given Amazon a reason to ask for more electricity in the first place. The utility’s historical data on requests made two years in advance tell it very little about how much more.</p></details></figure>
+      <details><summary>Why five-sixths?</summary><p>I chose five-sixths because it gives the utility a perfectly accurate forecast when Amazon places its order two years in advance. At five years, an equally accurate forecast would require the utility to count only two-thirds of the request.</p><p>What changed in the intervening three years was the amount of insurance Amazon wanted against the possibility of running short. Of the 750 MW it originally requested, 250 MW served that purpose. By the time Amazon was two years from delivery, it was comfortable with 100 MW to spare.</p></details></figure>
     </section>
 
   </main>

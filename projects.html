@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://holdenmacavoy.com/projects.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=12">
+  <link rel="stylesheet" href="css/site.css?v=13">
   <script src="js/site.js?v=12" defer></script>
 </head>
 <body id="top" class="p-projects">
@@ -69,7 +69,7 @@
       <div class="dateline">AI-assisted coding · Base44<time datetime="2026-04">April 2026</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>EconPulse prototype</h2>
-        <p>When considering a move, I’m much more interested in what I could earn relative to the cost of living in a particular town than I am in either figure individually. I built EconPulse as a way to look at local employment and housing data together.</p>
+        <p>I built EconPulse for someone considering a move. I wanted to be able to look up a town, see which industries employed people there and get a sense of how far a paycheck would go toward rent.</p>
         <p>I built the prototype in Base44 while experimenting with AI-assisted coding. For this example I picked <a href="https://www.census.gov/quickfacts/bostoncitymassachusetts">Boston</a>, <a href="https://www.census.gov/quickfacts/fact/table/sandiegocitycalifornia/RHI725223">San Diego</a> and <a href="https://www.census.gov/quickfacts/fact/table/marshfieldtownplymouthcountymassachusetts/POP645223">Marshfield</a>, a town just down the road from where I grew up.</p>
         <figure class="pulse">
           <figcaption>Local housing and income</figcaption>
@@ -89,7 +89,7 @@
           <div class="reading" role="status" aria-atomic="true"></div>
           <div class="sample-note">I used the Census Bureau’s 2020–2024 QuickFacts estimates for all three places. The home values are for owner-occupied housing, and the Bureau reports household income in 2024 dollars.</div>
         </figure>
-        <p>Marshfield has both the highest median household income and the lowest median rent of the three. I can’t conclude from those figures that the typical renter in Marshfield keeps more of each paycheck after paying rent. The income figure includes homeowners, and I don’t know how much the renters themselves earn.</p>
+        <p>Marshfield has both the highest median household income and the lowest median rent of the three. The income figure includes homeowners, though. To compare how much of their income renters spend on housing, I’d need income figures for renters alone.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -120,7 +120,7 @@
         <details class="methods">
           <summary>Where does the 22,600-job gap come from?</summary>
           <p>I started with the 50,167 securities jobs Suffolk County reported in 2012. Applying the growth rate of total U.S. employment gave me an expected increase of 8,571 jobs. Since employment in securities grew more slowly nationwide, I reduced that estimate by 3,307 jobs.</p>
-          <p>The difference between an expected gain of 5,264 jobs and an actual loss of 17,349 is 22,613 jobs. In a shift-share analysis, that difference is attributed to local factors. The calculation alone tells me very little about which factors were responsible.</p>
+          <p>I expected a gain of 5,264 jobs and found a loss of 17,349. The resulting gap of 22,613 jobs is the local component of the shift-share analysis. In other words, Suffolk County fell behind even after I accounted for the slower growth of the securities industry nationally.</p>
         </details>
         <div class="jump"><a href="models/suffolk-employment.xlsx" download>Download the Excel analysis</a><span>Recreated for this site using public Census data.</span></div>
         <a class="return" href="#project-index">Back to project index ↑</a>
@@ -144,7 +144,7 @@
             </tbody>
           </table>
         </figure>
-        <p>I came across these two condos while comparing 20 listings in Excel, all within half a mile of the center of the La Jolla Business Improvement District. I was interested in how much buyers valued proximity to the water, although I knew neither what the view looked like from each unit nor what either property eventually sold for.</p>
+        <p>For this assignment I compared 20 listings in Excel, all within half a mile of the center of the La Jolla Business Improvement District. The two condos stood out because they were so similar in size. I could compare what the sellers were asking, but without knowing the view from each unit or the final sale prices, I couldn’t put a dollar figure on proximity to the water.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -176,7 +176,7 @@
           </table>
           <div class="sample-note">I’ve included five of the 54 markets in our July 2026 dataset. A negative figure indicates that a Big Mac was less expensive locally than the benchmark would suggest.</div>
         </figure>
-        <p>What surprised me about Honduras was how little of the variation in Big Mac prices my regression in Stata explained. GDP per capita accounted for just 5.3%, yet the adjustment was large enough to reverse my conclusion.</p>
+        <p>GDP per capita explained just 5.3% of the variation in Big Mac prices in my Stata regression. Accounting for income still reversed my conclusion about the lempira.</p>
         <details class="methods">
           <summary>Assignment method and Excel example</summary>
           <p>At the prevailing exchange rate, a Big Mac in Honduras cost 83.5% of what it cost in the United States. The unadjusted index treats the entire 16.5% difference as an undervaluation of the lempira.</p>
