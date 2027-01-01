@@ -40,7 +40,7 @@
     <header class="model-heading">
       <div class="by"><a href="research.html#certainty">Certainty of Uncertainty</a> <time datetime="2026-12-29">December 29, 2026</time></div>
       <h1>Putting a price on flexibility</h1>
-      <p>In my base case, Amazon expects to need an additional 1,000 MW in 2037 and commits to 1,050 MW in 2026 at $60 per megawatt-hour. For the opportunity to wait until 2036 to decide whether even that will be enough, Amazon agrees to pay $90 per megawatt-hour for any electricity it purchases then.</p>
+      <p>In the base case, Amazon expects to need an additional 1,000 MW in 2037 and commits to 1,050 MW in 2026 at $60 per megawatt-hour. Any additional electricity purchased in 2036 costs $90 per megawatt-hour. The question is how much Amazon saves by having ten more years to decide whether even 1,050 MW will be enough.</p>
       <div class="jump"><a href="https://www.linkedin.com/pulse/certainty-uncertainty-when-everyone-buys-option-holden-macavoy-zh0vc/">Read the article on LinkedIn</a><a href="#method">Model assumptions</a></div>
     </header>
     <section class="value-lab" aria-label="The value of flexibility">
@@ -81,7 +81,7 @@
         <div class="reading-line" role="status" aria-atomic="true"><span class="sr">At 30% uncertainty, estimated annual savings are $22.85 million. </span><span class="result">Amazon commits to 1,050 MW up front instead of 1,150 MW. In 66.1% of the simulations it never buys the extra capacity.</span></div>
       </figure>
 <div class="valuation"><h2>The value of the option in 2026</h2>
-<p>The electricity will not arrive until 2037. So we must ask: How much would I be willing to pay for that option in 2026? That partially depends on how long we expect the savings to last. In the article I assumed twenty years and used a discount rate of 7%. You can change both assumptions below.</p>
+<p>The electricity won’t arrive until 2037. How much, then, is a reduction in Amazon’s electricity bill eleven years from now worth in 2026? That depends in part on how long the savings last. The article assumes twenty years and a discount rate of 7%. Both assumptions can be changed below.</p>
 <div class="adjust" hidden>
 <div><label for="discount">Annual discount rate</label><output for="discount" id="discount-value">7%</output></div>
 <input type="range" id="discount" min="0" max="15" step="0.5" value="7">
@@ -108,10 +108,10 @@
 </tbody></table></div>
 <p id="case-detail">At 30% uncertainty, Amazon buys 1,050 MW up front and adds an average of 86.9 MW in 2036, including cases in which it buys nothing more.</p>
 <details class="methods" id="method"><summary>What does 30% uncertainty mean?</summary>
-<p>In each scenario, Amazon expects to need an additional 1,000 MW in 2037. By 30% uncertainty I mean that the standard deviation around that estimate is 300 MW. Assuming, as I did in the article, that relative uncertainty falls by two-thirds over the next ten years, an unchanged forecast of 1,000 MW in 2036 would have a standard deviation of 100 MW.</p>
-<p>For each level of uncertainty, I simulated Amazon’s electricity demand 100,000 times using a lognormal distribution. By varying the initial purchase in increments of 50 MW, I could then determine which commitment would have cost Amazon the least on average. Having used those 100,000 outcomes to select the initial purchase, I generated a second, independent set of 100,000 outcomes against which to test all three strategies.</p>
+<p>Expected additional demand is 1,000 MW in every scenario. At 30% uncertainty, the standard deviation around that estimate is 300 MW. Over the following ten years, relative uncertainty is assumed to fall by two-thirds. If Amazon still expects to need 1,000 MW in 2036, the standard deviation by then is 100 MW.</p>
+<p>For each level of uncertainty, I simulated 100,000 possible outcomes for Amazon’s electricity demand using a lognormal distribution. Comparing initial purchases in increments of 50 MW established which commitment would have cost the least on average. Since those outcomes had already informed the choice of an initial commitment, all three strategies were then tested against a second, independent set of 100,000 outcomes.</p>
 <p><small><em>I have used Amazon strictly for illustrative purposes and have made my own assumptions regarding electricity prices and contractual obligations. I relied on OpenAI’s ChatGPT for the bulk of the coding in this Monte Carlo simulation.</em></small></p></details>
-<details class="methods"><summary>How I calculated the present value</summary><p>At an average load of 1,000 MW, a difference of just $1 per megawatt-hour amounts to $8.76 million over the course of a year. I multiplied the difference in expected hourly costs by 8,760 before rounding. Those costs include the premium on any electricity purchased in 2036.</p><p>I assumed equal annual savings beginning at the end of 2037. The first figure gives the value of those savings at the beginning of 2037. Discounting that amount another eleven years gives the second figure, which is what the option would be worth at the beginning of 2026 under the assumptions you’ve selected.</p></details>
+<details class="methods"><summary>How the present value is calculated</summary><p>At an average load of 1,000 MW, a difference of just $1 per megawatt-hour amounts to $8.76 million over the course of a year. Annual savings are based on the difference in expected hourly costs, including the premium on any electricity purchased in 2036, multiplied by 8,760 before rounding.</p><p>Assuming equal annual savings beginning at the end of 2037, the first figure gives their value at the beginning of that year. Discounting that amount another eleven years gives the value of the option at the beginning of 2026.</p></details>
 </section>
 
     <section class="feature working" id="forecast" aria-labelledby="paper-title">
