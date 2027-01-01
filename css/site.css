@@ -910,3 +910,5 @@ tbody th { font-weight: 550; }
   .project-links nav a { font-size: .93rem; }
   .project-links nav span { font-size: .85rem; }
 }
+
+.readout .money, .present strong { font-variant-numeric: proportional-nums lining-nums; font-kerning: normal; word-spacing: normal; letter-spacing: -.025em; white-space: nowrap; }

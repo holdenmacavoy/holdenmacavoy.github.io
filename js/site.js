@@ -200,7 +200,7 @@ if (register) {
     price = 4;
     sales.length = 0;
     code.value = product;
-    display('I’d suggest selling the first notebook for $4 and the second for $5. How much did the register say you made?');
+    display('Sell a notebook for $4, change the price to $5 and sell a second notebook.');
   });
   register.hidden = false;
 }

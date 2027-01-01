@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://holdenmacavoy.com/projects.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=11">
-  <script src="js/site.js?v=11" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=12">
+  <script src="js/site.js?v=12" defer></script>
 </head>
 <body id="top" class="p-projects">
   <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +44,8 @@
       <div class="dateline">DSC 20 · Python<span>Final project</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>From barcode to receipt</h2>
-        <p>A store sells a notebook for $4, raises the price to $5 and sells another. A register that looks up both prices at the end of the day will report $10 in sales. To get the right answer, $9, it has to remember what each notebook sold for.</p>
-        <p>The checkout system for my DSC 20 final decoded 95-bit barcodes in Python and distinguished products from coupons and membership cards. The program keeps a record of each sale at the original price while updating inventory and loyalty points and applying discounts.</p>
+        <p>For my DSC 20 final, I wrote a checkout program in Python that decoded 95-bit barcodes and distinguished between merchandise, coupons and membership cards. With each purchase, the program updated the store’s inventory and the customer’s loyalty points.</p>
+        <p>One detail that matters when printing a receipt is when the program looks up a price. A notebook that sold for $4 in the morning may have cost $5 by the afternoon. Looking up both prices at closing would overstate the day’s sales by a dollar.</p>
         <figure class="register" hidden>
           <figcaption>Try two sales at different prices</figcaption>
           <div class="sample-stock"><span>Barcode <b>012345678905</b></span><span id="stock">4 in stock</span></div>
@@ -56,10 +56,10 @@
           </form>
           <div class="register-actions"><button type="button" id="change-price">Set price to $5</button><button type="button" id="invalid">Try an invalid code</button><button type="button" id="restart">Reset</button></div>
           <div id="receipt" role="status" aria-atomic="true">
-            <div id="sale-result">I’d suggest selling the first notebook for $4 and the second for $5. How much did the register say you made?</div>
+            <div id="sale-result">Sell a notebook for $4, change the price to $5 and sell a second notebook.</div>
             <div class="tally"><span id="sales">No sales yet</span><strong id="total">$0</strong></div>
           </div>
-          <div class="sample-note">To spare you the trouble of finding a barcode scanner, I’ve entered the 12 digits for the notebook and given you four to sell.</div>
+          <div class="sample-note">The example starts with four notebooks in stock and the 12 digits my program would have decoded from a scan.</div>
         </figure>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
@@ -69,8 +69,8 @@
       <div class="dateline">AI-assisted coding · Base44<time datetime="2026-04">April 2026</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>EconPulse prototype</h2>
-        <p>Marshfield, a town just down the road from where I grew up, was one of the first places I looked up in EconPulse. The idea behind the prototype was that someone considering a move could enter a town and get a sense of the local job and housing markets in the same place.</p>
-        <p>I built the original prototype in Base44 while experimenting with AI-assisted coding. For the example below, I picked the two cities I’m most familiar with, <a href="https://www.census.gov/quickfacts/bostoncitymassachusetts">Boston</a> and <a href="https://www.census.gov/quickfacts/fact/table/sandiegocitycalifornia/RHI725223">San Diego</a>, to compare with <a href="https://www.census.gov/quickfacts/fact/table/marshfieldtownplymouthcountymassachusetts/POP645223">Marshfield</a>.</p>
+        <p>When considering a move, I’m much more interested in what I could earn relative to the cost of living in a particular town than I am in either figure individually. I built EconPulse as a way to look at local employment and housing data together.</p>
+        <p>I built the prototype in Base44 while experimenting with AI-assisted coding. For this example I picked <a href="https://www.census.gov/quickfacts/bostoncitymassachusetts">Boston</a>, <a href="https://www.census.gov/quickfacts/fact/table/sandiegocitycalifornia/RHI725223">San Diego</a> and <a href="https://www.census.gov/quickfacts/fact/table/marshfieldtownplymouthcountymassachusetts/POP645223">Marshfield</a>, a town just down the road from where I grew up.</p>
         <figure class="pulse">
           <figcaption>Local housing and income</figcaption>
           <div class="town-choice" hidden>
@@ -89,7 +89,7 @@
           <div class="reading" role="status" aria-atomic="true"></div>
           <div class="sample-note">I used the Census Bureau’s 2020–2024 QuickFacts estimates for all three places. The home values are for owner-occupied housing, and the Bureau reports household income in 2024 dollars.</div>
         </figure>
-        <p>Of the three places I picked, Marshfield has both the lowest median rent and the highest median household income. I’d love to be able to tell you how much better off I’d be renting in Marshfield on the basis of those two figures alone. Unfortunately for me, the Census Bureau includes homeowners in that income figure. What I’d need to know is how much the renters earn.</p>
+        <p>Marshfield has both the highest median household income and the lowest median rent of the three. I can’t conclude from those figures that the typical renter in Marshfield keeps more of each paycheck after paying rent. The income figure includes homeowners, and I don’t know how much the renters themselves earn.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -98,7 +98,7 @@
       <div class="dateline">USP 15 · Excel project<time datetime="2025-02">February 2025</time><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>Suffolk County’s economic base</h2>
-        <p>I grew up just south of Boston and would hardly have been surprised to learn how heavily concentrated the securities industry was in Suffolk County. What I hadn’t anticipated was that, having lost roughly a third of its jobs between 2012 and 2022, the industry would still account for <strong>6.65 times</strong> as large a share of employment locally as it did nationwide.</p>
+        <p>For an urban economics assignment at UC San Diego, I recommended Boston’s Financial District to a financial technology company looking to hire. Somewhat surprisingly, I made that recommendation after finding that Suffolk County had lost roughly a third of its jobs in securities and related investments in ten years.</p>
         <figure class="jobs">
           <table>
             <caption>Employment in securities and related investments</caption>
@@ -108,19 +108,19 @@
               <tr><th scope="row">U.S.</th><td>899,486</td><td>993,866</td><td>+10.5%</td></tr>
             </tbody>
           </table>
-          <figcaption>I took the employment figures from the U.S. Census Bureau’s County Business Patterns for <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2012.html">2012</a> and <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2022.html">2022</a>. In referring to “securities” I’ve abbreviated the rather lengthy name of industry group 523, which also includes commodity contracts and other financial investments and related activities.</figcaption>
+          <figcaption>U.S. Census Bureau, County Business Patterns, <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2012.html">2012</a> and <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2022.html">2022</a>. Industry group 523 includes securities, commodity contracts and other financial investments and related activities.</figcaption>
         </figure>
-        <p>I’d have had a much easier time explaining the loss of those jobs had the industry experienced anything resembling that decline elsewhere in the country. As it turned out, the U.S. added over 94,000 jobs in securities over the very same period. Had Suffolk County kept pace with the country as a whole, I would have expected to find roughly 55,400 people working in the industry in 2022. I found 22,600 fewer.</p>
-        <p>Would I still recommend Boston’s Financial District to a financial technology firm looking to hire? I did in my memo. Even after losing more than 17,000 jobs, Suffolk County had upwards of 32,000 people working in securities alone.</p>
+        <p>Over the same ten years, employment in the industry grew by more than 94,000 jobs nationally. Applying that rate of growth to Suffolk County’s 2012 employment figure gave me an estimate of roughly 55,400 jobs in 2022, about 22,600 more than the county actually reported.</p>
+        <p>For a firm looking to hire, I felt the concentration of experienced workers in the area deserved as much attention as the decline in employment. Even in 2022, securities accounted for <strong>6.65 times</strong> as large a share of the county’s jobs as they did nationally.</p>
         <details class="methods">
           <summary>Why 6.65 times the national share?</summary>
           <p>Securities accounted for 32,818 of the 674,402 jobs reported in the county (4.87%) and 993,866 of 135,736,555 nationally (0.73%). The ratio of those shares, before rounding, is the industry’s location quotient.</p>
-          <p>For anyone interested in replicating my calculations, I used the three-digit Census codes for each of the six industries in the workbook. One complication in comparing the two years was that the Bureau used its 2012 classifications in 2012 and its 2017 classifications in 2022. I excluded counts the Bureau withheld or didn’t have available.</p>
+          <p>I used the three-digit Census codes for the six industries in my workbook, excluding counts that were unavailable or suppressed. The Census Bureau used the 2012 industry classifications for the first year and the 2017 classifications for the second.</p>
         </details>
         <details class="methods">
           <summary>Where does the 22,600-job gap come from?</summary>
-          <p>Had I simply applied the national rate of job growth to the 50,167 jobs Suffolk County had in securities in 2012, I’d have been expecting an additional 8,571 jobs by 2022. The trouble with my estimate was that, even nationally, employment in securities hadn’t kept pace with employment in general. I had to knock 3,307 jobs off that figure to account for the industry’s slower growth.</p>
-          <p>I was left with an expected gain of 5,264 jobs in an industry that had actually lost 17,349. The difference of 22,613 jobs is the local component of my calculation. I’d need a good deal more than two years of employment figures to tell you why Suffolk County fell so far short.</p>
+          <p>I started with the 50,167 securities jobs Suffolk County reported in 2012. Applying the growth rate of total U.S. employment gave me an expected increase of 8,571 jobs. Since employment in securities grew more slowly nationwide, I reduced that estimate by 3,307 jobs.</p>
+          <p>The difference between an expected gain of 5,264 jobs and an actual loss of 17,349 is 22,613 jobs. In a shift-share analysis, that difference is attributed to local factors. The calculation alone tells me very little about which factors were responsible.</p>
         </details>
         <div class="jump"><a href="models/suffolk-employment.xlsx" download>Download the Excel analysis</a><span>Recreated for this site using public Census data.</span></div>
         <a class="return" href="#project-index">Back to project index ↑</a>
@@ -144,7 +144,7 @@
             </tbody>
           </table>
         </figure>
-        <p>The pair turned up in an Excel comparison of 20 listings within half a mile of the center of the La Jolla Business Improvement District. Before attributing much of that $1.9 million difference to proximity to the water, I’d like to know what each buyer actually paid and what the view looked like from each unit.</p>
+        <p>I came across these two condos while comparing 20 listings in Excel, all within half a mile of the center of the La Jolla Business Improvement District. I was interested in how much buyers valued proximity to the water, although I knew neither what the view looked like from each unit nor what either property eventually sold for.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -153,7 +153,7 @@
       <div class="dateline">ECON 120B · Assignment<span>Fall 2026</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>The Big Mac Index in Stata</h2>
-        <p>I managed to arrive at two rather different conclusions regarding the Honduran lempira in the course of a single ECON 120B assignment. Using the prices of a Big Mac in 54 markets, I initially found the lempira to be undervalued by <strong>16.5%</strong>. Having accounted for differences in income, I found it to be overvalued by <strong>3.1%</strong>.</p>
+        <p>In ECON 120B I used Big Mac prices in 54 markets to estimate how far each currency traded from purchasing power parity. My estimate for the Honduran lempira went from <strong>16.5% undervalued</strong> to <strong>3.1% overvalued</strong> when I accounted for differences in income.</p>
         <figure class="comparison">
           <figcaption>Big Mac price gaps relative to the U.S.</figcaption>
           <fieldset class="bench" hidden>
@@ -176,12 +176,12 @@
           </table>
           <div class="sample-note">I’ve included five of the 54 markets in our July 2026 dataset. A negative figure indicates that a Big Mac was less expensive locally than the benchmark would suggest.</div>
         </figure>
-        <p>What I found odd about the reversal in Honduras was how little of the variation in Big Mac prices my regression in Stata actually explained. GDP per capita accounted for all of 5.3%.</p>
+        <p>What surprised me about Honduras was how little of the variation in Big Mac prices my regression in Stata explained. GDP per capita accounted for just 5.3%, yet the adjustment was large enough to reverse my conclusion.</p>
         <details class="methods">
           <summary>Assignment method and Excel example</summary>
-          <p>At the prevailing exchange rate I could have bought a Big Mac in Honduras for 83.5% of what I’d have paid for one in the United States. Hence my initial estimate of a 16.5% undervaluation.</p>
-          <p>Of course, I’d have expected to pay less for a Big Mac in Honduras given the difference in per capita income between the two countries. Having converted GDP per capita into dollars at the exchange rates implied by local Big Mac prices, I used my regression to estimate just how much less. The ratio of the Honduran price to the American price was 1.031 times what I’d predicted, giving me the 3.1% overvaluation.</p>
-          <p>I’ve included six of the markets in the workbook, although I used all 54 in estimating the regression. I’d suggest changing the exchange rate in cell D27 to 30 lempiras to the dollar. At that rate, at least, my two estimates agree on the direction of the mispricing.</p>
+          <p>At the prevailing exchange rate, a Big Mac in Honduras cost 83.5% of what it cost in the United States. The unadjusted index treats the entire 16.5% difference as an undervaluation of the lempira.</p>
+          <p>A Big Mac generally costs less in countries with lower incomes. To estimate how much less, I converted GDP per capita into dollars using the exchange rates implied by local Big Mac prices and ran the regression. The actual ratio of the Honduran price to the U.S. price was 1.031 times the predicted ratio, putting the lempira 3.1% above that benchmark.</p>
+          <p>I included six markets in the workbook and kept the regression estimates from the full sample of 54. Changing cell D27 to 30 lempiras per dollar illustrates how sensitive both estimates are to the exchange rate.</p>
         </details>
         <a class="model-link" href="models/currency-comparison.xlsx" download>Download the Excel example</a>
         <a class="return" href="#project-index">Back to project index ↑</a>

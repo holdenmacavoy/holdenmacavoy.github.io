@@ -19,8 +19,8 @@
   <meta name="twitter:image" content="https://holdenmacavoy.com/images/flexibility.png?v=1">
   <meta name="twitter:image:alt" content="Holden MacAvoy. Certainty of Uncertainty. In a hypothetical electricity purchase, buying in stages saves $22.85 million a year at 30% demand uncertainty.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=11">
-  <script src="js/site.js?v=10" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=12">
+  <script src="js/site.js?v=12" defer></script>
 </head>
 <body id="top" class="p-flex">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,7 @@
     <header class="model-heading">
       <div class="by"><a href="research.html#certainty">Certainty of Uncertainty</a> <time datetime="2026-12-29">December 29, 2026</time></div>
       <h1>Putting a price on flexibility</h1>
-      <p>Suppose Amazon can buy electricity today for $60 a megawatt-hour. Why would it ever agree to pay $90 for the same electricity delivered in the same year?</p>
+      <p>I assumed that Amazon would need an additional 1,000 MW of electricity in 2037. In my example, Amazon can pay $60 per megawatt-hour by committing in 2026 or $90 by waiting until 2036. What interested me was how much of that 1,000 MW it made sense to purchase at a 50% premium simply to have another ten years to decide.</p>
       <div class="jump"><a href="https://www.linkedin.com/pulse/certainty-uncertainty-when-everyone-buys-option-holden-macavoy-zh0vc/">Read the article on LinkedIn</a><a href="#method">Model assumptions</a></div>
     </header>
     <section class="value-lab" aria-label="The value of flexibility">
@@ -80,8 +80,8 @@
         </div>
         <div class="reading-line" role="status" aria-atomic="true"><span class="sr">At 30% uncertainty, estimated annual savings are $22.85 million. </span><span class="result">Amazon commits to 1,050 MW up front instead of 1,150 MW. In 66.1% of the simulations it never buys the extra capacity.</span></div>
       </figure>
-<div class="valuation"><h2>What would that be worth in 2026?</h2>
-<p>The electricity will not arrive until 2037. So we must ask: How much would I be willing to pay for that option in 2026? That partially depends on how long we expect the savings to last.</p>
+<div class="valuation"><h2>The value of the option in 2026</h2>
+<p>I’m asking Amazon to put a price on the option in 2026, eleven years before it receives any electricity. Even if we agree on how much Amazon will save in 2037, we may have very different ideas as to how long those savings will last.</p>
 <div class="adjust" hidden>
 <div><label for="discount">Annual discount rate</label><output for="discount" id="discount-value">7%</output></div>
 <input type="range" id="discount" min="0" max="15" step="0.5" value="7">
@@ -92,7 +92,7 @@
 <button type="button" class="reset-case" hidden>Reset to the article’s assumptions</button></div></section>
 <section class="model-rows">
 <h2>Three ways to buy the same electricity</h2>
-<p>Were I purchasing electricity on Amazon’s behalf, I could secure it in 2026 for $60 per megawatt-hour or wait until 2036 and pay $90. I’d be inclined to ask whether I could purchase some now and the remainder in 2036. In all three cases I’d take delivery in 2037, at which point I’d have to pay $150 per megawatt-hour for any shortfall and could recoup only $30 per megawatt-hour on any surplus.</p>
+<p>I compared the cost of committing to the entire purchase in 2026, waiting until 2036, and splitting the purchase between the two years. In each case I assumed that Amazon could sell any excess electricity for $30 per megawatt-hour but would have to pay $150 per megawatt-hour to cover a shortfall. At those prices, underestimating demand by 100 MW is a much more expensive mistake than overestimating it by the same amount when buying early.</p>
 <div class="plan-table"><table>
 <caption>Expected cost per MWh and annual savings over buying early</caption>
 <thead><tr><th scope="col">Uncer<wbr>tainty</th><th scope="col">Buy early</th><th scope="col">Wait</th><th scope="col">Split</th><th scope="col">Savings</th></tr></thead>
@@ -108,17 +108,17 @@
 </tbody></table></div>
 <p id="case-detail">At 30% uncertainty, Amazon buys 1,050 MW up front and adds an average of 86.9 MW in 2036, including cases in which it buys nothing more.</p>
 <details class="methods" id="method"><summary>What does 30% uncertainty mean?</summary>
-<p>Each scenario starts with the same expectation of 1,000 MW of additional demand. At 30% uncertainty, the standard deviation around that estimate is 300 MW. Suppose that by 2036 Amazon is still expecting to use 1,000 MW. Under the assumption that relative uncertainty falls by two-thirds over those ten years, the standard deviation would then be 100 MW.</p>
-<p>For each level of uncertainty, I simulated 100,000 possible outcomes for Amazon’s electricity demand using a lognormal distribution. I then considered how much electricity Amazon would have been best off purchasing in 2026, in increments of 50 MW. Having determined the optimal initial purchase, I ran another 100,000 independent simulations to see how each of the three strategies would have performed had Amazon faced the same demand in each case.</p>
+<p>I kept expected additional demand at 1,000 MW in each scenario and varied the standard deviation around that estimate. At 30% uncertainty, the standard deviation is 300 MW. I assumed that relative uncertainty would fall by two-thirds between 2026 and 2036. If Amazon still expects to need 1,000 MW in 2036, the standard deviation by then is 100 MW.</p>
+<p>For each level of uncertainty, I simulated 100,000 possible outcomes for Amazon’s electricity demand using a lognormal distribution. I varied the size of the initial purchase in increments of 50 MW to find the commitment that minimized expected cost. I then ran a second set of 100,000 simulations, comparing all three strategies against the same demand in each case. I wanted to see how well the initial purchase held up outside the sample I had used to select it.</p>
 <p><small><em>I have used Amazon strictly for illustrative purposes and have made my own assumptions regarding electricity prices and contractual obligations. I also used ChatGPT to assist me in writing the Python code for the simulation.</em></small></p></details>
-<details class="methods"><summary>What are those savings worth today?</summary><p>At an average load of 1,000 MW, a difference of a dollar per megawatt-hour amounts to $8.76 million a year. I multiplied the difference in expected hourly costs by 8,760, having already accounted for the premium on any electricity purchased in 2036. I rounded the figures only after making that calculation.</p><p>In doing the calculation I’ve assumed that Amazon realizes its first full year of savings at the end of 2037 and an equal amount at the end of each subsequent year for the term you’ve selected. What I’d pay at the beginning of 2037 for those savings is a good deal more than I’d pay at the beginning of 2026, eleven years earlier. I’ve included both valuations above.</p></details>
+<details class="methods"><summary>How I calculated the present value</summary><p>At an average load of 1,000 MW, a difference of just $1 per megawatt-hour amounts to $8.76 million over the course of a year. I multiplied the difference in expected hourly costs by 8,760 before rounding. Those costs include the premium on any electricity purchased in 2036.</p><p>I assumed equal annual savings beginning at the end of 2037. The first figure gives the value of those savings at the beginning of 2037. Discounting that amount another eleven years gives the second figure, which is what the option would be worth at the beginning of 2026 under the assumptions you’ve selected.</p></details>
 </section>
 
     <section class="feature working" id="forecast" aria-labelledby="paper-title">
       <div class="question">
         <p class="status">A second example</p>
         <h2 id="paper-title">What the utility sees</h2>
-        <p>If Amazon expects to consume 500 MW of electricity five years from today, I would hardly blame the company for requesting 750 MW to account for the uncertainty surrounding that projection. Were Amazon afforded an additional three years to make that same decision, however, it may very well be comfortable requesting only 600 MW. From the perspective of the utility, Amazon’s anticipated demand appears to have fallen by 20%, despite having remained at 500 MW all along.</p>
+        <p>In this example, Amazon expects to use 500 MW. With five years to go, it requests 750 MW to allow for the possibility that it has underestimated demand. With only two years to go, Amazon is comfortable requesting 600 MW. The utility sees a 20% reduction in requested capacity even though Amazon hasn’t revised its estimate of how much electricity it will use.</p>
         <a class="more" href="https://www.linkedin.com/pulse/certainty-uncertainty-when-everyone-buys-option-holden-macavoy-zh0vc/">Read the article on LinkedIn</a>
       </div>
 
@@ -136,7 +136,7 @@
               <div style="--mw:600"><dt>Requested capacity</dt><dd>600 MW</dd></div>
               <div style="--mw:500"><dt>Utility’s forecast</dt><dd>500 MW</dd></div>
             </dl>
-            <p>Amazon requests 600&nbsp;MW. If the utility expects it to use five-sixths of that, the forecast comes out exactly right.</p>
+            <p>Two years before delivery, Amazon requests an extra 100 MW. The utility forecasts that Amazon will use five-sixths of its request, or 500 MW.</p>
           </div>
           <div class="scenario" data-years="5">
             <h3>5 years</h3>
@@ -145,10 +145,10 @@
               <div style="--mw:750"><dt>Requested capacity</dt><dd>750 MW</dd></div>
               <div style="--mw:625"><dt>Utility’s forecast</dt><dd>625 MW</dd></div>
             </dl>
-            <p>I’d be rather surprised to learn that Amazon expected to use 625 MW. I’d have arrived at precisely that figure, however, had I simply taken five-sixths of its 750 MW request. Amazon’s own estimate is still 500 MW.</p>
+            <p>Five years before delivery, Amazon allows itself an extra 250 MW. Applying the same fraction to the larger request gives the utility a forecast of 625 MW, 125 MW above Amazon’s own estimate.</p>
           </div>
         </div>
-      <details><summary>Why five-sixths?</summary><p>Of course, I would imagine that most utilities are well aware of the incentive Amazon has to overstate its anticipated demand and would adjust their projections accordingly. Suppose, for instance, that a utility has historically found that its customers consume five-sixths of the electricity they request two years in advance. In our example, applying this adjustment to Amazon’s request for 600 MW would yield a perfectly accurate projection of 500 MW.</p><p>Were the utility to rely on this same historical relationship when evaluating requests made five years in advance, however, it would overestimate Amazon’s demand by 125 MW. While an adjustment of two-thirds would have yielded the correct projection, what reason would the utility have had to arrive at that particular fraction?</p></details></figure>
+      <details><summary>Why five-sixths?</summary><p>I chose five-sixths because it gives the utility a perfectly accurate forecast when Amazon makes its request two years in advance. I was interested in whether a utility could systematically overestimate demand even after making an adjustment that had served it well in the past.</p><p>When the wait increases to five years, the utility would have to use two-thirds of the request to arrive at the same 500 MW. The difficulty is that the longer wait has given Amazon a reason to ask for more electricity in the first place. The utility’s historical data on requests made two years in advance tell it very little about how much more.</p></details></figure>
     </section>
 
   </main>
