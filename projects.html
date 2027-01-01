@@ -24,7 +24,7 @@
     .atlas-preview img { width: 100%; height: auto; display: block; }
     .atlas-preview figcaption { font-size: .79rem; color: var(--muted); margin-top: .56rem; line-height: 1.5; }
   </style>
-  <script src="js/site.js?v=12" defer></script>
+  <script src="js/site.js?v=13" defer></script>
 </head>
 <body id="top" class="p-projects">
   <a class="skip" href="#main">Skip to content</a>
@@ -72,22 +72,22 @@
       <div class="dateline">DSC 20 · Python<span>Final project</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>From barcode to receipt</h2>
-        <p>For my DSC 20 final, I wrote a checkout program in Python that could distinguish a coupon from a membership card or an item of merchandise by reading its 95-bit barcode. With each sale, the program updated both the store’s inventory and the customer’s loyalty points.</p>
-        <p>A notebook sells for $4 in the morning and an identical one for $5 that afternoon. Looking up the price of a notebook at closing would put the day’s sales at $10, a dollar more than the two customers paid.</p>
+        <p>For my DSC 20 final, I wrote a supermarket checkout system in Python. In one of the test cases, the cashier scans a coupon and a Gold membership card before ringing up some cheddar cheese and an apple. All four scans look much the same to begin with, each a string of 95 ones and zeros.</p>
+        <p>To tell them apart, the program first had to recover the 12 digits printed beneath each barcode. If it couldn’t read a barcode in one direction, it tried the other. Once the customer checked out, the program deducted the items from the supermarket’s inventory and awarded loyalty points based on what the customer paid after both discounts.</p>
         <figure class="register" hidden>
-          <figcaption>Try two sales at different prices</figcaption>
-          <div class="sample-stock"><span>Barcode <b>012345678905</b></span><span id="stock">4 in stock</span></div>
-          <form id="checkout">
-            <label for="scan-code">Barcode</label>
-            <input id="scan-code" type="text" inputmode="numeric" value="012345678905" autocomplete="off" maxlength="16" spellcheck="false">
-            <button type="submit" id="sell">Sell one for $4</button>
-          </form>
-          <div class="register-actions"><button type="button" id="change-price">Set price to $5</button><button type="button" id="invalid">Try an invalid code</button><button type="button" id="restart">Reset</button></div>
+          <figcaption>Try the four scans from the project</figcaption>
+          <div class="sample-note">This browser demo uses the original test data. Try scanning a barcode backwards to see how the program handled it.</div>
+          <svg id="scan-image" viewBox="0 0 95 20" aria-hidden="true" style="display:block;width:min(100%, 17rem);margin-top:1rem" fill="currentColor" shape-rendering="crispEdges"><path id="bars"/></svg>
+          <div class="register-actions"><button type="button" id="forward">Scan barcode 1 of 4</button><button type="button" id="backward">Scan backwards</button><button type="button" id="restart">Reset</button></div>
           <div id="receipt" role="status" aria-atomic="true">
-            <div id="sale-result">Sell a notebook for $4, change the price to $5 and sell a second notebook.</div>
-            <div class="tally"><span id="sales">No sales yet</span><strong id="total">$0</strong></div>
+            <div id="sale-result"></div>
+            <div id="items"></div>
+            <div id="summary" hidden>
+              <div class="tally"><span>Subtotal</span><span>$5.70</span></div>
+              <div class="sample-note">The Gold discount applies to the full $5.70, even with the $5 coupon. That takes another 28½ cents off, leaving 41½ cents before rounding.</div>
+              <div class="tally"><span>Total to the nearest cent</span><strong>$0.42</strong></div>
+            </div>
           </div>
-          <div class="sample-note">The register starts with four notebooks in stock. The 12 digits are what the program would have read from the barcode.</div>
         </figure>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>

@@ -145,63 +145,67 @@ if (probes) {
   probes.hidden = false;
 }
 
-// A one-item example. Keep each sale at its original price.
-const register = document.querySelector('.register');
+// Browser replay of the DSC 20 sample cart, with the original binary scans.
+const register = document.querySelector('#barcode .register');
 if (register) {
   const field = id => register.querySelector('#' + id);
-  const code = field('scan-code');
-  const product = code.defaultValue;
-  const initialStock = 4;
-  const sales = [];
-  let price = 4;
-
-  function display(message) {
-    const left = initialStock - sales.length;
-    field('stock').textContent = left + ' in stock';
-    field('sell').textContent = 'Sell one for $' + price;
-    field('change-price').textContent = 'Set price to $' + (price === 4 ? 5 : 4);
-    field('sale-result').textContent = message;
-    field('sales').textContent = sales.length ? sales.map(value => '$' + value).join(' + ') : 'No sales yet';
-    field('total').textContent = '$' + sales.reduce((sum, value) => sum + value, 0);
-  }
-
-  // A UPC-A code includes its check digit in the twelfth position.
-  function validCode(value) {
-    if (!/^\d{12}$/.test(value)) return false;
-    const sum = [...value].reduce((total, digit, i) => total + Number(digit) * (i % 2 === 0 ? 3 : 1), 0);
-    return sum % 10 === 0;
-  }
-
-  function sell(value) {
-    if (!validCode(value)) {
-      display('Invalid barcode ' + value.slice(0, 16) + '. Check the 12 digits. Inventory and sales are unchanged.');
-    } else if (value !== product) {
-      display('Valid barcode, but this item isn’t in stock. Try ' + product + '.');
-    } else if (sales.length === initialStock) {
-      display('Sold out. Reset to restock the notebook.');
-    } else {
-      sales.push(price);
-      display('Sold one notebook for $' + price + '.' + (sales.length === initialStock ? ' Sold out. Reset to restock.' : ''));
+  const scans = ["10100110010101111011101101100010110111010111101010101110010100001000010100001011001101101100101", "10100100110001011011101101000110110001011011101010110011010010001011100101110011101001000010101", "10100011010111011011000101110110100011001100101010100010010011101000100100111010011101100110101", "10100011010010011011101100100110010011001001101010110110010000101001110110110011011001001110101"];
+  const records = {
+    '167586463312': 'Coupon · $5 off',
+    '297458184493': 'Gold membership · 5% off',
+    '075741757551': 'Cheddar cheese · $4.50',
+    '027222235225': 'Apple · $1.20'
+  };
+  const left = '0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011'.split(' ');
+  const right = left.map(bits => bits.replace(/[01]/g, bit => bit === '0' ? '1' : '0'));
+  const reverse = bits => [...bits].reverse().join('');
+  function decode(bits) {
+    if (!/^101[01]{42}01010[01]{42}101$/.test(bits)) return null;
+    let code = '';
+    for (let i = 0; i < 12; i++) {
+      const start = 3 + 7 * i + (i < 6 ? 0 : 5);
+      const digit = (i < 6 ? left : right).indexOf(bits.slice(start, start + 7));
+      if (digit < 0) return null;
+      code += digit;
     }
+    return code;
   }
-
-  field('checkout').addEventListener('submit', event => {
-    event.preventDefault();
-    sell(code.value.trim());
-  });
-  field('change-price').addEventListener('click', () => {
-    price = price === 4 ? 5 : 4;
-    display('The next notebook costs $' + price + '. Previous sales keep their original prices.');
-  });
-  field('invalid').addEventListener('click', () => {
-    sell('012345678906');
-  });
+  let count = 0;
+  function refresh() {
+    const done = count === scans.length;
+    field('forward').disabled = field('backward').disabled = done;
+    field('forward').textContent = done ? 'All four scanned' : 'Scan barcode ' + (count + 1) + ' of 4';
+    field('summary').hidden = !done;
+    field('scan-image').style.display = done ? 'none' : 'block';
+    if (!done) field('bars').setAttribute('d', [...scans[count]].map((bit,i) => bit === '1' ? 'M'+i+' 0v20h1V0z' : '').join(''));
+  }
+  function scan(backwards) {
+    if (count >= scans.length) return;
+    const bits = backwards ? reverse(scans[count]) : scans[count];
+    const first = decode(bits);
+    const id = first || decode(reverse(bits));
+    if (!records[id]) return;
+    const row = document.createElement('div');
+    row.className = 'tally';
+    const label = document.createElement('span');
+    label.textContent = records[id];
+    const number = document.createElement('span');
+    number.textContent = id;
+    row.append(label, number);
+    field('items').append(row);
+    count++;
+    field('sale-result').textContent = first ? 'Read on the first try.' : 'The first read failed. Reversing the 95 bits gave a valid barcode.';
+    refresh();
+  }
+  field('forward').addEventListener('click', () => scan(false));
+  field('backward').addEventListener('click', () => scan(true));
   field('restart').addEventListener('click', () => {
-    price = 4;
-    sales.length = 0;
-    code.value = product;
-    display('Sell a notebook for $4, change the price to $5 and sell a second notebook.');
+    count = 0;
+    field('items').replaceChildren();
+    field('sale-result').textContent = '';
+    refresh();
   });
+  refresh();
   register.hidden = false;
 }
 
