@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://holdenmacavoy.com/projects.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=13">
+  <link rel="stylesheet" href="css/site.css?v=14">
   <script src="js/site.js?v=12" defer></script>
 </head>
 <body id="top" class="p-projects">
@@ -45,7 +45,7 @@
       <div>
         <h2>From barcode to receipt</h2>
         <p>For my DSC 20 final, I wrote a checkout program in Python that decoded 95-bit barcodes and distinguished between merchandise, coupons and membership cards. With each purchase, the program updated the store’s inventory and the customer’s loyalty points.</p>
-        <p>One detail that matters when printing a receipt is when the program looks up a price. A notebook that sold for $4 in the morning may have cost $5 by the afternoon. Looking up both prices at closing would overstate the day’s sales by a dollar.</p>
+        <p>If I sold one notebook for $4 in the morning and another for $5 that afternoon, the register should show $9 in sales. Looking up the price at closing would give me $10. I needed the price at the time of each sale.</p>
         <figure class="register" hidden>
           <figcaption>Try two sales at different prices</figcaption>
           <div class="sample-stock"><span>Barcode <b>012345678905</b></span><span id="stock">4 in stock</span></div>

@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://holdenmacavoy.com/images/flexibility.png?v=1">
   <meta name="twitter:image:alt" content="Holden MacAvoy. Certainty of Uncertainty. In a hypothetical electricity purchase, buying in stages saves $22.85 million a year at 30% demand uncertainty.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=13">
+  <link rel="stylesheet" href="css/site.css?v=14">
   <script src="js/site.js?v=12" defer></script>
 </head>
 <body id="top" class="p-flex">
@@ -110,7 +110,7 @@
 <details class="methods" id="method"><summary>What does 30% uncertainty mean?</summary>
 <p>I kept expected additional demand at 1,000 MW in each scenario and varied the standard deviation around that estimate. At 30% uncertainty, the standard deviation is 300 MW. I assumed that relative uncertainty would fall by two-thirds between 2026 and 2036. If Amazon still expects to need 1,000 MW in 2036, the standard deviation by then is 100 MW.</p>
 <p>For each level of uncertainty, I simulated 100,000 possible outcomes for Amazon’s electricity demand using a lognormal distribution. I varied the size of the initial purchase in increments of 50 MW to find the commitment that minimized expected cost. I then ran a second set of 100,000 simulations, comparing all three strategies against the same demand in each case. I wanted to see how well the initial purchase held up outside the sample I had used to select it.</p>
-<p><small><em>I have used Amazon strictly for illustrative purposes and have made my own assumptions regarding electricity prices and contractual obligations. I also used ChatGPT to assist me in writing the Python code for the simulation.</em></small></p></details>
+<p><small><em>I have used Amazon strictly for illustrative purposes and have made my own assumptions regarding electricity prices and contractual obligations. I relied on OpenAI’s ChatGPT for the bulk of the coding in this Monte Carlo simulation.</em></small></p></details>
 <details class="methods"><summary>How I calculated the present value</summary><p>At an average load of 1,000 MW, a difference of just $1 per megawatt-hour amounts to $8.76 million over the course of a year. I multiplied the difference in expected hourly costs by 8,760 before rounding. Those costs include the premium on any electricity purchased in 2036.</p><p>I assumed equal annual savings beginning at the end of 2037. The first figure gives the value of those savings at the beginning of 2037. Discounting that amount another eleven years gives the second figure, which is what the option would be worth at the beginning of 2026 under the assumptions you’ve selected.</p></details>
 </section>
 

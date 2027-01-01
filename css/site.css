@@ -86,7 +86,7 @@ button { background: none; padding: 0; border: 0; }
 .page-heading { font-size: clamp(2.6rem,5.3vw,4.8rem); font-weight: 615; }
 .title { align-items: baseline; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
 .title a { font-size: .95rem; font-weight: 530; }
-table, .degree, .when, .calc, .facts { font-variant-numeric: tabular-nums lining-nums; }
+table, .degree, .when, .calc { font-variant-numeric: tabular-nums lining-nums; }
 table { width: 100%; border-collapse: collapse; font: 1rem/1.45 var(--head); font-variant-numeric: tabular-nums; }
 th,td { padding: .95rem .7rem; text-align: right; vertical-align: baseline; border-bottom: 1px solid var(--line); }
 th:first-child,td:first-child { text-align: left; padding-left: 0; }
