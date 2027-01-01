@@ -72,8 +72,8 @@
       <div class="dateline">DSC 20 · Python<span>Final project</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>From barcode to receipt</h2>
-        <p>For my DSC 20 final, I wrote a checkout program in Python that decoded 95-bit barcodes and distinguished between merchandise, coupons and membership cards. With each purchase, the program updated the store’s inventory and the customer’s loyalty points.</p>
-        <p>If I sold one notebook for $4 in the morning and another for $5 that afternoon, the register should show $9 in sales. Looking up the price at closing would give me $10. I needed the price at the time of each sale.</p>
+        <p>For my DSC 20 final, I wrote a checkout program in Python that could distinguish a coupon from a membership card or an item of merchandise by reading its 95-bit barcode. With each sale, the program updated both the store’s inventory and the customer’s loyalty points.</p>
+        <p>If I sold a notebook for $4 in the morning and an identical one for $5 that afternoon, looking up the price of a notebook at closing would give me $10 in sales. To arrive at the $9 I actually took in, I had to keep track of what each customer paid.</p>
         <figure class="register" hidden>
           <figcaption>Try two sales at different prices</figcaption>
           <div class="sample-stock"><span>Barcode <b>012345678905</b></span><span id="stock">4 in stock</span></div>
@@ -109,8 +109,8 @@
           </table>
           <figcaption>U.S. Census Bureau, County Business Patterns, <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2012.html">2012</a> and <a href="https://www.census.gov/programs-surveys/cbp/data/tables.2022.html">2022</a>. Industry group 523 includes securities, commodity contracts and other financial investments and related activities.</figcaption>
         </figure>
-        <p>Over the same ten years, employment in the industry grew by more than 94,000 jobs nationally. Applying that rate of growth to Suffolk County’s 2012 employment figure gave me an estimate of roughly 55,400 jobs in 2022, about 22,600 more than the county actually reported.</p>
-        <p>For a firm looking to hire, I felt the concentration of experienced workers in the area deserved as much attention as the decline in employment. Even in 2022, securities accounted for <strong>6.65 times</strong> as large a share of the county’s jobs as they did nationally.</p>
+        <p>Over those same ten years the industry added more than 94,000 jobs nationally. At that rate of growth, Suffolk County would have employed roughly 55,400 people in securities in 2022, some 22,600 more than it did.</p>
+        <p>For a company looking to hire in Boston, I felt it was worth considering just how concentrated the industry was to begin with. Even in 2022, the share of jobs in securities was <strong>6.65 times</strong> as high in Suffolk County as it was nationally.</p>
         <details class="methods">
           <summary>Why 6.65 times the national share?</summary>
           <p>Securities accounted for 32,818 of the 674,402 jobs reported in the county (4.87%) and 993,866 of 135,736,555 nationally (0.73%). The ratio of those shares, before rounding, is the industry’s location quotient.</p>
@@ -118,8 +118,8 @@
         </details>
         <details class="methods">
           <summary>Where does the 22,600-job gap come from?</summary>
-          <p>I started with the 50,167 securities jobs Suffolk County reported in 2012. Applying the growth rate of total U.S. employment gave me an expected increase of 8,571 jobs. Since employment in securities grew more slowly nationwide, I reduced that estimate by 3,307 jobs.</p>
-          <p>I expected a gain of 5,264 jobs and found a loss of 17,349. The resulting gap of 22,613 jobs is the local component of the shift-share analysis. In other words, Suffolk County fell behind even after I accounted for the slower growth of the securities industry nationally.</p>
+          <p>If Suffolk County’s 50,167 securities jobs had grown at the same rate as total U.S. employment between 2012 and 2022, the county would have added 8,571 jobs in the industry. Accounting for the slower growth of securities employment nationally reduced that estimate by 3,307.</p>
+          <p>The difference between an expected gain of 5,264 jobs and an actual loss of 17,349 is 22,613 jobs. In a shift-share analysis, that shortfall is the local component.</p>
         </details>
         <div class="jump"><a href="models/suffolk-employment.xlsx" download>Download the Excel analysis</a><span>Recreated for this site using public Census data.</span></div>
         <a class="return" href="#project-index">Back to project index ↑</a>
@@ -143,7 +143,7 @@
             </tbody>
           </table>
         </figure>
-        <p>For this assignment I compared 20 listings in Excel, all within half a mile of the center of the La Jolla Business Improvement District. The two condos stood out because they were so similar in size. I could compare what the sellers were asking, but without knowing the view from each unit or the final sale prices, I couldn’t put a dollar figure on proximity to the water.</p>
+        <p>All 20 properties I compared in Excel were within half a mile of the center of the La Jolla Business Improvement District. Given how similar these two condos were in size, I was curious how much of the $1.9 million difference I could attribute to being closer to the water. From the listings alone, though, I knew very little about the view from either unit and only what the sellers were asking.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>
@@ -152,7 +152,7 @@
       <div class="dateline">ECON 120B · Assignment<span>Fall 2026</span><a href="#project-index" class="up">Project index ↑</a></div>
       <div>
         <h2>The Big Mac Index in Stata</h2>
-        <p>In ECON 120B I used Big Mac prices in 54 markets to estimate how far each currency traded from purchasing power parity. My estimate for the Honduran lempira went from <strong>16.5% undervalued</strong> to <strong>3.1% overvalued</strong> when I accounted for differences in income.</p>
+        <p>Using the same set of Big Mac prices from 54 markets, I arrived at two estimates for the value of the Honduran lempira in July of 2026. By the purchasing power parity calculation we used in ECON 120B, the lempira was <strong>16.5% undervalued</strong>. After adjusting for differences in income, it was <strong>3.1% overvalued</strong>.</p>
         <figure class="comparison">
           <figcaption>Big Mac price gaps relative to the U.S.</figcaption>
           <fieldset class="bench" hidden>
@@ -175,12 +175,12 @@
           </table>
           <div class="sample-note">I’ve included five of the 54 markets in our July 2026 dataset. A negative figure indicates that a Big Mac was less expensive locally than the benchmark would suggest.</div>
         </figure>
-        <p>GDP per capita explained just 5.3% of the variation in Big Mac prices in my Stata regression. Accounting for income still reversed my conclusion about the lempira.</p>
+        <p>GDP per capita explained just 5.3% of the variation in Big Mac prices in my Stata regression. A Big Mac in Honduras was inexpensive relative to what an American paid for one, but slightly more expensive than I would have predicted given the difference in income between the two countries.</p>
         <details class="methods">
           <summary>Assignment method and Excel example</summary>
           <p>At the prevailing exchange rate, a Big Mac in Honduras cost 83.5% of what it cost in the United States. The unadjusted index treats the entire 16.5% difference as an undervaluation of the lempira.</p>
           <p>A Big Mac generally costs less in countries with lower incomes. To estimate how much less, I converted GDP per capita into dollars using the exchange rates implied by local Big Mac prices and ran the regression. The actual ratio of the Honduran price to the U.S. price was 1.031 times the predicted ratio, putting the lempira 3.1% above that benchmark.</p>
-          <p>I included six markets in the workbook and kept the regression estimates from the full sample of 54. Changing cell D27 to 30 lempiras per dollar illustrates how sensitive both estimates are to the exchange rate.</p>
+          <p>The Excel example uses six of the 54 markets and retains the estimates from the full regression. Try changing the exchange rate in cell D27 to 30 lempiras per dollar to see how both estimates change.</p>
         </details>
         <a class="model-link" href="models/currency-comparison.xlsx" download>Download the Excel example</a>
         <a class="return" href="#project-index">Back to project index ↑</a>
