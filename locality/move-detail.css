@@ -1,0 +1,84 @@
+/* Cumulative cost of moving, linked to the rent and salary comparison. */
+.md{color:#15232d;border-bottom:1px solid #929c9d;padding:25px 0 17px;--md-muted:#516068;--md-blue:#214faa;--md-rule:#c5cbcb}
+.md .md-head,.md .md-foot,.md .md-chart figcaption,.md .md-proof dl div{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.md .md-head h2{font:500 clamp(1.62rem,2.15vw,2.25rem)/1.14 var(--serif);letter-spacing:-.035em;color:inherit;margin:0}
+.md .link{min-height:26px;color:var(--md-blue);white-space:nowrap;font:500 .86rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.md .link:hover{color:#15232d}
+.md-grid{display:grid;grid-template-columns:minmax(342px,36%) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);margin:24px 0 18px}
+.md .md-route{margin:0 0 18px;font:550 .96rem/1.45 var(--sans);letter-spacing:-.015em;white-space:pre-wrap}
+.md .md-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,1.6vw,23px)}
+.md-fields label{display:block;color:var(--md-muted);font-size:.84rem;line-height:1.3;margin-bottom:6px}
+.md .md-amount{display:flex;align-items:center;gap:5px;min-height:39px;background:var(--sheet,#fff);border:1px solid #adb6b9;border-radius:2px;padding:0 9px;font-size:.95rem;color:var(--md-muted)}
+.md .md-amount:focus-within{outline:2px solid var(--md-blue);outline-offset:1px}
+.md .md-amount :is(select,input){display:block;margin:0;padding:0;border-radius:0;min-width:0;color:#15232d;background:none;border:0;outline:none;min-height:35px;box-shadow:none;font:530 1rem/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.md .md-amount input{width:100%;flex:1}
+.md .md-amount select{border-left:1px solid var(--md-rule);font-weight:400;font-size:.85rem;cursor:pointer;min-height:25px;padding:0 2px 0 5px}
+.md .md-caption,.md .md-proof p{margin:12px 0 0;color:var(--md-muted);font:400 .835rem/1.55 var(--sans)}
+.md-result{margin-top:20px;border-top:1px solid var(--md-rule);padding-top:17px}
+.md .md-answer{font:500 clamp(1.29rem,1.7vw,1.7rem)/1.21 var(--serif);letter-spacing:-.025em;margin:0;color:inherit}
+.md .md-needed{font:.92rem/1.48 var(--sans);letter-spacing:-.008em;margin:9px 0 0;color:var(--md-muted)}
+.md .md-chart{margin:0;min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.md .md-chart figcaption{align-items:center;line-height:1.4;gap:9px}
+.md-chart figcaption span{font-size:.9rem;color:var(--md-muted)}
+.md-chart figcaption b{font-size:inherit;font-weight:550;display:block;color:#15232d}
+.md-chart figcaption strong{font:500 clamp(1.75rem,2.85vw,3rem)/1.06 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.md #md-stage{cursor:ew-resize;position:relative;min-height:214px;flex:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin:7px 0 0}
+.md #md-plot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;display:block}
+.md #md-plot text{font:400 12px var(--sans);font-variant-numeric:tabular-nums;fill:var(--md-muted)}
+.md #md-plot .md-mark{font-weight:560;fill:#15232d;stroke:var(--paper,#faf9f5);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.md .md-rail{display:block;padding:0}
+.md #md-months{display:block;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize;box-shadow:none;border:0;padding:0;height:28px;width:100%;margin:0}
+.md #md-months::-webkit-slider-runnable-track{background:#aab4b7;height:2px}
+.md #md-months::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;border-radius:50%;border:0;background:#15232d;width:16px;height:16px;margin-top:-7px}
+.md #md-months::-moz-range-track{background:#aab4b7;height:2px}
+.md #md-months::-moz-range-thumb{border-radius:50%;border:0;background:#15232d;width:16px;height:16px}
+.md .md-foot{margin-top:3px;gap:2px 10px;align-items:center;min-height:26px;flex-wrap:wrap;color:var(--md-muted);font-size:.81rem;line-height:1.3}
+.md .md-foot .link{font-size:inherit}
+.md .md-math{font-size:.875rem}
+.md .md-math summary{cursor:pointer;font-weight:540;color:var(--md-blue);width:fit-content;padding:7px 0}
+.md .md-math summary:hover{color:#15232d}
+.md .md-proof{padding:15px 0 10px;border-top:1px solid var(--md-rule);display:grid;grid-template-columns:minmax(275px,36%) minmax(0,1fr);gap:clamp(25px,4.5vw,72px)}
+.md .md-proof p{margin:0 0 10px;max-width:80ch}
+.md .md-proof dl{margin:0;padding:0}
+.md .md-proof dt,.md .md-proof dd{margin:0}
+.md .md-proof dd{font-variant-numeric:tabular-nums;font-weight:540}
+.md .md-proof dl div{padding:7px 0;border-bottom:1px solid var(--md-rule)}
+.md .md-proof dl div:last-child{border-bottom:0;font-weight:600}
+@media(max-width:820px){
+ .md-grid{grid-template-columns:1fr;gap:21px;margin:16px 0 10px}
+ .md .md-route{margin-bottom:12px}
+ .md .md-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .md-result{padding-top:13px;margin-top:14px}
+ .md .md-needed{margin-top:6px}
+ .md #md-stage{min-height:240px}
+ .md .md-proof{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:520px){
+ .md{padding:19px 0 12px}
+ .md .md-head{gap:9px}
+ .md .md-head h2{font-size:1.52rem}
+ .md .md-head .link{font-size:.8rem}
+ .md .md-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.19fr);gap:10px;align-items:end}
+ .md-fields label{font-size:.79rem}
+ .md .md-amount{gap:2px;padding:0 6px}
+ .md .md-amount select{font-size:.8rem;padding-left:4px}
+ .md .md-caption,.md .md-proof p{font-size:.8rem}
+ .md .md-chart figcaption{flex-wrap:wrap}
+ .md .md-chart figcaption span{font-size:.85rem}
+ .md .md-chart figcaption strong{font-size:1.65rem}
+ .md #md-stage{min-height:202px}
+ .md #md-plot text{font-size:11px}
+ .md .md-foot{font-size:.79rem}
+ .md .md-math summary{font-size:.81rem}
+}
+@media print{
+ .md .link,.md .md-rail,.md .md-foot{display:none}
+ .md{break-inside:avoid}
+}
+.md .md-amount input,.md #md-plot text,.md-chart figcaption strong,.md .md-proof dd{font-variant-numeric:normal}
+.md #md-test{margin-top:6px}
+.md #md-test[hidden],.md #md-jump[hidden]{display:none}
+.md .md-chart figcaption{flex-wrap:wrap}
+.md .md-chart figcaption span{font-size:.86rem}
+.md .md-answer,.md .md-needed{text-wrap:pretty}
+@media(max-width:520px){.md .md-chart figcaption span{font-size:.79rem}}

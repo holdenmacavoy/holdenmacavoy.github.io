@@ -5,15 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selected projects | Holden MacAvoy</title>
   <meta name="author" content="Holden MacAvoy">
-  <meta name="description" content="Selected projects in Python, Excel and Stata at UC San Diego, along with EconPulse, a prototype built with Base44.">
+  <meta name="description" content="Explore Locality, an interactive rent atlas for 200 U.S. cities and towns, and my projects in Python, Excel and Stata at UC San Diego.">
   <link rel="canonical" href="https://holdenmacavoy.com/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Selected projects | Holden MacAvoy">
-  <meta property="og:description" content="Selected projects in Python, Excel and Stata at UC San Diego, along with EconPulse, a prototype built with Base44.">
+  <meta property="og:description" content="Explore Locality, an interactive rent atlas for 200 U.S. cities and towns, and my projects in Python, Excel and Stata at UC San Diego.">
   <meta property="og:url" content="https://holdenmacavoy.com/projects.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css?v=14">
+  <style>
+    #locality .jump { margin: 1.25rem 0 1.5rem; gap: 1rem 1.4rem; }
+    #locality .launch-atlas { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; padding: .55rem 1.1rem; color: white; background: var(--blue); text-decoration: none; }
+    #locality .launch-atlas span { font-size: 1.1rem; line-height: 1; color: inherit; }
+    #locality .launch-atlas:hover, #locality .launch-atlas:focus-visible { background: var(--ink); }
+    .atlas-preview > a { display: block; border: 1px solid var(--line); }
+    .atlas-preview > a:hover { border-color: var(--blue); }
+    .atlas-preview img { width: 100%; height: auto; display: block; }
+    .atlas-preview figcaption { font-size: .79rem; color: var(--muted); margin-top: .56rem; line-height: 1.5; }
+  </style>
   <script src="js/site.js?v=12" defer></script>
 </head>
 <body id="top" class="p-projects">
@@ -33,12 +43,30 @@
   <main id="main" class="wrap">
     <h1 class="page-heading" id="project-index">Selected projects</h1>
     <nav class="directory" aria-label="Project index">
-      <a href="#barcode"><span aria-hidden="true">01</span>Barcode to receipt</a>
-      <a href="#econpulse"><span aria-hidden="true">02</span>EconPulse prototype</a>
+      <a href="#locality"><span aria-hidden="true">01</span>Locality</a>
+      <a href="#barcode"><span aria-hidden="true">02</span>Barcode to receipt</a>
       <a href="#suffolk"><span aria-hidden="true">03</span>Suffolk County</a>
       <a href="#la-jolla"><span aria-hidden="true">04</span>La Jolla real estate</a>
       <a href="#currency"><span aria-hidden="true">05</span>Big Mac Index</a>
     </nav>
+
+    <article class="entry project" id="locality">
+      <div class="dateline">Independent project<span>JavaScript · AI-assisted coding</span><time datetime="2026-12">December 2026</time><a href="#project-index" class="up">Project index ↑</a></div>
+      <div>
+        <h2 id="econpulse"><a href="locality/">Locality</a></h2>
+        <p>Marshfield, Massachusetts, is a few miles down the road from where I grew up. If I moved from Marshfield to Boston for a $5,000 raise, how much of it would go toward rent?</p>
+        <p>Going by the Census Bureau’s 2020–24 median rents, $4,500. That leaves me about $42 a month before taxes. I built Locality so you can try the same calculation for 200 U.S. cities and towns, or plug in your own rent.</p>
+        <div class="jump">
+          <a class="launch-atlas" href="locality/">Launch Locality <span aria-hidden="true">↗</span></a>
+          <a href="locality/#atlas">Explore the rent atlas</a>
+        </div>
+        <figure class="atlas-preview">
+          <a href="locality/" aria-label="Open Locality"><img src="locality/preview.jpg" width="1440" height="884" decoding="async" alt="Locality shows how a $5,000 raise breaks down on a move from Marshfield to Boston. Higher rent takes $4,500, leaving $500 before tax."></a>
+          <figcaption>Photos cropped from <a href="https://commons.wikimedia.org/wiki/File:Rexhame_Beach_August_2026_2.jpg">4300streetcar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Boston_Twilight_Panorama_3.jpg">Fcb981</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</figcaption>
+        </figure>
+        <a class="return" href="#project-index">Back to project index ↑</a>
+      </div>
+    </article>
 
     <article class="entry project" id="barcode">
       <div class="dateline">DSC 20 · Python<span>Final project</span><a href="#project-index" class="up">Project index ↑</a></div>
@@ -61,35 +89,6 @@
           </div>
           <div class="sample-note">The example starts with four notebooks in stock and the 12 digits my program would have decoded from a scan.</div>
         </figure>
-        <a class="return" href="#project-index">Back to project index ↑</a>
-      </div>
-    </article>
-
-    <article class="entry project" id="econpulse">
-      <div class="dateline">AI-assisted coding · Base44<time datetime="2026-04">April 2026</time><a href="#project-index" class="up">Project index ↑</a></div>
-      <div>
-        <h2>EconPulse prototype</h2>
-        <p>I built EconPulse for someone considering a move. I wanted to be able to look up a town, see which industries employed people there and get a sense of how far a paycheck would go toward rent.</p>
-        <p>I built the prototype in Base44 while experimenting with AI-assisted coding. For this example I picked <a href="https://www.census.gov/quickfacts/bostoncitymassachusetts">Boston</a>, <a href="https://www.census.gov/quickfacts/fact/table/sandiegocitycalifornia/RHI725223">San Diego</a> and <a href="https://www.census.gov/quickfacts/fact/table/marshfieldtownplymouthcountymassachusetts/POP645223">Marshfield</a>, a town just down the road from where I grew up.</p>
-        <figure class="pulse">
-          <figcaption>Local housing and income</figcaption>
-          <div class="town-choice" hidden>
-            <label for="town">Compare with Marshfield, MA</label>
-            <select id="town"><option value="boston">Boston, MA</option><option value="sandiego">San Diego, CA</option></select>
-          </div>
-          <table>
-            <caption class="sr">U.S. Census Bureau medians for 2020–2024</caption>
-            <thead><tr><th scope="col">Median</th><th scope="col">Marshfield</th><th scope="col" data-town="boston">Boston</th><th scope="col" data-town="sandiego">San Diego</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Monthly gross rent</th><td>$1,772</td><td data-town="boston">$2,147</td><td data-town="sandiego">$2,313</td></tr>
-              <tr><th scope="row">Home value</th><td>$680,300</td><td data-town="boston">$731,700</td><td data-town="sandiego">$906,700</td></tr>
-              <tr><th scope="row">Household income</th><td>$125,986</td><td data-town="boston">$97,344</td><td data-town="sandiego">$108,077</td></tr>
-            </tbody>
-          </table>
-          <div class="reading" role="status" aria-atomic="true"></div>
-          <div class="sample-note">I used the Census Bureau’s 2020–2024 QuickFacts estimates for all three places. The home values are for owner-occupied housing, and the Bureau reports household income in 2024 dollars.</div>
-        </figure>
-        <p>Marshfield has both the highest median household income and the lowest median rent of the three. The income figure includes homeowners, though. To compare how much of their income renters spend on housing, I’d need income figures for renters alone.</p>
         <a class="return" href="#project-index">Back to project index ↑</a>
       </div>
     </article>

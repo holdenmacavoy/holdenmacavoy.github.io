@@ -1,0 +1,82 @@
+/* Comparison against a defined group of places */
+.rk {
+  --rk-ink:#15232d;
+  --rk-blue:#214faa;
+  --rk-orange:#c54324;
+  --rk-soft:#48565c;
+  color:var(--rk-ink);
+  border-bottom:1px solid #939b93;
+  padding:25px 0 21px;
+  font-variant-numeric:tabular-nums;
+}
+.rk .rk-top,.rk .rk-foot,.rk .rk-measure,.rk .rk-tabs,.rk .rk-place {display:flex;align-items:center}
+.rk .rk-top,.rk .rk-foot {gap:14px 24px;justify-content:space-between;flex-wrap:wrap}
+.rk .rk-measure {position:relative;gap:10px;max-width:100%}
+.rk .rk-measure h2 {color:inherit;margin:0}
+.rk .rk-measure:focus-within {outline:2px solid var(--rk-blue);outline-offset:5px}
+.rk .rk-measure svg {color:var(--rk-blue)}
+.rk .rk-measure select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}
+.rk .rk-measure:hover {color:var(--rk-blue)}
+.rk .rk-tabs {gap:clamp(14px,2vw,30px)}
+.rk .rk-tabs button {
+  font:500 .9rem/1.25 var(--sans);letter-spacing:-.015em;color:var(--rk-soft);
+  padding:8px 0;min-height:36px;transition:none;border:0;border-bottom:2px solid transparent;
+}
+.rk .rk-tabs button[aria-pressed=true] {font-weight:600;border-color:var(--rk-blue);color:var(--rk-blue)}
+.rk .rk-tabs button:hover,.rk .rk-info:hover {color:var(--rk-orange)}
+.rk .rk-main {display:grid;grid-template-columns:clamp(210px,22%,302px) minmax(0,1fr);gap:4%;align-items:center;margin:15px 0}
+.rk .rk-place {gap:13px;align-items:baseline}
+.rk .rk-place strong {font:500 clamp(3.3rem,5.3vw,5.5rem)/1 var(--serif);letter-spacing:-.065em;color:var(--rk-orange)}
+.rk .rk-place sup {font:500 .45em/1 var(--serif);vertical-align:super;letter-spacing:-.04em;margin-left:.06em}
+.rk .rk-place span {font:400 1.1rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--rk-soft)}
+.rk .rk-copy p {font:400 .935rem/1.48 var(--sans);color:var(--rk-soft);letter-spacing:-.008em;margin:9px 0 0}
+.rk .rk-copy p+p {margin:3px 0 0}
+.rk .rk-copy a {color:var(--rk-blue);text-decoration:underline;text-underline-offset:3px}
+.rk .rk-copy b {font-weight:600;color:var(--rk-ink);white-space:nowrap}
+.rk .rk-plot {touch-action:pan-y;user-select:none;-webkit-user-select:none;min-width:0}
+.rk .rk-plot:focus-visible {outline:2px solid var(--rk-blue);outline-offset:4px}
+.rk .rk-plot svg {display:block;width:100%;overflow:visible}
+.rk .rk-axis text {text-anchor:middle;fill:var(--rk-soft);font:400 12px var(--mono)}
+.rk .rk-axis path {fill:none;stroke:#9fa8a7}
+.rk .rk-axis line {stroke:#d5d9d6;stroke-dasharray:2 3}
+.rk .rk-dots circle {fill:var(--rk-blue);opacity:.71}
+.rk .rk-dots .rk-home {opacity:1;fill:var(--rk-orange)}
+.rk .rk-mark {pointer-events:none;color:var(--rk-orange)}
+.rk .rk-mark.rk-away {color:var(--rk-ink)}
+.rk .rk-mark text {font:550 14px var(--sans);letter-spacing:-.02em;fill:var(--rk-ink);text-anchor:middle}
+.rk .rk-mark tspan {font-weight:650;fill:currentColor}
+.rk .rk-mark path {stroke:currentColor;stroke-width:1.35;fill:none}
+.rk .rk-mark circle {fill:currentColor;stroke:var(--paper,#faf9f5);stroke-width:1.6}
+.rk .rk-foot {color:var(--rk-soft);font:400 .81rem/1.5 var(--sans);gap:4px 20px}
+.rk .rk-info {font-size:inherit;color:var(--rk-blue);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:875px){
+ .rk .rk-main {grid-template-columns:1fr;gap:13px}
+ .rk .rk-readout {display:flex;gap:18px;align-items:center}
+ .rk .rk-place {gap:10px;white-space:nowrap}
+ .rk .rk-place strong {font-size:3.12rem}
+ .rk .rk-copy p {font-size:.88rem;margin:0}
+ .rk .rk-copy p+p {margin:0}
+}
+@media(max-width:655px){
+ .rk {padding:20px 0}
+ .rk .rk-main {margin:14px 0 12px}
+ .rk .rk-top {gap:8px}
+ .rk .rk-tabs {justify-content:space-between;width:100%;gap:5px}
+ .rk .rk-tabs button {font-size:.825rem}
+ .rk .rk-plot {margin:0}
+ .rk .rk-readout {gap:5.5vw}
+ .rk .rk-place {align-items:baseline;gap:4px}
+ .rk .rk-place strong {font-size:2.86rem}
+ .rk .rk-place span {font-size:.925rem}
+ .rk .rk-copy p {font-size:.81rem}
+ .rk .rk-foot {font-size:.775rem}
+ .rk .rk-mark text {font-size:13px}
+ .rk .rk-axis text {font-size:10.5px}
+}
+@media(max-width:380px){
+ .rk .rk-tabs button {font-size:.76rem}
+ .rk .rk-place {display:block}
+ .rk .rk-place span {display:block}
+ .rk .rk-place strong {font-size:2.32rem}
+ .rk .rk-mark text {font-size:12px}
+}
